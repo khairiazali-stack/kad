@@ -1,6 +1,6 @@
 # Playwright helper: serve the repo folder at https://kad.test/ without running a server
 import mimetypes,os
-ROOT='/home/claude/kadsys/repo'
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 async def attach(page):
   async def h(route):
     from urllib.parse import urlparse,unquote
