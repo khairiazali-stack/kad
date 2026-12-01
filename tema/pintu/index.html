@@ -416,7 +416,7 @@ const drawDoor=async()=>{try{await doorImg.decode();await document.fonts.load('1
  $('#cover').style.setProperty('--door',`url(${doorURL})`)};
 
 /* ---------- paint everything from the data ---------- */
-const fitLine=el=>{el.style.fontSize='';const box=el.parentElement.clientWidth;if(!box)return;let f=parseFloat(getComputedStyle(el).fontSize);while(f>10&&el.scrollWidth>box){f-=1;el.style.fontSize=f+'px'}};
+const fitLine=el=>{if(el.dataset.fs===undefined)el.dataset.fs=el.style.fontSize;el.style.fontSize=el.dataset.fs;const box=el.parentElement.clientWidth;if(!box)return;let f=parseFloat(getComputedStyle(el).fontSize);while(f>10&&el.scrollWidth>box){f-=1;el.style.fontSize=f+'px'}};
 const paint=k=>{K=k||{};const V=derive(K);
  document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  $$('[data-k]').forEach(el=>{const v=V[el.dataset.k]??'';if(el.hasAttribute('data-br'))el.innerHTML=esc(v).replace(/\n/g,'<br>');else el.textContent=v.replace(/\n/g,' ')});

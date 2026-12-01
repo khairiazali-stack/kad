@@ -73,8 +73,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
  <fieldset><legend>Rekaan</legend>
   <div class="tema" id="tema">
    <button type="button" data-t="pintu" aria-pressed="true">Pintu Mawar<small>+ walkway</small></button>
-   <button type="button" data-t="skrol" aria-pressed="false" disabled>Scrollytelling<small>akan datang</small></button>
-   <button type="button" data-t="buku" aria-pressed="false" disabled>Buku<small>akan datang</small></button>
+   <button type="button" data-t="skrol" aria-pressed="false">Scrollytelling<small>rumah kayu</small></button>
+   <button type="button" data-t="buku" aria-pressed="false">Buku<small>selak halaman</small></button>
   </div>
   <div class="sw" data-only="pintu"><span>Animasi walkway di awal</span><input type="checkbox" id="walkway" checked></div>
  </fieldset>
@@ -98,6 +98,15 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
   <div class="g3"><div><label for="tarikh">Tarikh</label><input id="tarikh" type="date"></div><div><label for="mula">Mula</label><input id="mula" type="time"></div><div><label for="tamat">Tamat</label><input id="tamat" type="time"></div></div>
   <label for="tnama">Nama tempat</label><input id="tnama" placeholder="Exquisite Garden">
   <label for="talamat">Alamat</label><textarea id="talamat" rows="2" style="min-height:58px" placeholder="No. 2, Jalan Liew Weng Chee, Kampung Baru, 50450 Kuala Lumpur"></textarea>
+  <div data-only="skrol"><label for="tnota">Nota lokasi (pilihan)</label><input id="tnota" placeholder="Parkir percuma di belakang dewan.">
+  <label for="twarna">Tema warna pakaian (pilihan)</label><input id="twarna" placeholder="Maroon & Emas"></div>
+ </fieldset>
+
+ <fieldset data-only="skrol"><legend>Akad Nikah (pilihan)</legend>
+  <div class="g2"><div><label for="atarikh">Tarikh</label><input id="atarikh" type="date"></div><div><label for="amasa">Masa</label><input id="amasa" placeholder="8.30 – 10.00 malam"></div></div>
+  <label for="atempat">Tempat</label><input id="atempat" placeholder="Masjid Al-Hidayah, Shah Alam">
+  <label for="anota">Nota</label><input id="anota" placeholder="Keluarga terdekat sahaja">
+  <p class="hint">Kosongkan tarikh kalau tak mahu papar akad nikah.</p>
  </fieldset>
 
  <fieldset><legend>Aturcara</legend>
@@ -110,6 +119,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
   <label for="borang">Link Google Form (pre-filled)</label><input id="borang" inputmode="url" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry…">
   <ol class="steps"><li>Form: Nama, Kehadiran (Hadir / Tidak Hadir), Bilangan, Telefon, Ucapan, ikut susunan ini.</li><li>⋮ → Get pre-filled link → isi semua → Get link → Copy.</li><li>Kosongkan kalau RSVP melalui WhatsApp sahaja.</li></ol>
   <p class="hint" id="formOk"></p>
+  <div data-only="skrol"><label for="rakhir">Tarikh akhir RSVP (pilihan)</label><input id="rakhir" type="date"></div>
  </fieldset>
 
  <fieldset><legend>Sumbangan (pilihan)</legend>
@@ -129,6 +139,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
   <p class="hint">Tanpa gambar, huruf awal nama ditulis dalam tulisan emas.</p>
   <div data-only="pintu"><label for="pb1">Ayat walkway (baris 1)</label><input id="pb1" placeholder="Dengan penuh kesyukuran ke hadrat Ilahi,">
   <label for="pb2">Ayat walkway (baris 2)</label><input id="pb2" placeholder="kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati"></div>
+  <div data-only="skrol"><label for="hashtag">Hashtag (pilihan)</label><input id="hashtag" placeholder="#AlifSuzyBersatu"></div>
   <label for="slug">Nama link kad</label><input id="slug" placeholder="alif-suzy" autocapitalize="off">
   <p class="hint" id="slugUrl"></p>
  </fieldset>
@@ -143,7 +154,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 
 <div class="pv" id="pv">
  <div class="phone"><iframe id="frame" title="Pratonton kad"></iframe></div>
- <div class="jump" id="jump"><button class="btn o s" type="button" data-j="awal">Muka depan</button><button class="btn o s" type="button" data-j="pintu">Pintu</button><button class="btn o s" type="button" data-j="kad">Butiran</button></div>
+ <div class="jump" id="jump"><button class="btn o s" type="button" data-j="awal">Muka depan</button><button class="btn o s" type="button" data-j="pintu" data-only="pintu">Pintu</button><button class="btn o s" type="button" data-j="kad">Butiran</button></div>
  <div class="bar"><button class="btn s" type="button" id="pvClose">Tutup pratonton</button></div>
 </div>
 </div>
@@ -177,9 +188,10 @@ const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace
 const collect=()=>{const k={tema,walkway:$('#walkway').checked,tajuk:v('tajuk')||'Walimatulurus',
  pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
- tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim()},
+ tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
+ akad:{tarikh:v('atarikh'),masa:v('amasa'),tempat:v('atempat'),nota:v('anota')},
  aturcara:$$('#atc .r').map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(r=>r[0]||r[1]),
- rsvp:{wa:v('wa'),borang:v('borang')},
+ rsvp:{wa:v('wa'),borang:v('borang'),tarikhAkhir:v('rakhir')},
  sumbangan:{bank:v('bank'),akaun:v('akaun'),nama:v('bnama'),qr:img.qr?'img/qr.png':''},
  hubungi:$$('#hub .r').map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim())).filter(r=>r[0]),
  monogram:img.monogram?'img/monogram.png':'',
@@ -190,12 +202,13 @@ const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
  const set=(id,val)=>{$('#'+id).value=val||''};
  set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
  set('tajuk',k.tajuk);set('ib1',k.ibubapa?.[0]);set('ib2',k.ibubapa?.[1]);set('jemput',k.jemput);set('doa',k.doa);
- set('tarikh',k.tarikh);set('mula',k.mula);set('tamat',k.tamat);set('tnama',k.tempat?.nama);set('talamat',k.tempat?.alamat);
+ set('tarikh',k.tarikh);set('mula',k.mula);set('tamat',k.tamat);set('tnama',k.tempat?.nama);set('talamat',k.tempat?.alamat);set('tnota',k.tempat?.nota);set('twarna',k.temaWarna);set('hashtag',k.hashtag);
+ set('atarikh',k.akad?.tarikh);set('amasa',k.akad?.masa);set('atempat',k.akad?.tempat);set('anota',k.akad?.nota);set('rakhir',k.rsvp?.tarikhAkhir);
  set('wa',k.rsvp?.wa);set('borang',k.rsvp?.borang);set('bank',k.sumbangan?.bank);set('akaun',k.sumbangan?.akaun);set('bnama',k.sumbangan?.nama);
  set('pb1',k.pembuka?.[0]===DEF_PB[0]?'':k.pembuka?.[0]);set('pb2',k.pembuka?.[1]===DEF_PB[1]?'':k.pembuka?.[1]);set('slug',k.slug);
  $('#atc').innerHTML='';(k.aturcara||[]).forEach(r=>$('#atc').appendChild(rowA(r)));
  $('#hub').innerHTML='';(k.hubungi||[]).forEach(r=>$('#hub').appendChild(rowH(r)));
- for(const b of $$('#tema button'))b.setAttribute('aria-pressed',b.dataset.t===tema)};
+ for(const b of $$('#tema button'))b.setAttribute('aria-pressed',b.dataset.t===tema);$$('[data-only]').forEach(x=>x.hidden=x.dataset.only!==tema)};
 const DEF_PB=['Dengan penuh kesyukuran ke hadrat Ilahi,','kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'];
 
 /* ---------- uploads (kept small; preview only, real files are attached in chat) ---------- */
