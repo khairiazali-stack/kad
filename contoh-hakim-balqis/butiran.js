@@ -14,7 +14,8 @@ window.KAD = {
   }
  ],
  "ibubapa": [
-  "Hamdan bin Yusof & Salmah binti Ali"
+  "Hamdan bin Yusof & Salmah binti Ali",
+  "Zainal bin Abidin & Rohana binti Musa"
  ],
  "jemput": "Dengan penuh rasa kesyukuran ke hadrat Allah SWT, kami menjemput anda.",
  "doa": "Semoga Allah memberkati.",
@@ -28,7 +29,39 @@ window.KAD = {
  "aturcara": [
   [
    "11.00 AM",
-   "Ketibaan tetamu"
+   "Ketibaan tetamu & jamuan makan"
+  ],
+  [
+   "12.00 PM",
+   "Ketibaan rombongan pengantin lelaki"
+  ],
+  [
+   "12.15 PM",
+   "Bacaan doa & selawat"
+  ],
+  [
+   "12.30 PM",
+   "Perarakan masuk & persandingan"
+  ],
+  [
+   "1.00 PM",
+   "Makan beradab"
+  ],
+  [
+   "1.30 PM",
+   "Upacara memotong kek"
+  ],
+  [
+   "2.00 PM",
+   "Sesi bergambar bersama keluarga & tetamu"
+  ],
+  [
+   "3.30 PM",
+   "Cabutan bertuah"
+  ],
+  [
+   "4.00 PM",
+   "Majlis bersurai"
   ]
  ],
  "rsvp": {
@@ -36,16 +69,26 @@ window.KAD = {
   "borang": ""
  },
  "sumbangan": {
-  "bank": "",
-  "akaun": "",
-  "nama": "",
+  "bank": "Maybank",
+  "akaun": "1642 0098 1123",
+  "nama": "Nur Balqis binti Hamdan",
   "qr": ""
  },
  "hubungi": [
   [
    "Hamdan",
-   "Bapa",
+   "Bapa pengantin perempuan",
    "012-345 6789"
+  ],
+  [
+   "Zainal",
+   "Bapa pengantin lelaki",
+   "013-224 5566"
+  ],
+  [
+   "Aisyah",
+   "Kakak pengantin",
+   "017-889 1023"
   ]
  ],
  "monogram": "",
