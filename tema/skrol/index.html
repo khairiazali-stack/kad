@@ -178,7 +178,7 @@ body.statik .foot{display:none}
 
 /* one page at a time: each detail page slides up into place */
 html.paged{scroll-behavior:auto!important}
-html.paged,html.paged body{overflow:hidden;overscroll-behavior:none}
+html.paged.pg-top,html.paged.pg-top body{overflow:hidden;overscroll-behavior:none}
 html.paged body{touch-action:none}
 html.paged :is(textarea,select,input,.sheet,.wl,[role=dialog]){touch-action:auto}
 body.statik.paged .s{min-height:100dvh;box-sizing:border-box;padding:calc(330*var(--uu)) 0 calc(240*var(--uu))}
@@ -525,6 +525,8 @@ document.fonts&&document.fonts.ready.then(()=>$$('[data-fit]').forEach(fitLine))
 const SEL='#story,main>section.s';
 const se=document.scrollingElement||document.documentElement,B=document.body;
 document.documentElement.classList.add('paged');B.classList.add('paged');
+// a card inside the form's preview frame keeps its own scrolling on; only a card opened on its own locks it
+let topWin=true;try{topWin=window.top===window}catch(_){topWin=false}if(topWin)document.documentElement.classList.add('pg-top');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const secs=()=>[...document.querySelectorAll(SEL)].filter(e=>!e.hidden&&e.offsetHeight>0);
 let stops=[],owner=[],first=[],cur=0,anim=0,busyT=0,moved=false;

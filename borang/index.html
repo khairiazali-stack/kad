@@ -230,7 +230,7 @@ for(const [id,key,max] of [['qr','qr',700],['mono','monogram',800]])$('#'+id).on
 const frame=$('#frame');let ready=false,jump='';
 const send=()=>{if(!ready)return;const k=collect();const view={...k,sumbangan:{...k.sumbangan,qr:img.qr||''},monogram:img.monogram||''};
  frame.contentWindow.postMessage({type:'kad',kad:view,lompat:jump},'*');jump=''};
-const load=()=>{ready=false;frame.src=TEMA+tema+'/index.html?pratonton&untuk=Tetamu-Istimewa'};
+const load=()=>{ready=false;frame.src=TEMA+tema+'/index.html?pratonton&untuk=Tetamu-Istimewa&v='+Date.now()};
 frame.onload=()=>{ready=true;send()};
 let tm=0;const upd=()=>{clearTimeout(tm);tm=setTimeout(()=>{send();save();status()},250)};
 $('#F').addEventListener('input',upd);
