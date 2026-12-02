@@ -178,6 +178,9 @@ body.statik .foot{display:none}
 
 /* one page at a time: each detail page slides up into place */
 html.paged{scroll-behavior:auto!important}
+html.paged,html.paged body{overflow:hidden;overscroll-behavior:none}
+html.paged body{touch-action:none}
+html.paged :is(textarea,select,input,.sheet,.wl,[role=dialog]){touch-action:auto}
 body.statik.paged .s{min-height:100dvh;box-sizing:border-box;padding:calc(330*var(--uu)) 0 calc(240*var(--uu))}
 body.statik.paged .page,body.statik.paged main{padding-top:0!important;padding-bottom:0!important}
 #pgDots{position:fixed;top:50%;right:max(6px,calc(50vw - 240px + 6px));transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:7px;opacity:0;pointer-events:none;transition:opacity .6s}
@@ -557,6 +560,7 @@ addEventListener('touchend',e=>{if(!tr)return;tr=false;const t=e.changedTouches[
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!active()||anim)return;build();window.scrollTo(0,stops[Math.min(cur,stops.length-1)]||0)},150)});
 // unlock watcher: refresh the pages and the hint when the card opens or closes
 new MutationObserver(()=>{build();if(active()){cur=near();mark()}else{hint.classList.remove('on')}}).observe(B,{attributes:true,attributeFilter:['class']});
+let sT,lastY=scrollY;addEventListener('scroll',()=>{if(anim||!active()||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName))return;clearTimeout(sT);sT=setTimeout(()=>{if(anim)return;build();if(!stops.length)return;const y=scrollY,d=y-stops[cur];if(Math.abs(d)<8)return;let i=cur+(d>0?1:-1);if(d>0)while(i<stops.length-1&&stops[i]<y-innerHeight*.5)i++;else while(i>0&&stops[i]>y+innerHeight*.5)i--;to(i)},140)},{passive:true});
 window.__pager={toEl:el=>{build();const i=secs().indexOf(el.closest(SEL)||el);if(i<0)return false;moved=true;to(first[i]);return true}};
 addEventListener('load',build);build();
 }
