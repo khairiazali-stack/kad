@@ -98,19 +98,23 @@ img.abs{height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .go:focus-visible,.btn:focus-visible,.nav button:focus-visible,.pg button:focus-visible{outline:3px solid var(--gd2);outline-offset:2px}
 
 /* ---------- sheets: one still frame, the words scroll inside it ---------- */
-#sheets .frmS{position:absolute;left:4%;width:92%;top:calc((100cqh - 144.3cqw)/2 - 4.5cqh);aspect-ratio:966/1515}
+#sheets .fit{--fh:min(calc(100cqh - 30cqw),172cqw)}
+#sheets .frmS{position:absolute;left:1.5%;width:97%;height:var(--fh);top:calc((100cqh - var(--fh))/2 - 5.5cqw)}
 #sheets .frmS img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 18px #0b164030)}
-#sheets .scroll{position:absolute;left:17.5%;right:17%;top:20.5%;bottom:18.5%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;
- -webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+#sheets .scroll{position:absolute;left:16.5%;right:16%;top:19.5%;bottom:17.5%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;scroll-snap-type:y mandatory;
+ -webkit-mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
 #sheets .scroll::-webkit-scrollbar{display:none}
-.col{padding:18cqw 0 0;font-size:4.1cqw}
-.sheet{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.4cqw;padding:0 1cqw;min-height:62cqw;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.col{padding:0;font-size:4.4cqw;height:100%}
+.sheet{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--k,1)*2.6cqw);padding:2cqw 1cqw;height:100%;overflow:hidden;font-size:calc(var(--k,1)*1em);scroll-snap-align:start;scroll-snap-stop:always;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
 .sheet.vis{opacity:1;transform:none}
-.sheet+.sheet::before{content:"";display:block;width:40%;height:9cqw;margin:6cqw auto 2cqw;background:radial-gradient(circle at 50% 50%,#c9a24e 0 2.2px,transparent 2.6px),linear-gradient(90deg,transparent,#c9a24e,transparent) center/100% 1px no-repeat}
-#sheets .fa{position:absolute;width:34%;z-index:2;pointer-events:none}
-#sheets .fa.tr{right:-2%;top:calc((100cqh - 144.3cqw)/2 - 9.5cqh);transform:rotate(12deg)}
-#sheets .fa.bl{left:-3%;top:calc((100cqh + 144.3cqw)/2 - 20cqh);transform:rotate(-10deg)}
-.toDoa{height:70cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6cqw;gap:4px;font:600 2.8cqw Cinzel,serif;letter-spacing:.18em;color:var(--nv)}
+.pgn{position:absolute;right:4.5%;top:50%;transform:translateY(-50%);display:grid;gap:5px;z-index:3}
+.pgn i{width:5px;height:5px;border-radius:50%;background:#13235f40;transition:background .3s,transform .3s}
+.pgn i.on{background:var(--nv);transform:scale(1.5)}
+.swipeHint{position:absolute;left:0;right:0;bottom:calc(19.5% - 1.5cqw);text-align:center;font:600 2.4cqw Cinzel,serif;letter-spacing:.18em;color:var(--gd);z-index:3;pointer-events:none;animation:blink 2s ease-in-out infinite}
+#sheets .fa{position:absolute;width:30%;z-index:2;pointer-events:none}
+#sheets .fa.tr{right:-3%;top:calc((100cqh - var(--fh))/2 - 12cqw);transform:rotate(12deg)}
+#sheets .fa.bl{left:-6%;top:calc((100cqh + var(--fh))/2 - 26cqw);transform:rotate(-10deg)}
+.toDoa{height:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 2.8cqw Cinzel,serif;letter-spacing:.18em;color:var(--nv)}
 .toDoa span{animation:blink 2s ease-in-out infinite}
 /* closing frame */
 .frm>img.f{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 18px #0b164030)}
@@ -210,7 +214,7 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
  </section>
 
  <section class="scene" id="sheets" hidden aria-label="Butiran majlis">
-  <div class="fit"><div class="frmS"><img src="img/bingkai-perak.webp" alt=""><div class="scroll" id="scroller"><div class="col" id="sheetWrap"></div></div></div>
+  <div class="fit"><div class="frmS"><img src="img/bingkai-perak.webp" alt=""><div class="scroll" id="scroller"><div class="col" id="sheetWrap"></div></div><div class="pgn" id="pgn"></div><div class="swipeHint" id="swipeHint">Leret ke atas ↑</div></div>
    <img class="abs fa tr" src="img/hydrangea.webp" alt=""><img class="abs fa bl" src="img/carnation.webp" alt=""></div>
   <nav class="nav" id="nav" aria-label="Pergi ke">
    <button data-go="lokasi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lokasi</button>
@@ -300,13 +304,16 @@ let order=[],cur=0;
 const fitSheet=sh=>{const box=sh.querySelector('.in');if(!box||!box.clientHeight)return;if(!box)return;let k=1;box.style.setProperty('--k',k);
  for(let n=0;n<16&&box.scrollHeight>box.clientHeight+1&&k>.6;n++){k-=.03;box.style.setProperty('--k',k)}
  box.style.overflowY=box.scrollHeight>box.clientHeight+1?'auto':'hidden'};
-const fitAll=()=>{const d=$('#final .frm');if(d)fitSheet(d.parentElement)};
+const fitPage=sec=>{if(!sec.clientHeight)return;let k=1;sec.style.setProperty('--k',k);for(let n=0;n<18&&sec.scrollHeight>sec.clientHeight+1&&k>.6;n++){k-=.03;sec.style.setProperty('--k',k)}};
+const fitAll=()=>{$$('.sheet').forEach(fitPage);const d=$('#final .frm');if(d)fitSheet(d.parentElement)};
+const pageNow=()=>{const sc=$('#scroller');const i=Math.round(sc.scrollTop/Math.max(1,sc.clientHeight));$$('#pgn i').forEach((d,j)=>d.classList.toggle('on',j===i));$('#swipeHint').style.opacity=i===0?'':'0'};
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  const keep=order[cur];
  $('#sheetWrap').innerHTML=build();$('#finalWrap').innerHTML=buildFinal();order=$$('.sheet').map(s=>s.dataset.id);cur=Math.max(0,order.indexOf(keep));
  $$('[data-k]').forEach(el=>{el.textContent=V[el.dataset.k]??''});
  $('#monoTx').innerHTML=`${esc((V.p1[0]||'').toUpperCase())}<i>&amp;</i>${esc((V.p2[0]||'').toUpperCase())}`;
  $('#navSalam').hidden=!order.includes('salam');
+ $('#pgn').innerHTML=order.map(()=>'<i></i>').join('');
  const VQ=encodeURIComponent(V.tempatPenuh);
  if($('#gm'))$('#gm').href='https://www.google.com/maps/search/?api=1&query='+VQ;
  if($('#wz'))$('#wz').href='https://waze.com/ul?q='+VQ+'&navigate=yes';
@@ -358,7 +365,7 @@ let scene='cover';
 const fade=swap=>new Promise(res=>{if(still){swap();res();return}const v=$('#veil');v.classList.add('on');setTimeout(()=>{swap();requestAnimationFrame(()=>{v.classList.remove('on');setTimeout(res,560)})},560)});
 const goScene=s=>{scene=s;for(const id of ['cover','collage','sheets','final'])$('#'+id).hidden=id!==s;
  if(s==='collage'){const c=$('#collage');c.classList.remove('play');void c.offsetWidth;c.classList.add('play')}
- if(s==='sheets'){fitAll();doaArmed=false;setTimeout(()=>doaArmed=true,900)}
+ if(s==='sheets'){fitAll();pageNow();doaArmed=false;setTimeout(()=>doaArmed=true,900)}
  if(s==='final')fitAll()};
 const openEnv=()=>{if($('#cover').classList.contains('open'))return;$('#cover').classList.add('open');startM();
  setTimeout(()=>fade(()=>goScene('collage')),still?0:2900)};
@@ -373,7 +380,8 @@ const watch=()=>{io&&io.disconnect();doaIO&&doaIO.disconnect();
  // reaching the end washes the screen in navy ink, then the closing frame
  doaIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&x.intersectionRatio>.6&&doaArmed&&scene==='sheets'){doaArmed=false;ink(()=>goScene('final'))}}),{root:sc,threshold:[.6,.9]});
  doaIO.observe($('#toDoa'))};
-const goSheet=id=>{const el=document.getElementById('s-'+id);if(!el)return;const y=el.offsetTop-$('#sheetWrap').offsetTop-Math.max(0,(sc.clientHeight-el.offsetHeight)/2);sc.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
+const goSheet=id=>{const i=order.indexOf(id);if(i<0)return;sc.scrollTo({top:i*sc.clientHeight,behavior:'smooth'})};
+sc.addEventListener('scroll',()=>{if(!sc._r){sc._r=1;requestAnimationFrame(()=>{sc._r=0;pageNow()})}},{passive:true});
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goSheet(b.dataset.go)});
 $('#sheetWrap').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goSheet(b.dataset.go)});
 let sx=0,sy=0,st=0;
@@ -399,7 +407,7 @@ const wire=()=>{
   $('#doneNote').textContent=sent?'Jawapan anda sudah sampai kepada tuan rumah.':'Tekan butang di atas untuk hantar jawapan kepada tuan rumah.';
   $('#doneTx').textContent=att==='Hadir'?`${n}, kami nantikan kehadiran anda (${b}).`:`${n}, terima kasih atas makluman dan doa anda.`;
   if(u)$('#wish').innerHTML=`<div class="big2">${esc(n)}</div><p class="p wish">“${esc(u)}”</p>`;
-  f.style.display='none';$('#done').style.display='block'};
+  f.style.display='none';$('#done').style.display='block';fitPage($('#s-rsvp'))};
  const cp=$('#cp');if(cp)cp.onclick=async()=>{const n=(K.sumbangan?.akaun||'').replace(/\D/g,'');try{await navigator.clipboard.writeText(n);toast('No. akaun disalin')}catch(_){toast('Tekan lama untuk salin')}};
  const rr=$('#reread');if(rr)rr.onclick=()=>fade(()=>{goScene('sheets');sc.scrollTop=0});
  const ag=$('#again');if(ag)ag.onclick=()=>fade(()=>{$('#cover').classList.remove('open');goScene('cover');
