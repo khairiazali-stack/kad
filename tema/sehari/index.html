@@ -60,9 +60,9 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #cover{z-index:5;transition:opacity .9s ease,filter .9s ease}
 .masuk #cover{opacity:0;filter:blur(6px);pointer-events:none}
 #cover.gone{visibility:hidden}
-.ct1{position:absolute;left:0;right:0;top:10%;display:flex;justify-content:center;align-items:baseline;gap:.25em;white-space:nowrap}
-.ct1 .a{font:500 7.4cqw/1 "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--ink)}
-.ct1 .b{font:400 10.5cqw/1.05 "Great Vibes",cursive;color:var(--gold);text-shadow:0 1px 0 #ffffffb3;padding-right:.1em}
+.ct1{position:absolute;left:0;right:0;top:10.5%;display:flex;justify-content:center;gap:.42em;white-space:nowrap;font:600 6.2cqw/1 Cinzel,serif;letter-spacing:.16em;color:var(--gold);text-shadow:0 1px 0 #ffffffb3}
+.ct1 .a,.ct1 .b{font:inherit;letter-spacing:inherit;color:inherit}
+
 .crest{position:absolute;left:50%;top:21%;width:76cqw;aspect-ratio:739/760;transform:translateX(-50%);background:url(img/perisai.webp) center/contain no-repeat}
 .crest .mono,.crestS .mono{position:absolute;left:18.5%;right:17.5%;top:7%;bottom:24%;display:flex;align-items:center;justify-content:center}
 .crestS{position:relative;width:calc(var(--k,1)*42cqw);aspect-ratio:739/760;background:url(img/perisai.webp) center/contain no-repeat;margin-bottom:-.6em}
@@ -172,12 +172,22 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .kp img{width:100%;height:auto;display:block;animation:goyang var(--g,2.8s) ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #5a2a3530)}
 @keyframes jatuh{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,30px),112vh,0)}}
 @keyframes goyang{from{transform:translateX(-14px) rotate(var(--r0,-30deg)) rotateX(10deg) rotateY(-20deg)}to{transform:translateX(14px) rotate(var(--r1,40deg)) rotateX(55deg) rotateY(35deg)}}
+/* gold butterflies that stay with the flowers */
+#rama{position:absolute;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.rm{position:absolute;left:0;top:0;width:var(--z,20px);height:var(--z,20px);will-change:transform;filter:drop-shadow(0 2px 3px #6b4a1240)}
+.rm svg{display:block;width:100%;height:100%;overflow:visible}
+.rm .wl,.rm .wr{transform-box:view-box;transform-origin:50% 50%;animation:kepak var(--fd,.28s) ease-in-out infinite alternate}
+.rm.hinggap .wl,.rm.hinggap .wr{animation-duration:1.6s}
+@keyframes kepak{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.ch,.lb{opacity:1}}
 </style>
 </head>
 <body>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="emasA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9b0"/><stop offset=".45" stop-color="#d9aa4a"/><stop offset="1" stop-color="#8f6420"/></linearGradient>
+ <linearGradient id="emasB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#c8962f"/></linearGradient>
+ <g id="sayap"><path d="M-1-2C-6-24-22-46-40-44-52-42-50-24-42-14-32-3-14 0-1 1Z"/><path d="M-1 3C-14 4-30 9-33 22-36 36-22 44-12 36-5 30-2 18-1 7Z"/></g>
  <g id="flour"><path d="M-90 0H-22M22 0H90" stroke="currentColor" stroke-width="1"/><path d="M-22 0C-16-7-8-7-4-2-1 2 3 2 6-1 9-4 14-4 16 0 14 4 9 4 6 1 3-2-1-2-4 2-8 7-16 7-22 0Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="currentColor"/><path d="M-100 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M94 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" fill="none" stroke="currentColor" stroke-width="1"/></g>
 </defs></svg>
 <div class="app" id="app">
@@ -209,7 +219,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
  <div class="bunga sl" aria-hidden="true"><img src="img/bunga-jalur.webp" alt=""></div><div class="bunga sr" aria-hidden="true"><img src="img/bunga-jalur.webp" alt=""></div>
  <div class="bunga tr" aria-hidden="true"><img src="img/bunga-sudut.webp" alt=""></div><div class="bunga bl" aria-hidden="true"><img src="img/bunga-sudut.webp" alt=""></div>
- <div id="kelopak" aria-hidden="true"></div>
+ <div id="kelopak" aria-hidden="true"></div><div id="rama" aria-hidden="true"></div>
  <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -400,6 +410,40 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad)
 paint(window.KAD||{});
 addEventListener('resize',fitAll);
 document.fonts&&document.fonts.ready.then(()=>{fitAll();fitName()});
+}
+</script>
+<script>
+/* ---------- gold butterflies: each keeps to a cluster of flowers ---------- */
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still){
+const app=$('#app'),box=$('#rama');
+const w='<use href="#sayap" fill="url(#emasA)" stroke="#a87a26" stroke-width="2"/><path d="M-6-8-30-34M-6 8-24 28" stroke="url(#emasB)" stroke-width="3" fill="none" opacity=".7"/>';
+const svg=`<svg viewBox="-50 -50 100 100"><g class="wl">${w}</g><g class="wr"><g transform="scale(-1 1)">${w}</g></g><path d="M0-15V18" stroke="#7a561a" stroke-width="5" stroke-linecap="round"/><path d="M0-15-6-26M0-15 6-26" stroke="#7a561a" stroke-width="1.6" fill="none"/></svg>`;
+// the flower clusters in view: side sprays on the front page, corner bouquets inside the card
+const zones=()=>{const a=app.getBoundingClientRect(),inside=app.classList.contains('masuk');
+ return [...document.querySelectorAll(inside?'.bunga.bl,.bunga.tr':'.bunga.sl,.bunga.sr')].map(el=>{const r=(el.querySelector('img')||el).getBoundingClientRect();
+  const L=Math.max(r.left,a.left)-a.left+8,R=Math.min(r.right,a.right)-a.left-8,T=Math.max(r.top,a.top)-a.top+8,Bm=Math.min(r.bottom,a.bottom)-a.top-8;
+  return R-L>20&&Bm-T>20?{L,R,T,B:Bm}:null}).filter(Boolean)};
+const B=[];
+const pickT=b=>{const z=zones();if(!z.length)return;const q=z[b.zi%z.length];b.tx=q.L+Math.random()*(q.R-q.L);b.ty=q.T+Math.random()*(q.B-q.T)};
+for(let i=0;i<4;i++){const el=document.createElement('div');el.className='rm';const sz=17+Math.random()*6;el.style.setProperty('--z',sz.toFixed(1)+'px');el.style.setProperty('--fd',(.22+Math.random()*.12).toFixed(2)+'s');el.innerHTML=svg;box.appendChild(el);
+ const b={el,sz,zi:i,x:0,y:0,a:-Math.PI/2,v:0,t:Math.random()*9,rest:0,tx:0,ty:0,init:false};B.push(b)}
+let last=0,retarget=0;
+const step=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;retarget-=dt;
+ if(retarget<=0){retarget=2.5;B.forEach(b=>{if(!b.init){pickT(b);b.x=b.tx;b.y=b.ty;b.init=b.tx!==undefined&&!isNaN(b.tx)}})}
+ for(const b of B){if(!b.init)continue;b.t+=dt;
+  if(b.rest>0){b.rest-=dt;b.el.classList.add('hinggap');if(b.rest<=0){b.el.classList.remove('hinggap');pickT(b)}}
+  else{const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);
+   if(d<6){if(Math.random()<.45)b.rest=1+Math.random()*2.2;else pickT(b)}
+   const ta=Math.atan2(dy,dx)+Math.sin(b.t*3.1)*.6;let da=ta-b.a;da=Math.atan2(Math.sin(da),Math.cos(da));b.a+=da*Math.min(1,dt*3.2);
+   b.v=d>70?Math.min(150,d*.9):Math.min(46,Math.max(16,d*1.2));b.x+=Math.cos(b.a)*b.v*dt;b.y+=Math.sin(b.a)*b.v*dt}
+  b.el.style.transform=`translate(${(b.x-b.sz/2).toFixed(1)}px,${(b.y-b.sz/2+(b.rest>0?0:Math.sin(b.t*8)*2)).toFixed(1)}px) rotate(${(b.a*180/Math.PI+90).toFixed(0)}deg)`}
+ requestAnimationFrame(step)};
+// when the card opens or closes, every butterfly flies over to the new flowers
+new MutationObserver(()=>setTimeout(()=>B.forEach(b=>{b.rest=0;b.el.classList.remove('hinggap');pickT(b)}),900)).observe(app,{attributes:true,attributeFilter:['class']});
+setTimeout(()=>requestAnimationFrame(step),1400);
+}
 }
 </script>
 </body>
