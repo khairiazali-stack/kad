@@ -46,11 +46,11 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .latar{position:absolute;inset:0;background:#f3f1f4 url(img/latar.webp) center/cover no-repeat;transform:scale(1.18);transform-origin:50% 55%;transition:transform 2.6s cubic-bezier(.2,.6,.2,1)}
 .masuk .latar{transform:none}
 .latar::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 46%,#ffffffb3,#fff0 70%)}
-.tepi{position:absolute;top:0;bottom:0;width:calc(var(--W)*.25);z-index:7;pointer-events:none;background:url(img/bunga-jalur.webp) 0 -4%/100% auto repeat-y;filter:drop-shadow(0 4px 6px #5a2a3a30)}
-.tepi.kiri{left:calc(var(--W)*-.075)}
-.tepi.kanan{right:calc(var(--W)*-.075);transform:scaleX(-1);background-position:0 46%}
+.tepi{position:absolute;top:0;bottom:0;width:calc(var(--W)*.1875);z-index:7;pointer-events:none;background:url(img/bunga-jalur.webp) 0 -4%/100% auto repeat-y;filter:drop-shadow(0 4px 6px #5a2a3a30)}
+.tepi.kiri{left:calc(var(--W)*-.056)}
+.tepi.kanan{right:calc(var(--W)*-.056);transform:scaleX(-1);background-position:0 46%}
 
-.stage{position:absolute;left:20%;right:20%;top:calc(env(safe-area-inset-top) + 60px);bottom:calc(env(safe-area-inset-bottom) + 122px);container-type:size}
+.stage{position:absolute;left:16%;right:16%;top:calc(env(safe-area-inset-top) + 60px);bottom:calc(env(safe-area-inset-bottom) + 122px);container-type:size}
 .pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .4s ease,transform .5s ease,visibility 0s .4s}
 .pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .28s,transform .8s cubic-bezier(.2,.7,.2,1) .28s,visibility 0s}
 .in{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--k,1)*6.3cqw);text-align:center}
@@ -151,20 +151,37 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .open .pintu{transition:transform 1.8s cubic-bezier(.55,.05,.25,1) .55s,opacity .5s 1.9s}
 .open .dL{transform:rotateY(94deg);opacity:0}.open .dR{transform:rotateY(-94deg);opacity:0}
 .open .pintu::after{opacity:1;transition:opacity 1.6s .55s}
-#lencana{position:absolute;left:50%;top:46%;width:calc(var(--W)*.64);aspect-ratio:704/720;transform:translate(-50%,-50%);border:0;padding:0;background:url(img/lencana.webp) center/contain no-repeat;cursor:pointer;container-type:inline-size;filter:drop-shadow(0 10px 16px #4a1a2a40);transition:transform .8s cubic-bezier(.4,0,.2,1) 1.3s,opacity .5s 1.4s;border-radius:50%}
-#lencana .t{position:absolute;left:50%;top:50.4%;width:54%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.4cqw;color:var(--ink)}
-#lencana .t .cap{font-size:4cqw;letter-spacing:.22em}
-#lencana .t .nm{font:400 11.5cqw/1 "Great Vibes",cursive;color:var(--rose);white-space:nowrap}
-#lencana .t .amp{font:400 7cqw/1 "Great Vibes",cursive;color:var(--ink)}
-#lencana .t .dt{font:700 3.8cqw Cinzel,serif;letter-spacing:.1em;margin-top:1.4cqw}
+.lenT{position:absolute;left:50%;top:41.5%;width:58%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:var(--ink);text-align:center}
+.lenT .cap{font-size:3.6cqw;letter-spacing:.22em}
+.lenT .nm{font:400 9.6cqw/1.05 "Great Vibes",cursive;color:var(--rose);white-space:nowrap}
+.lenT .amp{font:400 6cqw/1 "Great Vibes",cursive;color:var(--ink)}
+.lenT .dt{font:700 3.5cqw Cinzel,serif;letter-spacing:.1em;margin-top:.8cqw}
+.badge{width:calc(var(--W)*.66);aspect-ratio:720/712;background:url(img/lencana-hati.webp) center/contain no-repeat;container-type:inline-size}
+#lencana{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;filter:drop-shadow(0 10px 16px #4a1a2a40);border-radius:40%;transition:opacity 0s 1.9s}
 #lencana:focus-visible{outline:3px solid #d9829f;outline-offset:4px}
-.open #lencana{transform:translate(-50%,-50%) scale(1.35);opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s ease .15s}
+.open #lencana{opacity:0;pointer-events:none;transition:opacity 0s}
+.lh{position:absolute;top:46%;margin-top:calc(var(--W)*-.326);z-index:1;pointer-events:none;opacity:0;filter:drop-shadow(0 10px 16px #4a1a2a40);transition:transform .5s cubic-bezier(.4,0,.2,1) 1.2s,opacity 0s 1.9s}
+.dL .lh{left:calc(var(--W)*.17);clip-path:inset(-20% 49.6% -20% -20%)}
+.dR .lh{left:calc(var(--W)*-.328);clip-path:inset(-20% -20% -20% 49.6%)}
+.open .lh{opacity:1;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity 0s}
+.open .dL .lh{transform:translateX(-6px)}.open .dR .lh{transform:translateX(6px)}
 .hint{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:#ffffffd9;border:1px solid var(--sil);color:var(--rose);font:600 11px Cinzel,serif;letter-spacing:.2em;white-space:nowrap;opacity:0;animation:fade 1s 1.2s forwards,blink 2.4s 2.2s ease-in-out infinite;box-shadow:0 4px 12px #0001}
 .open .hint{animation:none;opacity:0;transition:opacity .3s}
 .kilau{position:absolute;width:14px;height:14px;pointer-events:none;opacity:0;animation:kilau 2.6s ease-in-out infinite}
 .kilau svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 3px #fff)}
 @keyframes kilau{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.9}}
 .open .kilau{display:none}
+/* crystal butterflies and white petals */
+#bf{position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.bfly{position:absolute;left:0;top:0;will-change:transform;filter:drop-shadow(0 2px 3px #5a4a6a40) drop-shadow(0 0 4px #fff)}
+.bfly svg{display:block;width:100%;height:100%;overflow:visible}
+.wl,.wr{transform-box:view-box;transform-origin:50% 50%;animation:wflap var(--fd,.3s) ease-in-out infinite alternate}
+@keyframes wflap{from{transform:scaleX(1)}to{transform:scaleX(.28)}}
+#kelopak{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.kp{position:absolute;top:-6%;width:var(--s,11px);height:calc(var(--s,11px)*1.25);will-change:transform;animation:jatuh var(--d,10s) linear var(--dl,0s) infinite}
+.kp svg{width:100%;height:100%;display:block;animation:goyang var(--g,2.6s) ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px #6a5a6a33)}
+@keyframes jatuh{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,30px),112vh,0)}}
+@keyframes goyang{from{transform:translateX(-10px) rotate(-35deg) rotateX(0)}to{transform:translateX(10px) rotate(40deg) rotateX(60deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 </style>
 </head>
@@ -181,20 +198,28 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
    <button data-go="majlis"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lokasi</button>
    <button data-go="rsvp"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>RSVP</button>
    <button data-go="sumbangan" id="navSum"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="m3 8 9 6 9-6"/></svg>Sumbangan</button>
-   <button data-go="doa"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Hubungi</button>
+   <button data-go="hubungi"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Hubungi</button>
    <button id="mu" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Muzik</button>
   </nav>
  </section>
 
  <section class="scene" id="cover" aria-label="Muka depan">
-  <div class="pintu dL"></div><div class="pintu dR"></div>
-  <button id="lencana" type="button" aria-label="Buka jemputan"><span class="t"><span class="cap" id="cTaj">Walimatulurus</span><span class="nm" id="cP1"></span><span class="amp">&amp;</span><span class="nm" id="cP2"></span><span class="dt" id="cDt"></span></span></button>
+  <div class="pintu dL"><div class="badge lh" aria-hidden="true"><span class="lenT"></span></div></div><div class="pintu dR"><div class="badge lh" aria-hidden="true"><span class="lenT"></span></div></div>
+  <button id="lencana" class="badge" type="button" aria-label="Buka jemputan"><span class="lenT"></span></button>
   <div class="hint">Sentuh untuk membuka</div>
  </section>
 
  <div class="tepi kiri" aria-hidden="true"></div><div class="tepi kanan" aria-hidden="true"></div>
+ <div id="kelopak" aria-hidden="true"></div><div id="bf" aria-hidden="true"></div>
  <div class="toast" id="toast" role="status"></div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="kr1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#cfe0ff"/><stop offset=".55" stop-color="#ead6ff"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#a9b5d2"/></linearGradient>
+ <linearGradient id="kr2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#dfe7f7" stop-opacity=".2"/></linearGradient>
+ <radialGradient id="kp1" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#fbf7f9"/><stop offset="1" stop-color="#eadde4"/></radialGradient>
+ <g id="wing"><path d="M-1-2C-6-24-22-46-40-44-52-42-50-24-42-14-32-3-14 0-1 1Z"/><path d="M-1 3C-14 4-30 9-33 22-36 36-22 44-12 36-5 30-2 18-1 7Z"/></g>
+ <g id="facet"><path d="M-3-4-38-38M-3-4-44-16M-3 6-28 30M-3 6-34 14" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/><path d="M-8-10-30-36-40-20Z" fill="url(#kr2)"/></g>
+</defs></svg>
 
 <script src="butiran.js"></script>
 <script>
@@ -257,10 +282,12 @@ const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[];
  P.push(page('ucapan',`<div class="h">Ucapan &amp; Doa</div><div id="wish"><p class="p verse" style="font-size:.95em">Titipkan ucapan dan doa anda buat kedua mempelai.</p></div><button class="btn o" type="button" data-go="rsvp">Tulis ucapan</button><img class="jambak" src="img/jambak.webp" alt="">`));
  if(hasS)P.push(page('sumbangan',`<div class="h">Sumbangan</div><p class="p verse" style="font-size:.92em">Kehadiran dan doa anda sudah memadai. Jika ingin memberi tanda kasih:</p>
   ${s.qr?`<img class="qr" src="${esc(s.qr)}" alt="Kod QR DuitNow">`:''}<div class="capS">${esc(V.bank)}</div><div style="white-space:nowrap"><span class="acc">${esc(V.akaun)}</span><button class="salin" id="cp" type="button">Salin</button></div><div class="nmB" style="font-size:.92em">${esc(V.bNama)}</div>`));
+ P.push(page('hubungi',`<div class="h">Hubungi</div><p class="p verse" style="font-size:.92em">Untuk sebarang pertanyaan, sila hubungi:</p><hr class="rule">
+  <div class="cts">${(K.hubungi||[]).filter(c=>c&&c[0]).map(c=>`<div class="ct"><div><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div><a class="ic" href="https://wa.me/${tel6(c[2])}" aria-label="WhatsApp ${esc(c[0])}">${ico.wa}</a><a class="ic f" href="tel:+${tel6(c[2])}" aria-label="Telefon ${esc(c[0])}">${ico.tel}</a></div>`).join('')}</div>`));
  P.push(page('doa',`<div class="ar" style="font-size:1.45em" lang="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-  <p class="p" style="font-size:.86em;font-weight:600">Ya Allah Ya Tuhan kami, berkatilah perkahwinan ini. Limpahkanlah rahmat dan kasih sayang kepada kedua mempelai, kurniakanlah zuriat yang soleh dan solehah, dan kekalkanlah jodoh mereka hingga ke jannah.</p>
+  <p class="p" style="font-size:.9em;font-weight:600">Ya Allah Ya Tuhan kami, berkatilah perkahwinan ini. Limpahkanlah rahmat dan kasih sayang kepada kedua mempelai, kurniakanlah zuriat yang soleh dan solehah, dan kekalkanlah jodoh mereka hingga ke jannah.</p>
   <div class="ar" style="font-size:1.2em" lang="ar">آمِيْن يَا رَبَّ الْعَالَمِيْن</div><hr class="rule">
-  <div class="h" style="font-size:1.5em">Hubungi</div><div class="cts">${(K.hubungi||[]).filter(c=>c&&c[0]).map(c=>`<div class="ct"><div><b>${esc(c[0])}</b><small>${esc(c[1])}</small></div><a class="ic" href="https://wa.me/${tel6(c[2])}" aria-label="WhatsApp ${esc(c[0])}">${ico.wa}</a><a class="ic f" href="tel:+${tel6(c[2])}" aria-label="Telefon ${esc(c[0])}">${ico.tel}</a></div>`).join('')}</div>
+  ${V.doa?`<p class="p verse" style="font-size:.9em">${esc(V.doa)}</p>`:''}<div class="h" style="font-size:1.4em">${esc(V.p1)} &amp; ${esc(V.p2)}</div>
   <button class="btn o" type="button" id="again">Tutup kad</button>`));
  return P.join('')};
 
@@ -270,7 +297,7 @@ const fitPage=pg=>{const box=pg.querySelector('.in');if(!box||!box.clientHeight)
  box.style.overflowY=box.scrollHeight>box.clientHeight+1?'auto':'hidden'};
 const fitAll=()=>$$('.pg').forEach(fitPage);
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
- $('#cTaj').textContent=V.tajuk;$('#cP1').textContent=V.p1;$('#cP2').textContent=V.p2;$('#cDt').textContent=V.tarikhTitik;
+ $$('.lenT').forEach(t=>t.innerHTML=`<span class="cap">${esc(V.tajuk)}</span><span class="nm">${esc(V.p1)}</span><span class="amp">&amp;</span><span class="nm">${esc(V.p2)}</span><span class="dt">${esc(V.tarikhTitik)}</span>`);
  const keep=order[cur];$$('.pg').forEach(p=>p.remove());$('#stage').insertAdjacentHTML('beforeend',build());order=$$('.pg').map(p=>p.dataset.id);cur=Math.max(0,order.indexOf(keep));
  $('#navSum').hidden=!order.includes('sumbangan');
  $('#dots').innerHTML=order.map(()=>'<i></i>').join('');
@@ -314,7 +341,7 @@ pgEl.addEventListener('touchend',e=>{if(!tracking)return;tracking=false;const t=
 
 /* ---------- cover: doors open, badge lifts away ---------- */
 let coverT;
-const openCover=()=>{const c=$('#cover');if(c.classList.contains('open'))return;show(0,true);fitAll();c.classList.add('open');$('#app').classList.add('masuk');startM();
+const openCover=()=>{const c=$('#cover');if(c.classList.contains('open'))return;show(0,true);fitAll();c.classList.add('open');$('#app').classList.add('masuk');startM();window.__bfBurst&&window.__bfBurst();
  clearTimeout(coverT);coverT=setTimeout(()=>c.classList.add('gone'),still?0:2600)};
 const closeCover=()=>{const c=$('#cover');clearTimeout(coverT);c.classList.remove('gone');void c.offsetWidth;requestAnimationFrame(()=>{c.classList.remove('open');$('#app').classList.remove('masuk')});setTimeout(()=>$('#lencana').focus({preventScroll:true}),1600)};
 $('#lencana').onclick=openCover;$('#tutup').onclick=closeCover;
@@ -357,6 +384,34 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad)
 paint(window.KAD||{});
 addEventListener('resize',fitAll);
 document.fonts&&document.fonts.ready.then(fitAll);
+}
+</script>
+<script>
+/* ---------- crystal butterflies and white petals ---------- */
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app=$('#app'),box=$('#bf'),BF=[];
+const w='<use href="#wing" fill="url(#kr1)" stroke="#8e98b2" stroke-width="2.6"/><use href="#facet"/>';
+const svg=`<svg viewBox="-50 -50 100 100"><g class="wl">${w}</g><g class="wr"><g transform="scale(-1 1)">${w}</g></g><path d="M0-14V18" stroke="#9aa0b0" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-16" r="4" fill="#fff"/></svg>`;
+const dims=()=>{const r=app.getBoundingClientRect();return[r.width,r.height]};
+const add=(o={})=>{const[W,H]=dims();const el=document.createElement('div');el.className='bfly';const sz=o.sz||(15+Math.random()*8);el.style.width=el.style.height=sz+'px';
+ el.style.setProperty('--fd',(.2+Math.random()*.14).toFixed(2)+'s');el.innerHTML=svg;box.appendChild(el);
+ BF.push({el,sz,x:o.x??Math.random()*W,y:o.y??H+20,a:o.a??(-Math.PI/2+(Math.random()-.5)),v:o.v??(24+Math.random()*22),p:Math.random()*99,free:!!o.free,t:0})};
+let last=0;
+const step=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;const[W,H]=dims(),m=34;
+ for(let i=BF.length-1;i>=0;i--){const b=BF[i];b.t+=dt;b.a+=(Math.sin(b.t*1.4+b.p)*1.2+Math.sin(b.t*.5+b.p*2)*.8)*dt;
+  if(!b.free&&(b.x<m||b.x>W-m||b.y<m||b.y>H-m)){const ta=Math.atan2(H/2-b.y,W/2-b.x);let d=ta-b.a;d=Math.atan2(Math.sin(d),Math.cos(d));b.a+=d*1.8*dt}
+  b.x+=Math.cos(b.a)*b.v*dt;b.y+=Math.sin(b.a)*b.v*dt;
+  if(b.free&&(b.x<-40||b.x>W+40||b.y<-40||b.y>H+40)){b.el.remove();BF.splice(i,1);continue}
+  b.el.style.transform=`translate(${(b.x-b.sz/2).toFixed(1)}px,${(b.y-b.sz/2+Math.sin(b.t*9+b.p)*2).toFixed(1)}px) rotate(${(b.a*180/Math.PI+90).toFixed(1)}deg)`}
+ requestAnimationFrame(step)};
+if(!still){requestAnimationFrame(step);setTimeout(()=>{for(let k=0;k<7;k++)setTimeout(add,k*900)},1200)}
+window.__bfBurst=()=>{if(still)return;const[W,H]=dims();
+ for(let k=0;k<14;k++)setTimeout(()=>add({x:W/2+(Math.random()-.5)*60,y:H*.46+(Math.random()-.5)*60,a:-Math.PI/2+(Math.random()-.5)*2.8,v:70+Math.random()*60,free:Math.random()<.6,sz:12+Math.random()*8}),300+k*90)};
+// soft white petals drifting down
+if(!still){const kp=$('#kelopak');const pet='<svg viewBox="-10 -12 20 24"><path d="M0-11C7-9 9-2 8 3 7 8 3 11 0 11-3 11-7 8-8 3-9-2-7-9 0-11Z" fill="url(#kp1)"/><path d="M0-9C1-3 1 3 0 9" stroke="#e7d9e0" stroke-width=".8" fill="none"/></svg>';
+ for(let i=0;i<16;i++){const e=document.createElement('i');e.className='kp';e.innerHTML=pet;const d=8+Math.random()*7;
+  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(8+Math.random()*7).toFixed(1)}px;--d:${d.toFixed(1)}s;--dl:${(-Math.random()*d).toFixed(1)}s;--x:${((Math.random()-.5)*120).toFixed(0)}px;--g:${(2+Math.random()*1.6).toFixed(1)}s;opacity:${(.75+Math.random()*.25).toFixed(2)}`;kp.appendChild(e)}}
 }
 </script>
 </body>
