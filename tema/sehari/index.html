@@ -15,7 +15,8 @@
    PICTURE: the person's own linen, silver crest, line-art frame, floral oval frame and watercolour peonies
    COLOUR and TYPE: linen white, charcoal ink, silver grey, dusty rose; Great Vibes script, Cormorant body, Cinzel caps, Amiri Arabic
    LAYOUT: one phone-shaped stage; the crest cover, then a framed column of pages that fade through white */
-:root{color-scheme:light;--ink:#3a3638;--mut:#6f6869;--rose:#a8606e;--sil:#c9c6c8}
+:root{color-scheme:light;--ink:#3a3638;--mut:#6f6869;--rose:#a8606e;--sil:#c9c6c8;--gold:#9e7624}
+.gold{color:var(--gold)!important;text-shadow:0 1px 0 #ffffffb3,0 0 1px #7a5a1a40}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;background:#e8e5e1}
@@ -61,13 +62,13 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #cover.gone{visibility:hidden}
 .ct1{position:absolute;left:0;right:0;top:7.5%;text-align:center}
 .ct1 .a{font:500 7.4cqw/1 "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--ink)}
-.ct1 .b{font:400 10cqw/1.05 "Great Vibes",cursive;color:var(--ink);margin-top:.5cqw}
+.ct1 .b{font:400 10cqw/1.05 "Great Vibes",cursive;color:var(--gold);text-shadow:0 1px 0 #ffffffb3;margin-top:.5cqw}
 .crest{position:absolute;left:50%;top:21%;width:76cqw;aspect-ratio:739/760;transform:translateX(-50%);background:url(img/perisai.webp) center/contain no-repeat}
 .crest .mono{position:absolute;left:18.5%;right:17.5%;top:7%;bottom:24%;display:flex;align-items:center;justify-content:center}
-.mono .m1,.mono .m2{font:400 31cqw/1 "Great Vibes",cursive;color:#4a4547;padding:.12em .05em 0}
+.mono .m1,.mono .m2{font:400 31cqw/1 "Great Vibes",cursive;color:var(--gold);padding:.12em .05em 0}
 .mono .m1{margin-right:-.3em;position:relative;top:-.06em}
 .mono .m2{margin-left:-.06em;position:relative;top:.08em}
-.cnm{position:absolute;left:4%;right:4%;top:66.5%;text-align:center;font:400 12cqw/1.1 "Great Vibes",cursive;color:var(--ink);white-space:nowrap}
+.cnm{position:absolute;left:4%;right:4%;top:66.5%;text-align:center;font:400 12cqw/1.1 "Great Vibes",cursive;color:var(--gold);text-shadow:0 1px 0 #ffffffb3;white-space:nowrap}
 .pemisah{display:block;margin:0 auto;width:44cqw;height:auto;color:#8a8486}
 .cdv{position:absolute;left:0;right:0;top:75.5%}
 .cdt{position:absolute;left:0;right:0;top:78.5%;text-align:center;font:500 5.4cqw/1.35 "Cormorant Garamond",serif;color:var(--mut)}
@@ -91,14 +92,16 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #glow.go2{animation:glow .9s ease}
 @keyframes glow{40%{opacity:.95}100%{opacity:0}}
 
-.h{font:400 2.05em/1.05 "Great Vibes",cursive;color:var(--ink)}
-.lbl{font:600 .62em Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.h{font:400 2.05em/1.05 "Great Vibes",cursive;color:var(--gold);text-shadow:0 1px 0 #ffffffb3}
+.lbl{font:700 .62em Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .kecil{font-size:.78em;color:var(--mut)}
 .p{margin:0;line-height:1.4}
 .nmB{font:600 .78em Cinzel,serif;letter-spacing:.1em;line-height:1.5}
-.nmS{font:400 1.6em/1.12 "Great Vibes",cursive;color:var(--ink)}
+.nmS{font:400 1.6em/1.12 "Great Vibes",cursive;color:var(--gold);text-shadow:0 1px 0 #ffffffb3}
 .verse{font-style:italic;font-size:.85em;color:var(--mut)}
-.monoS{font:400 2.6em/1 "Great Vibes",cursive;color:#4a4547;display:flex;justify-content:center}
+.monoS{font:400 2.6em/1 "Great Vibes",cursive;color:var(--gold);display:flex;justify-content:center}
+.monoS img{height:2.4em;width:auto;display:block}
+.crest .mono img{max-width:78%;max-height:92%;width:auto;height:auto;display:block;filter:drop-shadow(0 4px 6px #7a5a1a40)}
 .monoS span:first-child{margin-right:-.28em;position:relative;top:-.05em}
 .monoS span:last-child{position:relative;top:.07em}
 .rule{width:40%;height:1px;border:0;margin:.15em 0;background:linear-gradient(90deg,transparent,#9a9496,transparent)}
@@ -159,12 +162,20 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .kredit a{position:relative;display:inline-flex;align-items:center;gap:2px;min-height:12px;padding:1px 5px 1px 4px;border-radius:999px;background:#ffffffb3;border:1px solid #c9c6c899;color:#4b4a50;font:600 5px Cinzel,serif;letter-spacing:.1em;text-decoration:none;opacity:.8;-webkit-text-size-adjust:none;text-size-adjust:none}
 .kredit a::after{content:"";position:absolute;inset:-14px -8px}
 .kredit svg{width:6px;height:6px;fill:currentColor}
+/* petals drifting down */
+#kelopak{position:absolute;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.kp{position:absolute;top:-8%;width:var(--s,12px);height:calc(var(--s,12px)*1.2);will-change:transform;animation:jatuh var(--du,11s) linear var(--dl,0s) infinite}
+.kp svg{width:100%;height:100%;display:block;animation:goyang var(--g,2.8s) ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px #7a4a5530)}
+@keyframes jatuh{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,30px),112vh,0)}}
+@keyframes goyang{from{transform:translateX(-12px) rotate(-40deg) rotateX(0)}to{transform:translateX(12px) rotate(45deg) rotateX(60deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.ch,.lb{opacity:1}}
 </style>
 </head>
 <body>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="kpP" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#fff5f7"/><stop offset=".55" stop-color="#f6c9d3"/><stop offset="1" stop-color="#e59bab"/></radialGradient>
+ <radialGradient id="kpW" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#fbf6f3"/><stop offset="1" stop-color="#eaded9"/></radialGradient>
  <g id="flour"><path d="M-90 0H-22M22 0H90" stroke="currentColor" stroke-width="1"/><path d="M-22 0C-16-7-8-7-4-2-1 2 3 2 6-1 9-4 14-4 16 0 14 4 9 4 6 1 3-2-1-2-4 2-8 7-16 7-22 0Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="currentColor"/><path d="M-100 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M94 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" fill="none" stroke="currentColor" stroke-width="1"/></g>
 </defs></svg>
 <div class="app" id="app">
@@ -186,7 +197,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
  <section class="scene" id="cover" aria-label="Muka depan">
   <div class="fit" id="cfit">
    <div class="ct1"><div class="a" data-t>Utusan Raja</div><div class="b" data-t>Sehari</div></div>
-   <div class="crest lb" style="--d:.2s"><div class="mono"><span class="m1" id="cM1"></span><span class="m2" id="cM2"></span></div></div>
+   <div class="crest lb" style="--d:.2s"><div class="mono"></div></div>
    <div class="cnm" id="cNm" data-t></div>
    <div class="cdv lb" style="--d:1.6s"><svg class="pemisah" viewBox="-104 -10 208 20" aria-hidden="true"><use href="#flour"/></svg></div>
    <div class="cdt"><div id="cHari" data-t></div><div id="cTgl" data-t></div></div>
@@ -196,6 +207,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
  <div class="bunga sl" aria-hidden="true"><img src="img/bunga-jalur.webp" alt=""></div><div class="bunga sr" aria-hidden="true"><img src="img/bunga-jalur.webp" alt=""></div>
  <div class="bunga tr" aria-hidden="true"><img src="img/bunga-sudut.webp" alt=""></div><div class="bunga bl" aria-hidden="true"><img src="img/bunga-sudut.webp" alt=""></div>
+ <div id="kelopak" aria-hidden="true"></div>
  <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -247,7 +259,7 @@ const play=(root,base=0)=>{split(root);const chs=[...root.querySelectorAll('.ch'
 /* ---------- pages ---------- */
 const page=(id,inner,ov)=>`<section class="pg${ov?' ov':''}" id="p-${id}" data-id="${id}"><div class="in"><div class="c">${inner}</div></div></section>`;
 const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[],VQ=encodeURIComponent(V.tempatPenuh);
- P.push(page('salam',`<div class="monoS lb" style="--d:.1s"><span>${ini(V.p1)}</span><span>${ini(V.p2)}</span></div>
+ P.push(page('salam',`<div class="monoS lb" style="--d:.1s">${K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<span>${ini(V.p1)}</span><span>${ini(V.p2)}</span>`}</div>
   <div class="ar lb" style="font-size:1.45em;--d:.3s" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
   <div class="kecil" data-t>Assalamualaikum &amp; Salam Sejahtera</div>
   <div class="nmB" data-t>${(K.ibubapa||[]).filter(Boolean).map(x=>x.split(/\s+&\s+/).map(y=>esc(y.toUpperCase())).join('<br>&amp;<br>')).join('<br><br>')}</div>
@@ -287,7 +299,7 @@ const fitPage=pg=>{const box=pg.querySelector('.in');if(!box||!box.clientHeight)
  box.style.overflowY=box.scrollHeight>box.clientHeight+1?'auto':'hidden'};
 const fitAll=()=>$$('.pg').forEach(fitPage);
 const coverText=()=>{const c=$('#cfit');c.querySelectorAll('[data-split]').forEach(e=>{delete e.dataset.split});
- $('#cM1').textContent=ini(V.p1);$('#cM2').textContent=ini(V.p2);$('#cNm').textContent=`${V.p1} & ${V.p2}`;$('#cHari').textContent=V.hari;$('#cTgl').textContent=V.tarikhTitik;
+ const mono=$('#cfit .mono');mono.innerHTML=K.monogram?`<img src="${esc(K.monogram)}" alt="Monogram ${esc(V.p1)} dan ${esc(V.p2)}">`:`<span class="m1">${ini(V.p1)}</span><span class="m2">${ini(V.p2)}</span>`;$('#cNm').textContent=`${V.p1} & ${V.p2}`;$('#cHari').textContent=V.hari;$('#cTgl').textContent=V.tarikhTitik;
  requestAnimationFrame(fitName)};
 const fitName=()=>{const nm=$('#cNm');nm.style.fontSize='';if(nm.scrollWidth>nm.clientWidth)nm.style.fontSize=(parseFloat(getComputedStyle(nm).fontSize)*nm.clientWidth/nm.scrollWidth*.96)+'px'};
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
@@ -344,6 +356,10 @@ const closeCover=()=>{const a=$('#app');clearTimeout(coverT);$('#cover').classLi
  setTimeout(()=>{play($('#cfit'),.1);$('#buka').focus({preventScroll:true})},500)};
 $('#buka').onclick=openCover;$('#tutup').onclick=closeCover;
 setTimeout(()=>$$('.bunga.sl,.bunga.sr').forEach(b=>b.classList.add('on')),900);
+// peony petals drifting down
+if(!still){const kp=$('#kelopak');const pet=f=>`<svg viewBox="-10 -12 20 24"><path d="M0-11C6-10 9-4 8 2 7 8 3 11 0 11-3 11-7 8-8 2-9-4-6-10 0-11Z" fill="url(#${f})"/><path d="M0-8C1-3 1 3 0 8" stroke="#ffffff99" stroke-width=".8" fill="none"/></svg>`;
+ for(let i=0;i<18;i++){const e=document.createElement('i');e.className='kp';e.innerHTML=pet(i%3?'kpP':'kpW');const d=9+Math.random()*8;
+  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(9+Math.random()*8).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-Math.random()*d).toFixed(1)}s;--x:${((Math.random()-.3)*140).toFixed(0)}px;--g:${(2.2+Math.random()*1.8).toFixed(1)}s;opacity:${(.75+Math.random()*.25).toFixed(2)}`;kp.appendChild(e)}}
 
 /* ---------- interactive bits inside pages ---------- */
 let att='Hadir',sending=false;

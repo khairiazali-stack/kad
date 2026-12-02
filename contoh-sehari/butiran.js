@@ -5,12 +5,12 @@ window.KAD = {
  "tajuk": "Walimatulurus",
  "pengantin": [
   {
-   "p": "Khai",
-   "n": "Muhammad Khairul\nbin Azman"
+   "p": "Iskandar",
+   "n": "Muhammad Iskandar\nbin Zulkifli"
   },
   {
-   "p": "Amy",
-   "n": "Nur Amylia\nbinti Hassan"
+   "p": "Hazarina",
+   "n": "Nur Hazarina\nbinti Hassan"
   }
  ],
  "ibubapa": [
@@ -70,7 +70,7 @@ window.KAD = {
  "sumbangan": {
   "bank": "Maybank",
   "akaun": "1642 0098 1123",
-  "nama": "Nur Amylia binti Hassan",
+  "nama": "Nur Hazarina binti Hassan",
   "qr": "img/qr.png"
  },
  "hubungi": [
@@ -80,15 +80,15 @@ window.KAD = {
    "012-345 6789"
   ],
   [
-   "Azman",
+   "Zulkifli",
    "Bapa pengantin lelaki",
    "013-224 5566"
   ]
  ],
- "monogram": "",
+ "monogram": "img/monogram.png",
  "pembuka": [
   "Dengan penuh kesyukuran ke hadrat Ilahi,",
   "kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati"
  ],
- "hashtag": "#ShahmiFarhana"
+ "hashtag": "#IskandarHazarina"
 };

@@ -3,8 +3,8 @@ window.KAD = {
   tema: "sehari",
   tajuk: "Walimatulurus",
   pengantin: [
-    { p: "Aiman", n: "Muhammad Aiman\nbin Rashid" },
-    { p: "Sofea", n: "Nur Sofea\nbinti Kamal" }
+    { p: "Iskandar", n: "Muhammad Iskandar\nbin Zulkifli" },
+    { p: "Hazarina", n: "Nur Hazarina\nbinti Kamal" }
   ],
   ibubapa: ["Kamal bin Ahmad & Rosnah binti Ali"],
   jemput: "Dengan penuh rasa kesyukuran ke hadrat Allah SWT, kami dengan segala hormatnya menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan anakanda kami",
@@ -23,9 +23,9 @@ window.KAD = {
     ["4.00 PM", "Majlis bersurai"]
   ],
   rsvp: { wa: "012-345 6789", borang: "" },
-  sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Sofea binti Kamal", qr: "img/qr-contoh.png" },
-  hubungi: [["Kamal", "Bapa pengantin perempuan", "012-345 6789"], ["Rashid", "Bapa pengantin lelaki", "013-456 7890"]],
-  hashtag: "#AimanSofea",
-  monogram: "",
+  sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Hazarina binti Kamal", qr: "img/qr-contoh.png" },
+  hubungi: [["Kamal", "Bapa pengantin perempuan", "012-345 6789"], ["Zulkifli", "Bapa pengantin lelaki", "013-456 7890"]],
+  hashtag: "#IskandarHazarina",
+  monogram: "img/monogram.png",
   muzik: "audio/lagu.mp3"
 };
