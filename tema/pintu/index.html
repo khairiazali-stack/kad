@@ -113,7 +113,7 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #cover.open .leaf.a{transform:rotateY(-108deg);filter:brightness(.85)}
 #cover.open .leaf.b{transform:rotateY(108deg);filter:brightness(.85)}
 #cover.open #open{opacity:0}
-#cover.open{opacity:0;visibility:hidden;background-color:transparent}
+#cover.open{opacity:0;visibility:hidden;background-color:transparent;pointer-events:none}
 #cover.closing{transition:opacity 1s,visibility 0s,background-color .8s 3.4s}
 #cover.prep .leaf{transition:none!important}
 #cover.prep .leaf.a{transform:rotateY(-80deg)}#cover.prep .leaf.b{transform:rotateY(80deg)}
@@ -206,9 +206,8 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 body.statik .latar{display:block}
 body.statik #latarA{display:none}
 body.statik .s{z-index:4}
-body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;scroll-snap-align:center;z-index:1}
+body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;z-index:1}
 body.statik .cx{position:relative;inset:auto!important;top:auto!important;bottom:auto!important;width:73.2%;margin:0 auto;padding:calc(30*var(--uu)) 0}
-html:has(body.statik:not(.locked)){scroll-snap-type:y proximity}
 body.statik .page{background:transparent;box-shadow:none;position:relative;z-index:1;padding-top:calc(150*var(--uu));padding-bottom:calc(200*var(--uu))}
 .kredit{margin-top:calc(80*var(--u,0.42px));display:flex;justify-content:center}
 .kredit a{display:inline-flex;align-items:center;gap:2px;min-height:12px;padding:1px 5px 1px 4px;border-radius:999px;background:#ffffffb3;border:1px solid #e3c88f99;color:#6b4a2a;font:600 4px Cinzel,serif;letter-spacing:.1em;text-decoration:none;text-shadow:none;opacity:.8;-webkit-text-size-adjust:none;text-size-adjust:none}
@@ -490,7 +489,7 @@ $('#qrx').onclick=()=>qs.classList.remove('on');
 $('#cp').onclick=async()=>{const n=(K.sumbangan?.akaun||'').replace(/\D/g,'');try{await navigator.clipboard.writeText(n);toast('No. akaun disalin')}catch(_){const r=document.createRange();r.selectNodeContents($('#acc'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('Tekan lama untuk salin')}};
 
 /* ---------- wishes ---------- */
-$('#toR').onclick=()=>$('#rsvp').scrollIntoView({behavior:'smooth',block:'start'});
+$('#toR').onclick=()=>goSec($('#rsvp'));
 const showMine=(n,t)=>{$('#wish').innerHTML=`<div class="sc" style="font-size:calc(56*var(--u))">${esc(n)}</div><p class="p" style="font-style:italic">${esc(t)}</p>`};
 
 /* ---------- RSVP: Google Form if given, WhatsApp always offered ---------- */
@@ -518,7 +517,8 @@ $('#f').onsubmit=async e=>{e.preventDefault();if(sending)return;const n=$('#nm')
 const ico={wa:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z"/></svg>',tel:'<svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>'};
 
 /* nav & reveal */
-$('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};
+const goSec=el=>{if(!el)return;const r=el.getBoundingClientRect(),y=scrollY+r.top-Math.max(0,(innerHeight-r.height)/2);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
+$('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goSec(document.getElementById(b.dataset.go))};
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.12});
 $$('.rv').forEach(x=>io.observe(x));
 

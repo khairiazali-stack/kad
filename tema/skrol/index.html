@@ -162,9 +162,8 @@ body.opened .nav{transform:translate(-50%,0)}
 body.statik .latar{display:block}
 body.statik #latarA{display:none}
 body.statik .s{z-index:4}
-body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;scroll-snap-align:center;z-index:1}
+body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;z-index:1}
 body.statik .cx{position:relative;inset:auto!important;top:auto!important;bottom:auto!important;width:75%;margin:0 auto;padding:calc(30*var(--uu)) 0}
-html:has(body.statik:not(.locked)){scroll-snap-type:y proximity}
 body.statik main{position:relative;z-index:1;padding-top:calc(170*var(--uu));padding-bottom:calc(165*var(--uu))}
 body.statik .col{background:transparent}
 body.statik .latar{opacity:var(--lo,0)}
@@ -432,7 +431,8 @@ const ico={wa:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1
 /* reveal + nav */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
-$('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})};
+const goSec=el=>{if(!el)return;const r=el.getBoundingClientRect(),y=scrollY+r.top-Math.max(0,(innerHeight-r.height)/2);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
+$('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goSec(document.getElementById(b.dataset.go))};
 
 /* music */
 const bgm=$('#bgm');let on=false;
