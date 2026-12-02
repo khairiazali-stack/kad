@@ -157,7 +157,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .lenT .amp{color:var(--ink);font-size:.8em}
 .lenT .dt{font:700 5cqw Cinzel,serif;letter-spacing:.08em}
 .badge{width:calc(var(--W)*.33);aspect-ratio:720/712;background:url(img/lencana-hati.webp) center/contain no-repeat;container-type:inline-size}
-#lencana{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;filter:drop-shadow(0 10px 16px #4a1a2a40);border-radius:40%;transition:opacity 0s 1.9s}
+#lencana{-webkit-appearance:none;appearance:none;background-color:transparent;position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;filter:drop-shadow(0 10px 16px #4a1a2a40);border-radius:40%;transition:opacity 0s 1.9s}
 #lencana:focus-visible{outline:3px solid #d9829f;outline-offset:4px}
 .open #lencana{opacity:0;pointer-events:none;transition:opacity 0s}
 .lh{position:absolute;top:46%;margin-top:calc(var(--W)*-.1632);z-index:1;pointer-events:none;opacity:0;filter:drop-shadow(0 10px 16px #4a1a2a40);transition:transform .5s cubic-bezier(.4,0,.2,1) 1.2s,opacity 0s 1.9s}
@@ -204,7 +204,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
  </section>
 
  <section class="scene" id="cover" aria-label="Muka depan">
-  <div class="pintu dL"><div class="badge lh" aria-hidden="true"><span class="lenT"></span></div></div><div class="pintu dR"><div class="badge lh" aria-hidden="true"><span class="lenT"></span></div></div>
+  <div class="pintu dL"><div class="badge lh" aria-hidden="true" hidden><span class="lenT"></span></div></div><div class="pintu dR"><div class="badge lh" aria-hidden="true" hidden><span class="lenT"></span></div></div>
   <button id="lencana" class="badge" type="button" aria-label="Buka jemputan"><span class="lenT"></span></button>
   <div class="hint">Sentuh untuk membuka</div>
  </section>
@@ -343,9 +343,9 @@ pgEl.addEventListener('touchend',e=>{if(!tracking)return;tracking=false;const t=
 
 /* ---------- cover: doors open, badge lifts away ---------- */
 let coverT;
-const openCover=()=>{const c=$('#cover');if(c.classList.contains('open'))return;show(0,true);fitAll();c.classList.add('open');$('#app').classList.add('masuk');startM();window.__bfBurst&&window.__bfBurst();
+const openCover=()=>{const c=$('#cover');if(c.classList.contains('open'))return;$$('.lh').forEach(h=>h.hidden=false);fitBadge();void c.offsetWidth;show(0,true);fitAll();c.classList.add('open');$('#app').classList.add('masuk');startM();window.__bfBurst&&window.__bfBurst();
  clearTimeout(coverT);coverT=setTimeout(()=>c.classList.add('gone'),still?0:2600)};
-const closeCover=()=>{const c=$('#cover');clearTimeout(coverT);c.classList.remove('gone');void c.offsetWidth;requestAnimationFrame(()=>{c.classList.remove('open');$('#app').classList.remove('masuk')});setTimeout(()=>$('#lencana').focus({preventScroll:true}),1600)};
+const closeCover=()=>{const c=$('#cover');clearTimeout(coverT);c.classList.remove('gone');void c.offsetWidth;requestAnimationFrame(()=>{c.classList.remove('open');$('#app').classList.remove('masuk')});setTimeout(()=>{if(!c.classList.contains('open'))$$('.lh').forEach(h=>h.hidden=true);$('#lencana').focus({preventScroll:true})},2100)};
 $('#lencana').onclick=openCover;$('#tutup').onclick=closeCover;
 // crystal glints on the doors
 {const spots=[[18,12],[80,9],[30,30],[69,27],[47,22],[53,64],[22,78],[78,74],[40,88],[62,90],[12,55],[88,52]];
