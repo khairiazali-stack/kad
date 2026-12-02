@@ -54,7 +54,7 @@ async def share(out,slug,tema):
   os.system(f'python3 {os.path.dirname(os.path.abspath(__file__))}/prev.py {out}/index.html {out}/_p.html')
   async with async_playwright() as p:
     b=await p.chromium.launch();pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);await attach(pg)
-    await pg.goto(f'https://kad.test/{slug}/_p.html');await pg.wait_for_timeout(2500)
+    await pg.goto(f'https://kad.test/{slug}/_p.html');await pg.wait_for_timeout(2500 if tema=='pintu' else 4600)
     if tema=='pintu':
       data=await pg.evaluate("window.__pintu.toDataURL('image/png')")
       im=Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB')
