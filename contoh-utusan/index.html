@@ -475,7 +475,7 @@ const svg=k=>{const o=k?'url(#bwB)':'url(#bwG)',i=k?'url(#bwG)':'url(#bwB)',st=k
  const w=`<use href="#wing" fill="${o}" stroke="${st}" stroke-width="1.2"/><use href="#wingIn" fill="${i}" opacity=".5"/>`;
  return `<svg viewBox="-50 -50 100 100"><g class="wl">${w}</g><g class="wr"><g transform="scale(-1 1)">${w}</g></g></svg>`};
 const dims=()=>{const r=app.getBoundingClientRect();return[r.width,r.height]};
-const add=(o={})=>{const[W,H]=dims();const el=document.createElement('div');el.className='bfly';const sz=o.sz||(30+Math.random()*16);el.style.width=el.style.height=sz+'px';
+const add=(o={})=>{const[W,H]=dims();const el=document.createElement('div');el.className='bfly';const sz=o.sz||(17+Math.random()*9);el.style.width=el.style.height=sz+'px';
  el.style.setProperty('--fd',(.22+Math.random()*.16).toFixed(2)+'s');el.innerHTML=svg(Math.random()<.6);box.appendChild(el);
  BF.push({el,sz,x:o.x??Math.random()*W,y:o.y??H+30,a:o.a??(-Math.PI/2+(Math.random()-.5)),v:o.v??(30+Math.random()*26),p:Math.random()*99,free:!!o.free,t:0})};
 let last=0;
@@ -489,7 +489,7 @@ const step=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;const[W,H]=d
 if(!still){requestAnimationFrame(step);setTimeout(()=>{for(let k=0;k<4;k++)setTimeout(add,k*1700)},1800)}
 // a flutter of butterflies escapes when the seal breaks
 window.__bfBurst=()=>{if(still)return;const e=$('#env').getBoundingClientRect(),a=app.getBoundingClientRect();
- for(let k=0;k<6;k++)setTimeout(()=>add({x:e.left-a.left+e.width/2+(Math.random()-.5)*40,y:e.top-a.top+e.height*.35,a:-Math.PI/2+(Math.random()-.5)*2.2,v:80+Math.random()*60,free:true,sz:26+Math.random()*14}),900+k*170);
+ for(let k=0;k<9;k++)setTimeout(()=>add({x:e.left-a.left+e.width/2+(Math.random()-.5)*40,y:e.top-a.top+e.height*.35,a:-Math.PI/2+(Math.random()-.5)*2.2,v:80+Math.random()*60,free:true,sz:15+Math.random()*8}),900+k*170);
  setTimeout(()=>add(),5200)};
 }
 
