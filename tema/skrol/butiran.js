@@ -25,7 +25,7 @@ window.KAD = {
     ["4.00 PM", "Majlis bersurai"]
   ],
   rsvp: { wa: "012-345 6789", borang: "", tarikhAkhir: "2027-06-05" },
-  sumbangan: { bank: "Bank Islam", akaun: "1205 2010 4471 92", nama: "Nur Fazirah binti Kamarudin", qr: "" },
+  sumbangan: { bank: "Bank Islam", akaun: "1205 2010 4471 92", nama: "Nur Fazirah binti Kamarudin", qr: "img/qr-contoh.png" },
   hubungi: [["Kamarudin", "Bapa", "013-245 7781"], ["Rohani", "Ibu", "019-336 2045"]],
   temaWarna: "Maroon & Emas",
   hashtag: "#FikriFazirahBersatu",

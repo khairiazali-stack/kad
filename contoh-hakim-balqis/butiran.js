@@ -71,7 +71,7 @@ window.KAD = {
   "bank": "Maybank",
   "akaun": "1642 0098 1123",
   "nama": "Nur Balqis binti Hamdan",
-  "qr": ""
+  "qr": "img/qr.png"
  },
  "hubungi": [
   [

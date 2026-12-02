@@ -23,7 +23,7 @@ window.KAD = {
     ["4.00 PM", "Majlis bersurai"]
   ],
   rsvp: { wa: "012-345 6789", borang: "" },
-  sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Sofea binti Kamal", qr: "" },
+  sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Sofea binti Kamal", qr: "img/qr-contoh.png" },
   hubungi: [["Kamal", "Bapa pengantin perempuan", "012-345 6789"], ["Rashid", "Bapa pengantin lelaki", "013-456 7890"]],
   hashtag: "#AimanSofea",
   monogram: "",
