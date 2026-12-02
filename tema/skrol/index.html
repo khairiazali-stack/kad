@@ -390,7 +390,7 @@ const paint=k=>{K=k||{};const V=derive(K);document.title=`${V.tajuk} ${V.p1} & $
 
 /* guest name from ?untuk=Nama or #Nama-Tetamu */
 try{let g=(new URLSearchParams(location.search).get('untuk')||decodeURIComponent((location.hash||'').slice(1))).replace(/[-_+]+/g,' ');
- g=(g||'').trim().slice(0,40);if(g&&!/^(jemputan|tarikh|lokasi|rsvp|ucapan|hubungi|aturcara|salam)$/i.test(g))$('#guest').textContent=g}catch(_){}
+ g=(g||'').trim().slice(0,40);if(g&&!/^(jemputan|tarikh|lokasi|rsvp|ucapan|hubungi|aturcara|salam)$/i.test(g))$('#guest').textContent=g;else if(!PREVIEW)$('.guest').hidden=true}catch(_){}
 
 const tick=()=>{const d=Math.max(0,START-Date.now())/1000;[['D',d/86400],['H',d%86400/3600],['M',d%3600/60],['S',d%60]].forEach(([k,v])=>$('#cd'+k).textContent=Math.floor(v))};
 setInterval(tick,1000);
@@ -495,7 +495,7 @@ document.fonts&&document.fonts.ready.then(()=>$$('[data-fit]').forEach(fitLine))
  const host=document.querySelector('main .s:last-of-type .cx');if(!host)return;
  const d=document.createElement('div');d.className='kredit';
  d.innerHTML=`<a href="https://www.tiktok.com/@${h}" target="_blank" rel="noopener" aria-label="Kad oleh ${(C.nama||'@'+h).replace(/[<>&"]/g,'')} di TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.8 3.9 4v3.1c-1.4.1-2.7-.3-3.9-1.1v6.4c0 3.6-2.8 6-6.1 6-3.4 0-6-2.6-6-5.9 0-3.6 3.1-6.3 6.8-5.8v3.2c-1.8-.5-3.6.8-3.6 2.6 0 1.5 1.2 2.7 2.8 2.7 1.7 0 2.9-1.2 2.9-3.2V3Z"/></svg></a>`;
- const a=d.firstChild;a.append(document.createTextNode(C.nama?`Kad oleh ${C.nama}`:`@${h}`));host.appendChild(d)};
+ const a=d.firstChild;a.append(document.createTextNode(`Kad oleh ${C.nama||'@'+h}`));host.appendChild(d)};
  const s=document.createElement('script');s.src='/kad/kredit.js';s.onload=put;document.head.appendChild(s);put()}
 </script>
 </body>
