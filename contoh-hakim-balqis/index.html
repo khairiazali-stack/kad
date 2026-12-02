@@ -217,6 +217,8 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #latarB{z-index:0;border-image:url(img/bg.webp) 330 0 240 fill/calc(330*var(--uu)) 0 calc(240*var(--uu)) stretch}
 #latarA{z-index:3;border-image:url(img/bingkai-atas.webp) 330 0 240 fill/calc(330*var(--uu)) 0 calc(240*var(--uu)) stretch}
 body.statik .latar{display:block}
+body.statik #latarA{display:none}
+body.statik .s{z-index:4}
 body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;scroll-snap-align:center;z-index:1}
 body.statik .cx{position:relative;inset:auto!important;top:auto!important;bottom:auto!important;width:73.2%;margin:0 auto;padding:calc(30*var(--uu)) 0}
 html:has(body.statik:not(.locked)){scroll-snap-type:y proximity}

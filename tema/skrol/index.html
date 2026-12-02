@@ -160,6 +160,8 @@ body.opened .nav{transform:translate(-50%,0)}
 #latarB{z-index:0;border-image:url(img/bingkai.webp) 450 0 600 fill/calc(450*var(--uu)) 0 calc(600*var(--uu)) stretch}
 #latarA{z-index:3;border-image:url(img/bingkai-atas.webp) 450 0 600 fill/calc(450*var(--uu)) 0 calc(600*var(--uu)) stretch}
 body.statik .latar{display:block}
+body.statik #latarA{display:none}
+body.statik .s{z-index:4}
 body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;scroll-snap-align:center;z-index:1}
 body.statik .cx{position:relative;inset:auto!important;top:auto!important;bottom:auto!important;width:75%;margin:0 auto;padding:calc(30*var(--uu)) 0}
 html:has(body.statik:not(.locked)){scroll-snap-type:y proximity}
