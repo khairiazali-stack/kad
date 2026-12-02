@@ -189,13 +189,12 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
 #sheets .rbK{left:1%;top:calc((100cqh - var(--fh))/2 - 7.5cqw);width:27%;transform:rotate(-16deg);z-index:3}
 #final .rbP{left:50%;width:72%;top:calc((100cqh + 129cqw)/2 - 4cqh - 9cqw);transform:translateX(-50%);z-index:3}
 
-/* moving life: butterflies and drifting hydrangea florets */
+/* moving life: butterflies */
 #bf{position:absolute;inset:0;pointer-events:none;z-index:30;overflow:hidden}
 .bfly{position:absolute;left:0;top:0;will-change:transform;filter:drop-shadow(0 3px 4px #0b164035)}
 .bfly svg{display:block;width:100%;height:100%;overflow:visible}
 .wl,.wr{transform-box:view-box;transform-origin:50% 50%;animation:wflap var(--fd,.3s) ease-in-out infinite alternate}
 @keyframes wflap{from{transform:scaleX(1)}to{transform:scaleX(.3)}}
-#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:29}
 </style>
 </head>
 <body>
@@ -255,7 +254,6 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
 
  <section class="scene" id="final" hidden aria-label="Doa penutup"><div class="fit" id="finalWrap"></div></section>
  <div id="veil"></div>
- <canvas id="petals"></canvas>
  <div id="bf" aria-hidden="true"></div>
  <canvas id="ink"></canvas>
  <div class="toast" id="toast" role="status"></div>
@@ -475,30 +473,13 @@ const step=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;const[W,H]=d
   if(b.free&&(b.x<-60||b.x>W+60||b.y<-60||b.y>H+60)){b.el.remove();BF.splice(i,1);continue}
   b.el.style.transform=`translate(${(b.x-b.sz/2).toFixed(1)}px,${(b.y-b.sz/2+Math.sin(b.t*9+b.p)*2.5).toFixed(1)}px) rotate(${(b.a*180/Math.PI+90).toFixed(1)}deg)`}
  requestAnimationFrame(step)};
-if(!still){requestAnimationFrame(step);setTimeout(()=>{add();setTimeout(add,2600)},2200)}
+if(!still){requestAnimationFrame(step);setTimeout(()=>{for(let k=0;k<4;k++)setTimeout(add,k*1700)},1800)}
 // a flutter of butterflies escapes when the seal breaks
 window.__bfBurst=()=>{if(still)return;const e=$('#env').getBoundingClientRect(),a=app.getBoundingClientRect();
  for(let k=0;k<6;k++)setTimeout(()=>add({x:e.left-a.left+e.width/2+(Math.random()-.5)*40,y:e.top-a.top+e.height*.35,a:-Math.PI/2+(Math.random()-.5)*2.2,v:80+Math.random()*60,free:true,sz:26+Math.random()*14}),900+k*170);
  setTimeout(()=>add(),5200)};
 }
 
-/* ---------- hydrangea florets drifting down ---------- */
-{
-const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv=$('#petals'),x=cv.getContext('2d');let P=[];
-const cols=[['#c9d7ff','#4f6cd0'],['#a9bdfa','#2d47a8'],['#dfe7ff','#6b86e0'],['#f3dfa4','#b8892f']];
-const mk=(r,W,H,top)=>({x:Math.random()*W,y:top?-20*r-Math.random()*H*.6:Math.random()*H,s:(6.5+Math.random()*6)*r,vy:(.35+Math.random()*.55)*r,vx:(.15+Math.random()*.35)*r,a:Math.random()*6.28,va:(Math.random()-.5)*.03,w:Math.random()*6.28,c:cols[Math.random()<.12?3:Math.floor(Math.random()*3)],gold:false});
-const rs=()=>{const r=devicePixelRatio||1,b=$('#app').getBoundingClientRect();cv.width=b.width*r;cv.height=b.height*r;P=Array.from({length:16},()=>mk(r,cv.width,cv.height,false))};
-rs();addEventListener('resize',rs);
-const floret=(q)=>{x.save();x.translate(q.x,q.y);x.rotate(q.a);x.scale(1,.6+.4*Math.abs(Math.sin(q.w*1.2)));
- const g=x.createRadialGradient(0,0,0,0,0,q.s);g.addColorStop(0,q.c[0]);g.addColorStop(1,q.c[1]);x.fillStyle=g;x.globalAlpha=.85;
- for(let k=0;k<4;k++){x.rotate(Math.PI/2);x.beginPath();x.ellipse(0,-q.s*.55,q.s*.42,q.s*.55,0,0,6.28);x.fill()}
- x.globalAlpha=.9;x.fillStyle='#fffbe8';x.beginPath();x.arc(0,0,q.s*.14,0,6.28);x.fill();x.restore()};
-const fr=()=>{x.clearRect(0,0,cv.width,cv.height);const r=devicePixelRatio||1;
- for(const q of P){q.y+=q.vy;q.x+=q.vx+Math.sin(q.w)*.5*r;q.w+=.018;q.a+=q.va;if(q.y>cv.height+30||q.x>cv.width+30)Object.assign(q,mk(r,cv.width,cv.height,true));floret(q)}
- requestAnimationFrame(fr)};
-if(!still)fr();
-}
 </script>
 <style>
 .kredit{margin-top:6px;display:flex;justify-content:center}
