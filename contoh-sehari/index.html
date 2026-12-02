@@ -177,18 +177,16 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .kredit svg{width:6px;height:6px;fill:currentColor}
 /* petals drifting down */
 #kelopak{position:absolute;inset:0;pointer-events:none;z-index:7;overflow:hidden}
-.kp{position:absolute;top:-8%;width:var(--s,12px);height:calc(var(--s,12px)*1.2);will-change:transform;animation:jatuh var(--du,11s) linear var(--dl,0s) infinite}
-.kp svg{width:100%;height:100%;display:block;animation:goyang var(--g,2.8s) ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px #7a4a5530)}
+.kp{position:absolute;top:-8%;width:var(--s,18px);will-change:transform;animation:jatuh var(--du,11s) linear var(--dl,0s) infinite;perspective:200px}
+.kp img{width:100%;height:auto;display:block;animation:goyang var(--g,2.8s) ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #5a2a3530)}
 @keyframes jatuh{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,30px),112vh,0)}}
-@keyframes goyang{from{transform:translateX(-12px) rotate(-40deg) rotateX(0)}to{transform:translateX(12px) rotate(45deg) rotateX(60deg)}}
+@keyframes goyang{from{transform:translateX(-14px) rotate(var(--r0,-30deg)) rotateX(10deg) rotateY(-20deg)}to{transform:translateX(14px) rotate(var(--r1,40deg)) rotateX(55deg) rotateY(35deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.ch,.lb{opacity:1}}
 </style>
 </head>
 <body>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <radialGradient id="kpP" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#fff5f7"/><stop offset=".55" stop-color="#f6c9d3"/><stop offset="1" stop-color="#e59bab"/></radialGradient>
- <radialGradient id="kpW" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#fbf6f3"/><stop offset="1" stop-color="#eaded9"/></radialGradient>
  <g id="flour"><path d="M-90 0H-22M22 0H90" stroke="currentColor" stroke-width="1"/><path d="M-22 0C-16-7-8-7-4-2-1 2 3 2 6-1 9-4 14-4 16 0 14 4 9 4 6 1 3-2-1-2-4 2-8 7-16 7-22 0Z" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="0" cy="0" r="1.6" fill="currentColor"/><path d="M-100 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M94 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" fill="none" stroke="currentColor" stroke-width="1"/></g>
 </defs></svg>
 <div class="app" id="app">
@@ -369,10 +367,13 @@ const closeCover=()=>{const a=$('#app');clearTimeout(coverT);$('#cover').classLi
  setTimeout(()=>{play($('#cfit'),.1);$('#buka').focus({preventScroll:true})},500)};
 $('#buka').onclick=openCover;$('#tutup').onclick=closeCover;
 setTimeout(()=>$$('.bunga.sl,.bunga.sr').forEach(b=>b.classList.add('on')),900);
-// peony petals drifting down
-if(!still){const kp=$('#kelopak');const pet=f=>`<svg viewBox="-10 -12 20 24"><path d="M0-11C6-10 9-4 8 2 7 8 3 11 0 11-3 11-7 8-8 2-9-4-6-10 0-11Z" fill="url(#${f})"/><path d="M0-8C1-3 1 3 0 8" stroke="#ffffff99" stroke-width=".8" fill="none"/></svg>`;
- for(let i=0;i<18;i++){const e=document.createElement('i');e.className='kp';e.innerHTML=pet(i%3?'kpP':'kpW');const d=9+Math.random()*8;
-  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(9+Math.random()*8).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-Math.random()*d).toFixed(1)}s;--x:${((Math.random()-.3)*140).toFixed(0)}px;--g:${(2.2+Math.random()*1.8).toFixed(1)}s;opacity:${(.75+Math.random()*.25).toFixed(2)}`;kp.appendChild(e)}}
+// real rose petals drifting down: mostly pink and white, a few deep red
+if(!still){const kp=$('#kelopak');
+ const P=['p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12'],Wt=['w15','w16','w18','w19','w22','w23','w24'],M=['m13','m14','m17','m20','m21'];
+ const pick=()=>{const r=Math.random(),a=r<.55?P:r<.88?Wt:M;return a[Math.floor(Math.random()*a.length)]};
+ for(let i=0;i<16;i++){const e=document.createElement('i');e.className='kp';const d=10+Math.random()*8;
+  e.innerHTML=`<img src="img/kelopak/${pick()}.webp" alt="" decoding="async">`;
+  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(14+Math.random()*12).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-Math.random()*d).toFixed(1)}s;--x:${((Math.random()-.3)*140).toFixed(0)}px;--g:${(2.4+Math.random()*1.8).toFixed(1)}s;--r0:${(-60+Math.random()*40).toFixed(0)}deg;--r1:${(20+Math.random()*60).toFixed(0)}deg`;kp.appendChild(e)}}
 
 /* ---------- interactive bits inside pages ---------- */
 let att='Hadir',sending=false;
