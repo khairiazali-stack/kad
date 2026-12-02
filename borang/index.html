@@ -81,6 +81,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
    <button type="button" data-t="permata" aria-pressed="false">Permata Kasih<small>pintu kristal &amp; mawar</small></button>
    <button type="button" data-t="sehari" aria-pressed="false">Raja Sehari<small>linen &amp; perisai perak</small></button>
    <button type="button" data-t="istana" aria-pressed="false">Istana Gading<small>pintu istana &amp; filem pengantin</small></button>
+   <button type="button" data-t="zamrud" aria-pressed="false">Zamrud Songket<small>tirai songket &amp; monogram jawi</small></button>
   </div>
   <div class="sw" data-only="pintu"><span>Animasi walkway di awal</span><input type="checkbox" id="walkway" checked></div>
   <div class="sw" data-only="pintu skrol"><span>Latar statik (butiran bergerak dalam bingkai)</span><input type="checkbox" id="latar" checked></div>
@@ -88,6 +89,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 
  <fieldset><legend>Pengantin</legend>
   <div class="g2"><div><label for="p1">Nama panggilan 1</label><input id="p1" placeholder="Alif"></div><div><label for="p2">Nama panggilan 2</label><input id="p2" placeholder="Suzy"></div></div>
+  <div class="g2" data-only="zamrud"><div><label for="j1">Nama jawi 1 (pilihan)</label><input id="j1" dir="rtl" lang="ms-Arab" placeholder="اليف"></div><div><label for="j2">Nama jawi 2 (pilihan)</label><input id="j2" dir="rtl" lang="ms-Arab" placeholder="سوزي"></div></div>
   <label for="n1">Nama penuh 1</label><textarea id="n1" rows="2" style="min-height:58px" placeholder="Mohammad Alif&#10;bin Jamil"></textarea>
   <label for="n2">Nama penuh 2</label><textarea id="n2" rows="2" style="min-height:58px" placeholder="Norsuzieyana Syakilla&#10;binti Zulkifli"></textarea>
   <p class="hint">Tekan Enter dalam nama penuh untuk pecah baris.</p>
@@ -128,7 +130,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
   <label for="borang">Link Google Form (pre-filled)</label><input id="borang" inputmode="url" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry…">
   <ol class="steps"><li>Form: Nama, Kehadiran (Hadir / Tidak Hadir), Bilangan, Telefon, Ucapan, ikut susunan ini.</li><li>⋮ → Get pre-filled link → isi semua → Get link → Copy.</li><li>Kosongkan kalau RSVP melalui WhatsApp sahaja.</li></ol>
   <p class="hint" id="formOk"></p>
-  <div data-only="skrol utusan raikan permata sehari istana"><label for="rakhir">Tarikh akhir RSVP (pilihan)</label><input id="rakhir" type="date"></div>
+  <div data-only="skrol utusan raikan permata sehari istana zamrud"><label for="rakhir">Tarikh akhir RSVP (pilihan)</label><input id="rakhir" type="date"></div>
  </fieldset>
 
  <fieldset><legend>Sumbangan (pilihan)</legend>
@@ -195,7 +197,7 @@ const v=id=>$('#'+id).value.trim();
 let tema='pintu';
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
- pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
+ pengantin:[{p:v('p1'),n:$('#n1').value.trim(),...(tema==='zamrud'&&v('j1')?{j:v('j1')}:{})},{p:v('p2'),n:$('#n2').value.trim(),...(tema==='zamrud'&&v('j2')?{j:v('j2')}:{})}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
  akad:{tarikh:v('atarikh'),masa:v('amasa'),tempat:v('atempat'),nota:v('anota')},
@@ -209,7 +211,7 @@ const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar')
 const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
  $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
- set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
+ set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);set('j1',k.pengantin?.[0]?.j);set('j2',k.pengantin?.[1]?.j);
  set('tajuk',k.tajuk);set('ib1',k.ibubapa?.[0]);set('ib2',k.ibubapa?.[1]);showIb2(!!k.ibubapa?.[1]);set('jemput',k.jemput);set('doa',k.doa);
  set('tarikh',k.tarikh);set('mula',k.mula);set('tamat',k.tamat);set('tnama',k.tempat?.nama);set('talamat',k.tempat?.alamat);set('tnota',k.tempat?.nota);set('twarna',k.temaWarna);set('hashtag',k.hashtag);
  set('atarikh',k.akad?.tarikh);set('amasa',k.akad?.masa);set('atempat',k.akad?.tempat);set('anota',k.akad?.nota);set('rakhir',k.rsvp?.tarikhAkhir);
