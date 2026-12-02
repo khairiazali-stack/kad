@@ -217,7 +217,7 @@ body.statik .foot{display:none}
     <div class="bot">
      <div class="sc names" data-fit><span data-k="p1"></span><i>&amp;</i><span data-k="p2"></span></div>
      <div class="cap date" data-k="tarikhPendek"></div>
-     <div class="guest"><small>Khas untuk</small><b id="guest">Tetamu Istimewa</b></div>
+     <div class="guest" hidden><small>Khas untuk</small><b id="guest">Tetamu Istimewa</b></div>
      <button id="openBtn" type="button">Buka Jemputan</button>
     </div>
    </div>
@@ -390,7 +390,7 @@ const paint=k=>{K=k||{};const V=derive(K);document.title=`${V.tajuk} ${V.p1} & $
 
 /* guest name from ?untuk=Nama or #Nama-Tetamu */
 try{let g=(new URLSearchParams(location.search).get('untuk')||decodeURIComponent((location.hash||'').slice(1))).replace(/[-_+]+/g,' ');
- g=(g||'').trim().slice(0,40);if(g&&!/^(jemputan|tarikh|lokasi|rsvp|ucapan|hubungi|aturcara|salam)$/i.test(g))$('#guest').textContent=g;else if(!PREVIEW)$('.guest').hidden=true}catch(_){}
+ g=(g||'').trim().slice(0,40);if(g&&!/^(jemputan|tarikh|lokasi|rsvp|ucapan|hubungi|aturcara|salam)$/i.test(g)){$('#guest').textContent=g;$('.guest').hidden=false}else if(PREVIEW)$('.guest').hidden=false}catch(_){}
 
 const tick=()=>{const d=Math.max(0,START-Date.now())/1000;[['D',d/86400],['H',d%86400/3600],['M',d%3600/60],['S',d%60]].forEach(([k,v])=>$('#cd'+k).textContent=Math.floor(v))};
 setInterval(tick,1000);
