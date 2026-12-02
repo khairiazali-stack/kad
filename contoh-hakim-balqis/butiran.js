@@ -14,8 +14,7 @@ window.KAD = {
   }
  ],
  "ibubapa": [
-  "Hamdan bin Yusof & Salmah binti Ali",
-  "Zainal bin Abidin & Rohana binti Musa"
+  "Hamdan bin Yusof & Salmah binti Ali"
  ],
  "jemput": "Dengan penuh rasa kesyukuran ke hadrat Allah SWT, kami menjemput anda.",
  "doa": "Semoga Allah memberkati.",

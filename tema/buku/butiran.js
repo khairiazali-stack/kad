@@ -6,7 +6,7 @@ window.KAD = {
     { p: "Aiman", n: "Muhammad Aiman\nbin Rashid" },
     { p: "Sofea", n: "Nur Sofea\nbinti Kamal" }
   ],
-  ibubapa: ["Kamal bin Ahmad & Rosnah binti Ali", "Rashid bin Omar & Halimah binti Yusof"],
+  ibubapa: ["Kamal bin Ahmad & Rosnah binti Ali"],
   jemput: "Dengan penuh rasa kesyukuran ke hadrat Allah SWT, kami dengan segala hormatnya menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan anakanda kami",
   doa: "Semoga dengan kehadiran dan doa restu Dato'/Datin/Tuan/Puan/Encik/Cik akan menyerikan lagi majlis kami serta mendapat keberkatan Allah SWT.",
   tarikh: "2027-05-22", mula: "11:00", tamat: "16:00",
