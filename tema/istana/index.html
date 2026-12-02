@@ -72,14 +72,19 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .app.butiran #pages{opacity:1;pointer-events:auto}
 .veil{position:absolute;inset:0;background:linear-gradient(#f6f1e7cc,#f6f1e799 60%,#f6f1e700)}
 .panel{position:absolute;left:5%;right:5%;top:calc(env(safe-area-inset-top) + 58px);bottom:calc(env(safe-area-inset-bottom) + 122px);border-radius:18px;background:#fffdf8f2;border:1px solid #9a742866;box-shadow:0 14px 40px #1c1b1924,inset 0 0 0 5px #fffdf8,inset 0 0 0 6px #9a742833;container-type:size;overflow:hidden}
-.pg{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
-.pg.on{opacity:1;visibility:visible;transition:opacity .2s ease .3s,visibility 0s}
-.in{position:absolute;inset:4% 7%;display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--k,1)*5cqw);text-align:center}
+.pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translate3d(0,16px,0);will-change:opacity,transform;transition:opacity .6s ease,transform .8s cubic-bezier(.22,.7,.2,1),visibility 0s .6s}
+.pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .22s,transform 1s cubic-bezier(.22,.7,.2,1) .22s,visibility 0s}
+.pg.out{transform:translate3d(0,-16px,0)}
+.in{position:absolute;inset:10% 7% 12%;display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--k,1)*5cqw);text-align:center}
 .c{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--k,1)*2.2cqw);padding:4px 2px}
 .c>*,.c p{text-wrap:balance}
+.pdeco{position:absolute;pointer-events:none;z-index:3;height:auto}
+.pdeco.tl{left:-7%;top:-4%;width:30%}
+.pdeco.tr{right:-7%;top:-4%;width:30%;transform:scaleX(-1)}
+.pdeco.bt{left:50%;bottom:-5%;width:78%;transform:translateX(-50%)}
 #glow{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#fff 35%,#fff0 72%);opacity:0;z-index:2}
 #glow.go2{animation:glow .9s ease}
-@keyframes glow{40%{opacity:.95}100%{opacity:0}}
+@keyframes glow{45%{opacity:.55}100%{opacity:0}}
 .frameS{position:relative;width:calc(var(--k,1)*42cqw);aspect-ratio:700/757;background:url(img/bingkai.webp) center/contain no-repeat}
 .frameS .mono{position:absolute;left:20%;right:20%;top:9%;bottom:36%;display:flex;align-items:center;justify-content:center}
 .frameS .mono img{max-width:86%;max-height:94%;width:auto;height:auto;display:block}
@@ -182,7 +187,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .cframe .mono img{max-width:86%;max-height:94%;width:auto;height:auto;display:block}
 .cframe .m1,.cframe .m2{font-size:16cqw}
 /* a couple's own monogram picture sits inside the gold frame */
-.cframe.gambar .mono,.frameS.gambar .mono{left:20.5%;right:20.5%;top:11%;bottom:37%}
+.cframe.gambar .mono,.frameS.gambar .mono{left:25%;right:25%;top:17.5%;bottom:40.5%}
 .cframe.gambar .mono img,.frameS.gambar .mono img{max-width:100%;max-height:100%;filter:drop-shadow(0 3px 5px #1c1b1933)}
 .c-nm{position:absolute;left:4%;right:4%;top:47.4%;text-align:center;font:400 11cqw/1.1 "Great Vibes",cursive;color:var(--ink);white-space:nowrap}
 .c-dt{position:absolute;left:0;right:0;top:56%;text-align:center;font:700 4cqw Cinzel,serif;letter-spacing:.2em;color:var(--ink)}
@@ -191,6 +196,11 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .c-sudut.ki{left:-8%}.c-sudut.ka{right:-8%;transform:scaleX(-1)}
 #buka{position:absolute;left:50%;top:79%;transform:translateX(-50%);min-height:44px;padding:0 24px;border-radius:999px;border:1px solid #1c1b19;background:#1c1b19;color:#f6f1e7;font:600 11px Cinzel,serif;letter-spacing:.22em;cursor:pointer;white-space:nowrap;box-shadow:0 8px 20px #1c1b1933;opacity:0;animation:fade 1s 2.2s forwards}
 #buka:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#kelopak{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.kp{position:absolute;top:-8%;width:var(--s,14px);will-change:transform;animation:jatuh var(--du,12s) linear var(--dl,0s) infinite}
+.kp img{width:100%;height:auto;display:block;animation:goyang var(--g,3s) ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #5a4a2a33)}
+@keyframes jatuh{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,30px),112vh,0)}}
+@keyframes goyang{from{transform:translateX(-14px) rotate(var(--r0,-30deg)) rotateX(10deg) rotateY(-20deg)}to{transform:translateX(14px) rotate(var(--r1,40deg)) rotateX(55deg) rotateY(35deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.lb{opacity:1}.ch{-webkit-text-fill-color:currentColor}}
 </style>
 </head>
@@ -208,7 +218,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
  <section class="scene" id="pages" aria-label="Butiran jemputan">
   <div class="veil"></div>
-  <div class="panel" id="panel"><div id="glow"></div></div>
+  <div class="panel" id="panel"><div id="glow"></div><img class="pdeco tl" src="img/bunga-sudut.webp" alt=""><img class="pdeco tr" src="img/bunga-sudut.webp" alt=""><img class="pdeco bt" src="img/bunga-jalur.webp" alt=""></div>
   <button id="ulang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Ulang intro</button>
   <button class="tutup" id="tutup" type="button" aria-label="Tutup kad"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Tutup</button>
   <div class="ctl"><button class="arw" type="button" id="prev" aria-label="Halaman sebelum">‹</button><div class="dots" id="dots"></div><button class="arw" type="button" id="next" aria-label="Halaman seterusnya">›</button></div>
@@ -233,6 +243,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
    <button id="buka" type="button">Buka Jemputan</button>
   </div>
  </section>
+ <div id="kelopak" aria-hidden="true"></div>
  <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -368,7 +379,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mOn){bgm.p
 /* ---------- details: pages fade through white and write themselves ---------- */
 const show=(i,instant)=>{i=Math.max(0,Math.min(order.length-1,i));const pgs=$$('.pg');
  if(instant){pgs.forEach((p,j)=>{p.style.transition='none';p.classList.toggle('on',j===i);void p.offsetWidth;p.style.transition=''})}
- else if(i!==cur){pgs[cur]&&pgs[cur].classList.remove('on');pgs[i].classList.add('on');const g=$('#glow');g.classList.remove('go2');void g.offsetWidth;g.classList.add('go2')}
+ else if(i!==cur){const o=pgs[cur];if(o){o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),700)}pgs[i].classList.add('on');const g=$('#glow');g.classList.remove('go2');void g.offsetWidth;g.classList.add('go2')}
  cur=i;
  if(app.classList.contains('butiran')&&pgs[i])play(pgs[i],instant?.2:.45);
  $$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));$('#prev').disabled=cur===0;$('#next').disabled=cur===order.length-1;
@@ -416,6 +427,12 @@ const openCover=()=>{const c=$('#cover');if(c.classList.contains('buka'))return;
 const closeCover=()=>{stopFilm();allOff();const c=$('#cover');app.classList.remove('butiran','filem','masuk','fokus-pr','fokus-lk');c.classList.remove('gone');void c.offsetWidth;
  c.classList.remove('open');setTimeout(()=>{c.classList.remove('dekat','buka');play($('#cfit'),.2)},1400);cur=0};
 $('#buka').onclick=openCover;$('#tutup').onclick=closeCover;
+
+/* ---------- ivory petals drifting down ---------- */
+if(!still){const kp=$('#kelopak');
+ for(let i=0;i<14;i++){const e=document.createElement('i');e.className='kp';const d=11+Math.random()*8;
+  e.innerHTML=`<img src="img/kelopak/k${1+Math.floor(Math.random()*12)}.webp" alt="" decoding="async">`;
+  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(10+Math.random()*8).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-Math.random()*d).toFixed(1)}s;--x:${((Math.random()-.3)*140).toFixed(0)}px;--g:${(2.4+Math.random()*1.8).toFixed(1)}s;--r0:${(-60+Math.random()*40).toFixed(0)}deg;--r1:${(20+Math.random()*60).toFixed(0)}deg`;kp.appendChild(e)}}
 
 /* ---------- interactive bits inside pages ---------- */
 let att='Hadir',sending=false;
