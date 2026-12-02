@@ -190,6 +190,17 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
 .toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-180%);background:#fffdf8;border:1px solid #c9a24e;color:var(--nv);padding:10px 20px;border-radius:999px;z-index:60;transition:transform .4s;font-weight:600}
 .toast.on{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+
+/* ribbons */
+.rb{position:absolute;display:block;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 6px #0b164035)}
+#cover .rbC{left:50%;top:15.2%;width:54%;transform:translateX(-50%);opacity:0;animation:fade 1.2s .5s forwards}
+#cover .rbB{left:-1%;top:30.5%;width:27%;transform:rotate(-14deg);z-index:8;opacity:0;animation:bloom 1.2s .9s forwards}
+#cover .rbK{left:50%;top:70.3%;width:18%;transform:translateX(-50%);z-index:3;opacity:0;animation:fade 1s 2.7s forwards}
+.open .rbC,.open .rbK{animation:none!important;opacity:0!important;transition:opacity .5s}
+#collage .rbS{left:-3%;top:46%;width:25%;z-index:3;transform:rotate(-4deg)}
+#collage .rbP{right:-1%;top:70.5%;width:42%;z-index:4;transform:rotate(-5deg)}
+#sheets .rbK{left:1%;top:calc((100cqh - var(--fh))/2 - 7.5cqw);width:27%;transform:rotate(-16deg);z-index:3}
+#final .rbP{left:50%;width:72%;top:calc((100cqh + 129cqw)/2 - 4cqh - 9cqw);transform:translateX(-50%);z-index:3}
 </style>
 </head>
 <body>
@@ -199,6 +210,7 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
  <section class="scene" id="cover" aria-label="Sampul jemputan">
   <div class="fit">
    <div class="abs ttl">Utusan Majlis</div>
+   <img class="rb rbC" src="img/reben-mahkota.webp" alt="">
    <div class="abs sc nm" id="cNm"><span data-k="p1"></span><i>&amp;</i><span data-k="p2"></span></div>
    <div class="env" id="env">
     <div class="letter"><small>Walimatulurus</small><b><span data-k="p1"></span> &amp; <span data-k="p2"></span></b></div>
@@ -208,6 +220,8 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
    </div>
    <img class="abs fl1" src="img/hydrangea.webp" alt="">
    <img class="abs fl2" src="img/carnation.webp" alt="">
+   <img class="rb rbB" src="img/reben-busur.webp" alt="">
+   <img class="rb rbK" id="rbGuest" src="img/reben-kecil.webp" alt="" hidden>
    <div class="abs guest" id="guestBox" hidden><small>Khas untuk</small><b id="guest"></b></div>
    <div class="abs hint">Sentuh cop untuk membuka</div>
    <div class="abs date" data-k="tarikhPendek"></div>
@@ -220,6 +234,8 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
    <div class="abs it strip" style="animation-delay:.45s"><img class="slot" src="img/slot.webp" alt=""><div class="win"><img class="paper" id="paper" src="img/jalur-gambar.webp" alt="Gambar pengantin"></div></div>
    <div class="abs it mono" style="animation-delay:.8s"><div class="fill"></div><img src="img/bingkai-navy.webp" alt=""><div class="tx"><b id="monoTx"></b><small data-k="hashtag"></small></div></div>
    <div class="abs it tag" style="animation-delay:1.15s"><small data-k="hari"></small><b data-k="hb"></b><span data-k="blnThn"></span></div>
+   <img class="rb it rbS" src="img/reben-sudut.webp" alt="" style="animation-delay:1.3s">
+   <img class="rb it rbP" src="img/reben-panji.webp" alt="" style="animation-delay:1.75s">
    <img class="abs it fl1" src="img/hydrangea.webp" alt="" style="animation-delay:1.45s">
    <img class="abs it fl2" src="img/carnation.webp" alt="" style="animation-delay:1.6s">
    <button class="abs it go" id="toSheets" type="button" style="animation-delay:2.1s">Buka Jemputan ›</button>
@@ -228,7 +244,7 @@ textarea.fi{min-height:52px;padding:6px 10px;resize:none}
 
  <section class="scene" id="sheets" hidden aria-label="Butiran majlis">
   <div class="fit"><div class="frmS"><img src="img/bingkai-perak.webp" alt=""><div class="scroll" id="scroller"><div class="col" id="sheetWrap"></div></div><div class="pgn" id="pgn"></div><div class="swipeHint" id="swipeHint">Leret ke atas ↑</div></div>
-   <img class="abs fa tr" src="img/hydrangea.webp" alt=""><img class="abs fa bl" src="img/carnation.webp" alt=""></div>
+   <img class="abs fa tr" src="img/hydrangea.webp" alt=""><img class="abs fa bl" src="img/carnation.webp" alt=""><img class="rb rbK" src="img/reben-kecil.webp" alt=""></div>
   <nav class="nav" id="nav" aria-label="Pergi ke">
    <button data-go="lokasi"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Lokasi</button>
    <button data-go="rsvp"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>RSVP</button>
@@ -309,7 +325,7 @@ const buildFinal=()=>`<div class="frm navy"><div class="fill"></div><img class="
   <div class="ar gold" style="font-size:1.25em;line-height:1.6" lang="ar">بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
   <p class="p" style="font-style:italic;font-size:.88em">“Semoga Allah memberkati kamu berdua dan menghimpunkan kamu dalam kebaikan.”</p>
   <div class="big2">${esc(V.p1)} &amp; ${esc(V.p2)}</div><div class="k">${esc(V.tarikhPendek)}</div></div></div>
-  <img class="abs fa1" src="img/hydrangea.webp" alt=""><img class="abs fa2" src="img/carnation.webp" alt="">
+  <img class="abs fa1" src="img/hydrangea.webp" alt=""><img class="abs fa2" src="img/carnation.webp" alt=""><img class="rb rbP" src="img/reben-panji.webp" alt="">
   <div class="abs back"><button class="btn o" type="button" id="reread">‹ Butiran</button><button class="btn" type="button" id="again">Kembali ke sampul</button></div>`;
 
 
@@ -339,6 +355,7 @@ const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}
 /* ---------- guest name ---------- */
 try{let g=(new URLSearchParams(location.search).get('untuk')||decodeURIComponent((location.hash||'').slice(1))).replace(/[-_+]+/g,' ').trim().slice(0,40);
  if(g){$('#guest').textContent=g;$('#guestBox').hidden=false}else if(PREVIEW){$('#guest').textContent='Tetamu Istimewa';$('#guestBox').hidden=false}}catch(_){}
+$('#rbGuest').hidden=$('#guestBox').hidden;
 
 /* ---------- countdown ---------- */
 const tick=()=>{if(!$('#cdD'))return;const d=Math.max(0,START-Date.now())/1000;[['D',d/86400],['H',d%86400/3600],['M',d%3600/60],['S',d%60]].forEach(([k,v])=>$('#cd'+k).textContent=Math.floor(v))};
