@@ -151,20 +151,20 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .open .pintu{transition:transform 1.8s cubic-bezier(.55,.05,.25,1) .55s,opacity .5s 1.9s}
 .open .dL{transform:rotateY(94deg);opacity:0}.open .dR{transform:rotateY(-94deg);opacity:0}
 .open .pintu::after{opacity:1;transition:opacity 1.6s .55s}
-.lenT{position:absolute;left:50%;top:41.5%;width:58%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.8cqw;color:var(--ink);text-align:center}
-.lenT .cap{font-size:3.6cqw;letter-spacing:.22em}
-.lenT .nm{font:400 9.6cqw/1.05 "Great Vibes",cursive;color:var(--rose);white-space:nowrap}
-.lenT .amp{font:400 6cqw/1 "Great Vibes",cursive;color:var(--ink)}
-.lenT .dt{font:700 3.5cqw Cinzel,serif;letter-spacing:.1em;margin-top:.8cqw}
-.badge{width:calc(var(--W)*.66);aspect-ratio:720/712;background:url(img/lencana-hati.webp) center/contain no-repeat;container-type:inline-size}
+.lenT{position:absolute;left:50%;top:42%;width:72%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1.6cqw;color:var(--ink);text-align:center}
+.lenT .cap{font-size:5.2cqw;letter-spacing:.16em}
+.lenT .nm{font:400 13cqw/1.1 "Great Vibes",cursive;color:var(--rose);white-space:nowrap;padding:0 .1em}
+.lenT .amp{color:var(--ink);font-size:.8em}
+.lenT .dt{font:700 5cqw Cinzel,serif;letter-spacing:.08em}
+.badge{width:calc(var(--W)*.33);aspect-ratio:720/712;background:url(img/lencana-hati.webp) center/contain no-repeat;container-type:inline-size}
 #lencana{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;filter:drop-shadow(0 10px 16px #4a1a2a40);border-radius:40%;transition:opacity 0s 1.9s}
 #lencana:focus-visible{outline:3px solid #d9829f;outline-offset:4px}
 .open #lencana{opacity:0;pointer-events:none;transition:opacity 0s}
-.lh{position:absolute;top:46%;margin-top:calc(var(--W)*-.326);z-index:1;pointer-events:none;opacity:0;filter:drop-shadow(0 10px 16px #4a1a2a40);transition:transform .5s cubic-bezier(.4,0,.2,1) 1.2s,opacity 0s 1.9s}
-.dL .lh{left:calc(var(--W)*.17);clip-path:inset(-20% 49.6% -20% -20%)}
-.dR .lh{left:calc(var(--W)*-.328);clip-path:inset(-20% -20% -20% 49.6%)}
+.lh{position:absolute;top:46%;margin-top:calc(var(--W)*-.1632);z-index:1;pointer-events:none;opacity:0;filter:drop-shadow(0 10px 16px #4a1a2a40);transition:transform .5s cubic-bezier(.4,0,.2,1) 1.2s,opacity 0s 1.9s}
+.dL .lh{left:calc(var(--W)*.335);clip-path:inset(-20% 49.6% -20% -20%)}
+.dR .lh{left:calc(var(--W)*-.163);clip-path:inset(-20% -20% -20% 49.6%)}
 .open .lh{opacity:1;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity 0s}
-.open .dL .lh{transform:translateX(-6px)}.open .dR .lh{transform:translateX(6px)}
+.open .dL .lh{transform:translateX(-4px)}.open .dR .lh{transform:translateX(4px)}
 .hint{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);padding:8px 18px;border-radius:999px;background:#ffffffd9;border:1px solid var(--sil);color:var(--rose);font:600 11px Cinzel,serif;letter-spacing:.2em;white-space:nowrap;opacity:0;animation:fade 1s 1.2s forwards,blink 2.4s 2.2s ease-in-out infinite;box-shadow:0 4px 12px #0001}
 .open .hint{animation:none;opacity:0;transition:opacity .3s}
 .kilau{position:absolute;width:14px;height:14px;pointer-events:none;opacity:0;animation:kilau 2.6s ease-in-out infinite}
@@ -295,9 +295,11 @@ let order=[],cur=0;
 const fitPage=pg=>{const box=pg.querySelector('.in');if(!box||!box.clientHeight)return;let k=1;box.style.overflowY='hidden';box.style.setProperty('--k',k);
  for(let n=0;n<20&&box.scrollHeight>box.clientHeight+1&&k>.6;n++){k-=.025;box.style.setProperty('--k',k.toFixed(3))}
  box.style.overflowY=box.scrollHeight>box.clientHeight+1?'auto':'hidden'};
-const fitAll=()=>$$('.pg').forEach(fitPage);
+// names on the heart stay on one line: shrink to fit
+const fitBadge=()=>$$('.lenT').forEach(t=>t.querySelectorAll('.cap,.nm').forEach(e=>{e.style.fontSize='';const w=t.clientWidth;if(w&&e.scrollWidth>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth*.97).toFixed(2)+'px'}));
+const fitAll=()=>{$$('.pg').forEach(fitPage);fitBadge()};
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
- $$('.lenT').forEach(t=>t.innerHTML=`<span class="cap">${esc(V.tajuk)}</span><span class="nm">${esc(V.p1)}</span><span class="amp">&amp;</span><span class="nm">${esc(V.p2)}</span><span class="dt">${esc(V.tarikhTitik)}</span>`);
+ $$('.lenT').forEach(t=>t.innerHTML=`<span class="cap">${esc(V.tajuk)}</span><span class="nm">${esc(V.p1)} <span class="amp">&amp;</span> ${esc(V.p2)}</span><span class="dt">${esc(V.tarikhTitik)}</span>`);fitBadge();
  const keep=order[cur];$$('.pg').forEach(p=>p.remove());$('#stage').insertAdjacentHTML('beforeend',build());order=$$('.pg').map(p=>p.dataset.id);cur=Math.max(0,order.indexOf(keep));
  $('#navSum').hidden=!order.includes('sumbangan');
  $('#dots').innerHTML=order.map(()=>'<i></i>').join('');
