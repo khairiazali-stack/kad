@@ -364,7 +364,7 @@ if(!still){const kp=$('#kelopak');
  const pick=()=>{const r=Math.random(),a=r<.55?P:r<.88?Wt:M;return a[Math.floor(Math.random()*a.length)]};
  for(let i=0;i<16;i++){const e=document.createElement('i');e.className='kp';const d=10+Math.random()*8;
   e.innerHTML=`<img src="img/kelopak/${pick()}.webp" alt="" decoding="async">`;
-  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(14+Math.random()*12).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-Math.random()*d).toFixed(1)}s;--x:${((Math.random()-.3)*140).toFixed(0)}px;--g:${(2.4+Math.random()*1.8).toFixed(1)}s;--r0:${(-60+Math.random()*40).toFixed(0)}deg;--r1:${(20+Math.random()*60).toFixed(0)}deg`;kp.appendChild(e)}}
+  e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;--s:${(9.8+Math.random()*8.4).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-Math.random()*d).toFixed(1)}s;--x:${((Math.random()-.3)*140).toFixed(0)}px;--g:${(2.4+Math.random()*1.8).toFixed(1)}s;--r0:${(-60+Math.random()*40).toFixed(0)}deg;--r1:${(20+Math.random()*60).toFixed(0)}deg`;kp.appendChild(e)}}
 
 /* ---------- interactive bits inside pages ---------- */
 let att='Hadir',sending=false;
