@@ -75,13 +75,12 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translate3d(0,16px,0);will-change:opacity,transform;transition:opacity .6s ease,transform .8s cubic-bezier(.22,.7,.2,1),visibility 0s .6s}
 .pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .22s,transform 1s cubic-bezier(.22,.7,.2,1) .22s,visibility 0s}
 .pg.out{transform:translate3d(0,-16px,0)}
-.in{position:absolute;inset:10% 7% 12%;display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--k,1)*5cqw);text-align:center}
+.in{position:absolute;inset:10% 7% 5%;display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--k,1)*5cqw);text-align:center}
 .c{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--k,1)*2.2cqw);padding:4px 2px}
 .c>*,.c p{text-wrap:balance}
 .pdeco{position:absolute;pointer-events:none;z-index:3;height:auto}
 .pdeco.tl{left:-7%;top:-4%;width:30%}
 .pdeco.tr{right:-7%;top:-4%;width:30%;transform:scaleX(-1)}
-.pdeco.bt{left:50%;bottom:-5%;width:78%;transform:translateX(-50%)}
 #glow{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#fff 35%,#fff0 72%);opacity:0;z-index:2}
 #glow.go2{animation:glow .9s ease}
 @keyframes glow{45%{opacity:.55}100%{opacity:0}}
@@ -218,7 +217,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
  <section class="scene" id="pages" aria-label="Butiran jemputan">
   <div class="veil"></div>
-  <div class="panel" id="panel"><div id="glow"></div><img class="pdeco tl" src="img/bunga-sudut.webp" alt=""><img class="pdeco tr" src="img/bunga-sudut.webp" alt=""><img class="pdeco bt" src="img/bunga-jalur.webp" alt=""></div>
+  <div class="panel" id="panel"><div id="glow"></div><img class="pdeco tl" src="img/bunga-sudut.webp" alt=""><img class="pdeco tr" src="img/bunga-sudut.webp" alt=""></div>
   <button id="ulang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Ulang intro</button>
   <button class="tutup" id="tutup" type="button" aria-label="Tutup kad"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Tutup</button>
   <div class="ctl"><button class="arw" type="button" id="prev" aria-label="Halaman sebelum">‹</button><div class="dots" id="dots"></div><button class="arw" type="button" id="next" aria-label="Halaman seterusnya">›</button></div>
