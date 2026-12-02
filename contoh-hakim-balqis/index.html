@@ -666,10 +666,10 @@ document.documentElement.classList.add('paged');B.classList.add('paged');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const secs=()=>[...document.querySelectorAll(SEL)].filter(e=>!e.hidden&&e.offsetHeight>0);
 let stops=[],owner=[],first=[],cur=0,anim=0,busyT=0,moved=false;
-const build=()=>{const vh=innerHeight,max=Math.max(0,se.scrollHeight-vh);stops=[];owner=[];first=[];
+const build=()=>{const vh=innerHeight,max=Math.max(0,se.scrollHeight-vh);stops=[];owner=[];first=[];if(vh<120){dots();return}
  secs().forEach((el,i)=>{const r=el.getBoundingClientRect(),top=r.top+scrollY,h=r.height;first[i]=stops.length;
   const push=y=>{y=Math.round(Math.max(0,Math.min(max,y)));if(stops.length&&Math.abs(stops.at(-1)-y)<4)return;stops.push(y);owner.push(i)};
-  if(h<=vh+2)push(top-(vh-h)/2);else{for(let y=top;;y+=vh*.8){const yy=Math.min(y,top+h-vh);push(yy);if(yy>=top+h-vh)break}}});
+  if(h<=vh+2)push(top-(vh-h)/2);else{for(let y=top,n=0;n<40;y+=Math.max(120,vh*.8),n++){const yy=Math.min(y,top+h-vh);push(yy);if(yy>=top+h-vh)break}}});
  dots()};
 const near=()=>{let b=0;stops.forEach((y,i)=>{if(Math.abs(y-scrollY)<Math.abs(stops[b]-scrollY))b=i});return b};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
