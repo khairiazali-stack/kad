@@ -176,20 +176,21 @@ body.statik .foot{display:none}
 .kredit a::after{content:"";position:absolute;inset:-14px -8px}
 .kredit a{position:relative}
 
-/* one page at a time: each detail page slides up into place */
-html.paged{scroll-behavior:auto!important}
-html.paged.pg-top,html.paged.pg-top body{overflow:hidden;overscroll-behavior:none}
+
+/* one page at a time: the page never scrolls; the details slide up a page at a time */
+html.paged,html.paged body{overflow:hidden!important;height:100%;overscroll-behavior:none;scroll-behavior:auto!important}
 html.paged body{touch-action:none}
 html.paged :is(textarea,select,input,.sheet,.wl,[role=dialog]){touch-action:auto}
+html.paged .col{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 body.statik.paged .s{min-height:100dvh;box-sizing:border-box;padding:calc(330*var(--uu)) 0 calc(240*var(--uu))}
 body.statik.paged .page,body.statik.paged main{padding-top:0!important;padding-bottom:0!important}
 #pgDots{position:fixed;top:50%;right:max(6px,calc(50vw - 240px + 6px));transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:7px;opacity:0;pointer-events:none;transition:opacity .6s}
 body:not(.locked) #pgDots{opacity:1;pointer-events:auto}
 #pgDots button{width:16px;height:16px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-#pgDots button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--PGC,var(--mr,#6e1022));opacity:.35;transition:opacity .3s,transform .3s}
+#pgDots button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mr,#6e1022);opacity:.35;transition:opacity .3s,transform .3s}
 #pgDots button[aria-current=true]::before{opacity:1;transform:scale(1.45)}
-#pgDots button:focus-visible{outline:2px solid var(--PGC,var(--mr,#6e1022));border-radius:50%}
-#pgHint{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;padding:7px 16px;border-radius:999px;background:#fffdfbe6;border:1px solid #e3c88f;color:var(--PGC,var(--mr,#6e1022));font:600 10px Cinzel,serif;letter-spacing:.18em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s}
+#pgDots button:focus-visible{outline:2px solid var(--mr,#6e1022);border-radius:50%}
+#pgHint{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;padding:7px 16px;border-radius:999px;background:#fffdfbe6;border:1px solid #e3c88f;color:var(--mr,#6e1022);font:600 10px Cinzel,serif;letter-spacing:.18em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s}
 #pgHint.on{opacity:1;animation:pgBob 2.2s ease-in-out infinite}
 @keyframes pgBob{50%{transform:translateX(-50%) translateY(-5px)}}
 </style>
@@ -520,32 +521,41 @@ document.fonts&&document.fonts.ready.then(()=>$$('[data-fit]').forEach(fitLine))
  const s=document.createElement('script');s.src='/kad/kredit.js';s.onload=put;document.head.appendChild(s);put()}
 </script>
 <script>
-/* ---------- one page at a time ---------- */
+/* ---------- one page at a time ----------
+   The document itself never scrolls (so no phone can drag it loose). The details sit in one
+   wrapper that is moved up and down a whole page at a time. window.scrollY / scrollTo are
+   pointed at that movement, so the rest of the card keeps working unchanged. */
 {
-const SEL='#story,main>section.s';
-const se=document.scrollingElement||document.documentElement,B=document.body;
-document.documentElement.classList.add('paged');B.classList.add('paged');
-// a card inside the form's preview frame keeps its own scrolling on; only a card opened on its own locks it
-let topWin=true;try{topWin=window.top===window}catch(_){topWin=false}if(topWin)document.documentElement.classList.add('pg-top');
+const SEL='#story,main>section.s',WRAP=document.querySelector('.col'),B=document.body,H=document.documentElement;
+H.classList.add('paged');B.classList.add('paged');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vy=0;
+const docH=()=>WRAP.offsetTop+WRAP.offsetHeight;
+const maxY=()=>Math.max(0,docH()-innerHeight);
+const realTop=()=>{if(H.scrollTop)H.scrollTop=0;if(B.scrollTop)B.scrollTop=0};
+const setY=y=>{vy=Math.max(0,Math.min(maxY(),y));WRAP.style.transform=vy?`translate3d(0,${-vy}px,0)`:'';realTop();dispatchEvent(new Event('scroll'))};
+try{Object.defineProperty(window,'scrollY',{configurable:true,get:()=>vy});Object.defineProperty(window,'pageYOffset',{configurable:true,get:()=>vy})}catch(_){}
+const yOf=(a,b)=>a&&typeof a==='object'?(a.top??vy):(b??vy);
+window.scrollTo=window.scroll=(a,b)=>setY(yOf(a,b));
+window.scrollBy=(a,b)=>setY(vy+(a&&typeof a==='object'?(a.top||0):(b||0)));
 const secs=()=>[...document.querySelectorAll(SEL)].filter(e=>!e.hidden&&e.offsetHeight>0);
 let stops=[],owner=[],first=[],cur=0,anim=0,busyT=0,moved=false;
-const build=()=>{const vh=innerHeight,max=Math.max(0,se.scrollHeight-vh);stops=[];owner=[];first=[];if(vh<120){dots();return}
- secs().forEach((el,i)=>{const r=el.getBoundingClientRect(),top=r.top+scrollY,h=r.height;first[i]=stops.length;
+const build=()=>{const vh=innerHeight,max=maxY();stops=[];owner=[];first=[];if(vh<120){dots();return}
+ secs().forEach((el,i)=>{const r=el.getBoundingClientRect(),top=r.top+vy,h=r.height;first[i]=stops.length;
   const push=y=>{y=Math.round(Math.max(0,Math.min(max,y)));if(stops.length&&Math.abs(stops.at(-1)-y)<4)return;stops.push(y);owner.push(i)};
   if(h<=vh+2)push(top-(vh-h)/2);else{for(let y=top,n=0;n<40;y+=Math.max(120,vh*.8),n++){const yy=Math.min(y,top+h-vh);push(yy);if(yy>=top+h-vh)break}}});
  dots()};
-const near=()=>{let b=0;stops.forEach((y,i)=>{if(Math.abs(y-scrollY)<Math.abs(stops[b]-scrollY))b=i});return b};
+const near=()=>{let b=0;stops.forEach((y,i)=>{if(Math.abs(y-vy)<Math.abs(stops[b]-vy))b=i});return b};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-const to=i=>{if(!stops.length)return;i=Math.max(0,Math.min(stops.length-1,i));cur=i;const y0=scrollY,y1=stops[i];cancelAnimationFrame(anim);
- if(still||Math.abs(y1-y0)<2){window.scrollTo(0,y1);anim=0;mark();return}
+const to=i=>{if(!stops.length)return;i=Math.max(0,Math.min(stops.length-1,i));cur=i;const y0=vy,y1=stops[i];cancelAnimationFrame(anim);
+ if(still||Math.abs(y1-y0)<2){setY(y1);anim=0;mark();return}
  const D=Math.min(1100,650+Math.abs(y1-y0)*.12),t0=performance.now();
- const f=now=>{const t=Math.min(1,(now-t0)/D);window.scrollTo(0,y0+(y1-y0)*ease(t));if(t<1)anim=requestAnimationFrame(f);else anim=0};anim=requestAnimationFrame(f);mark()};
+ const f=now=>{const t=Math.min(1,(now-t0)/D);setY(y0+(y1-y0)*ease(t));if(t<1)anim=requestAnimationFrame(f);else anim=0};anim=requestAnimationFrame(f);mark()};
 const active=()=>!B.classList.contains('locked')&&!document.querySelector('.sheet.on,[role=dialog].on');
 const step=d=>{if(!active()||anim||performance.now()<busyT)return;build();cur=near();if(cur+d<0||cur+d>=stops.length)return;moved=true;busyT=performance.now()+350;to(cur+d)};
-// page dots
-const pd=document.createElement('div');pd.id='pgDots';pd.setAttribute('aria-label','Halaman');document.body.appendChild(pd);
-const hint=document.createElement('div');hint.id='pgHint';hint.textContent='Leret ke atas ↑';hint.setAttribute('aria-hidden','true');document.body.appendChild(hint);
+// page dots and the first-page hint
+const pd=document.createElement('div');pd.id='pgDots';pd.setAttribute('aria-label','Halaman');B.appendChild(pd);
+const hint=document.createElement('div');hint.id='pgHint';hint.textContent='Leret ke atas ↑';hint.setAttribute('aria-hidden','true');B.appendChild(hint);
 const dots=()=>{const n=secs().length;if(pd.children.length!==n){pd.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Halaman ${i+1}"></button>`).join('')}};
 const mark=()=>{const o=owner[cur]??0;[...pd.children].forEach((b,i)=>b.setAttribute('aria-current',i===o));hint.classList.toggle('on',active()&&!moved&&cur===0&&false)};
 pd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!active())return;build();moved=true;to(first[[...pd.children].indexOf(b)])});
@@ -557,12 +567,11 @@ addEventListener('keydown',e=>{if(!active()||/INPUT|TEXTAREA|SELECT/.test(e.targ
 let ty=0,tx=0,tr=false;
 addEventListener('touchstart',e=>{tr=active()&&!inScroll(e.target);ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchmove',e=>{if(tr&&e.cancelable)e.preventDefault()},{passive:false});
-addEventListener('touchend',e=>{if(!tr)return;tr=false;const t=e.changedTouches[0],dy=ty-t.clientY,dx=tx-t.clientX;if(Math.abs(dy)>36&&Math.abs(dy)>Math.abs(dx))step(dy>0?1:-1)},{passive:true});
-// keep the current page in place when the screen changes size
-let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!active()||anim)return;build();window.scrollTo(0,stops[Math.min(cur,stops.length-1)]||0)},150)});
-// unlock watcher: refresh the pages and the hint when the card opens or closes
-new MutationObserver(()=>{build();if(active()){cur=near();mark()}else{hint.classList.remove('on')}}).observe(B,{attributes:true,attributeFilter:['class']});
-let sT,lastY=scrollY;addEventListener('scroll',()=>{if(anim||!active()||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName))return;clearTimeout(sT);sT=setTimeout(()=>{if(anim)return;build();if(!stops.length)return;const y=scrollY,d=y-stops[cur];if(Math.abs(d)<8)return;let i=cur+(d>0?1:-1);if(d>0)while(i<stops.length-1&&stops[i]<y-innerHeight*.5)i++;else while(i>0&&stops[i]>y+innerHeight*.5)i--;to(i)},140)},{passive:true});
+addEventListener('touchend',e=>{if(!tr)return;tr=false;const t=e.changedTouches[0],dy=ty-t.clientY,dx=tx-t.clientX;if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))step(dy>0?1:-1)},{passive:true});
+// a form field brought into view by the phone keyboard: put the document back afterwards
+addEventListener('focusout',()=>setTimeout(realTop,60));
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(anim)return;build();if(active()&&stops.length)setY(stops[Math.min(cur,stops.length-1)]);else setY(vy)},150)});
+new MutationObserver(()=>{build();if(active()){cur=near();mark()}else hint.classList.remove('on')}).observe(B,{attributes:true,attributeFilter:['class']});
 window.__pager={toEl:el=>{build();const i=secs().indexOf(el.closest(SEL)||el);if(i<0)return false;moved=true;to(first[i]);return true}};
 addEventListener('load',build);build();
 }
