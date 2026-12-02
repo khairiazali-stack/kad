@@ -228,6 +228,20 @@ body.statik .page{background:transparent;box-shadow:none;position:relative;z-ind
 .kredit svg{width:5px;height:5px;fill:currentColor}
 .kredit a::after{content:"";position:absolute;inset:-14px -8px}
 .kredit a{position:relative}
+
+/* one page at a time: each detail page slides up into place */
+html.paged{scroll-behavior:auto!important}
+body.statik.paged .s{min-height:100dvh;box-sizing:border-box;padding:calc(330*var(--uu)) 0 calc(240*var(--uu))}
+body.statik.paged .page,body.statik.paged main{padding-top:0!important;padding-bottom:0!important}
+#pgDots{position:fixed;top:50%;right:max(6px,calc(50vw - 240px + 6px));transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:7px;opacity:0;pointer-events:none;transition:opacity .6s}
+body:not(.locked) #pgDots{opacity:1;pointer-events:auto}
+#pgDots button{width:16px;height:16px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+#pgDots button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--PGC,var(--bur2,#7a1527));opacity:.35;transition:opacity .3s,transform .3s}
+#pgDots button[aria-current=true]::before{opacity:1;transform:scale(1.45)}
+#pgDots button:focus-visible{outline:2px solid var(--PGC,var(--bur2,#7a1527));border-radius:50%}
+#pgHint{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;padding:7px 16px;border-radius:999px;background:#fffdfbe6;border:1px solid #e3c88f;color:var(--PGC,var(--bur2,#7a1527));font:600 10px Cinzel,serif;letter-spacing:.18em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s}
+#pgHint.on{opacity:1;animation:pgBob 2.2s ease-in-out infinite}
+@keyframes pgBob{50%{transform:translateX(-50%) translateY(-5px)}}
 </style>
 </head>
 <body class="locked">
@@ -530,7 +544,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();if(sending)return;const n=$('#nm')
 const ico={wa:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19Z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z"/></svg>',tel:'<svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>'};
 
 /* nav & reveal */
-const goSec=el=>{if(!el)return;const r=el.getBoundingClientRect(),y=scrollY+r.top-Math.max(0,(innerHeight-r.height)/2);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
+const goSec=el=>{if(!el)return;if(window.__pager&&__pager.toEl(el))return;const r=el.getBoundingClientRect(),y=scrollY+r.top-Math.max(0,(innerHeight-r.height)/2);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
 $('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goSec(document.getElementById(b.dataset.go))};
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.12});
 $$('.rv').forEach(x=>io.observe(x));
@@ -642,6 +656,51 @@ document.fonts&&document.fonts.ready.then(()=>{applyGuest();$$('[data-fit]').for
  d.innerHTML=`<a href="https://www.tiktok.com/@${h}" target="_blank" rel="noopener" aria-label="Kad oleh ${(C.nama||'@'+h).replace(/[<>&"]/g,'')} di TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.8 3.9 4v3.1c-1.4.1-2.7-.3-3.9-1.1v6.4c0 3.6-2.8 6-6.1 6-3.4 0-6-2.6-6-5.9 0-3.6 3.1-6.3 6.8-5.8v3.2c-1.8-.5-3.6.8-3.6 2.6 0 1.5 1.2 2.7 2.8 2.7 1.7 0 2.9-1.2 2.9-3.2V3Z"/></svg></a>`;
  const a=d.firstChild;a.append(document.createTextNode(`Kad oleh ${C.nama||'@'+h}`));host.appendChild(d)};
  const s=document.createElement('script');s.src='/kad/kredit.js';s.onload=put;document.head.appendChild(s);put()}
+</script>
+<script>
+/* ---------- one page at a time ---------- */
+{
+const SEL='main.page>section.s';
+const se=document.scrollingElement||document.documentElement,B=document.body;
+document.documentElement.classList.add('paged');B.classList.add('paged');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const secs=()=>[...document.querySelectorAll(SEL)].filter(e=>!e.hidden&&e.offsetHeight>0);
+let stops=[],owner=[],first=[],cur=0,anim=0,busyT=0,moved=false;
+const build=()=>{const vh=innerHeight,max=Math.max(0,se.scrollHeight-vh);stops=[];owner=[];first=[];
+ secs().forEach((el,i)=>{const r=el.getBoundingClientRect(),top=r.top+scrollY,h=r.height;first[i]=stops.length;
+  const push=y=>{y=Math.round(Math.max(0,Math.min(max,y)));if(stops.length&&Math.abs(stops.at(-1)-y)<4)return;stops.push(y);owner.push(i)};
+  if(h<=vh+2)push(top-(vh-h)/2);else{for(let y=top;;y+=vh*.8){const yy=Math.min(y,top+h-vh);push(yy);if(yy>=top+h-vh)break}}});
+ dots()};
+const near=()=>{let b=0;stops.forEach((y,i)=>{if(Math.abs(y-scrollY)<Math.abs(stops[b]-scrollY))b=i});return b};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const to=i=>{if(!stops.length)return;i=Math.max(0,Math.min(stops.length-1,i));cur=i;const y0=scrollY,y1=stops[i];cancelAnimationFrame(anim);
+ if(still||Math.abs(y1-y0)<2){window.scrollTo(0,y1);anim=0;mark();return}
+ const D=Math.min(1100,650+Math.abs(y1-y0)*.12),t0=performance.now();
+ const f=now=>{const t=Math.min(1,(now-t0)/D);window.scrollTo(0,y0+(y1-y0)*ease(t));if(t<1)anim=requestAnimationFrame(f);else anim=0};anim=requestAnimationFrame(f);mark()};
+const active=()=>!B.classList.contains('locked')&&!document.querySelector('.sheet.on,[role=dialog].on');
+const step=d=>{if(!active()||anim||performance.now()<busyT)return;build();cur=near();if(cur+d<0||cur+d>=stops.length)return;moved=true;busyT=performance.now()+350;to(cur+d)};
+// page dots
+const pd=document.createElement('div');pd.id='pgDots';pd.setAttribute('aria-label','Halaman');document.body.appendChild(pd);
+const hint=document.createElement('div');hint.id='pgHint';hint.textContent='Leret ke atas ↑';hint.setAttribute('aria-hidden','true');document.body.appendChild(hint);
+const dots=()=>{const n=secs().length;if(pd.children.length!==n){pd.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" aria-label="Halaman ${i+1}"></button>`).join('')}};
+const mark=()=>{const o=owner[cur]??0;[...pd.children].forEach((b,i)=>b.setAttribute('aria-current',i===o));hint.classList.toggle('on',active()&&!moved&&cur===0&&true)};
+pd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!active())return;build();moved=true;to(first[[...pd.children].indexOf(b)])});
+// gestures
+const inScroll=t=>{const e=t&&t.closest&&t.closest('textarea,select,.sheet,[role=dialog],.wl');return !!e&&(!e.matches('.wl')||e.scrollHeight>e.clientHeight+2)};
+addEventListener('wheel',e=>{if(!active()||inScroll(e.target))return;e.preventDefault();if(Math.abs(e.deltaY)<8)return;step(e.deltaY>0?1:-1)},{passive:false});
+addEventListener('keydown',e=>{if(!active()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key;
+ if(k==='ArrowDown'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();step(1)}else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();step(-1)}});
+let ty=0,tx=0,tr=false;
+addEventListener('touchstart',e=>{tr=active()&&!inScroll(e.target);ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchmove',e=>{if(tr&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener('touchend',e=>{if(!tr)return;tr=false;const t=e.changedTouches[0],dy=ty-t.clientY,dx=tx-t.clientX;if(Math.abs(dy)>36&&Math.abs(dy)>Math.abs(dx))step(dy>0?1:-1)},{passive:true});
+// keep the current page in place when the screen changes size
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!active()||anim)return;build();window.scrollTo(0,stops[Math.min(cur,stops.length-1)]||0)},150)});
+// unlock watcher: refresh the pages and the hint when the card opens or closes
+new MutationObserver(()=>{build();if(active()){cur=near();mark()}else{hint.classList.remove('on')}}).observe(B,{attributes:true,attributeFilter:['class']});
+window.__pager={toEl:el=>{build();const i=secs().indexOf(el.closest(SEL)||el);if(i<0)return false;moved=true;to(first[i]);return true}};
+addEventListener('load',build);build();
+}
 </script>
 </body>
 </html>
