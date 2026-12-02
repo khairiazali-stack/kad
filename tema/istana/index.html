@@ -53,7 +53,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #kad{z-index:2;pointer-events:none}
 .kartu{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.6cqw;opacity:0;transition:opacity .9s ease}
 .kartu.on{opacity:1}
-.kartu.atas{left:12%;right:12%;top:9%}
+.kartu.atas{left:12%;right:12%;top:27%}
+.kartu.atas#kB{top:20%}
 .kartu.kiri{left:4%;width:46%;top:31%;align-items:flex-start;text-align:left}
 .kartu.kanan{right:4%;width:46%;top:31%;align-items:flex-end;text-align:right}
 .k-cap{font:700 5cqw/1.1 Cinzel,serif;letter-spacing:.18em;color:var(--ink)}
@@ -180,6 +181,11 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .cframe .mono{position:absolute;left:20%;right:20%;top:9%;bottom:36%;display:flex;align-items:center;justify-content:center}
 .cframe .mono img{max-width:86%;max-height:94%;width:auto;height:auto;display:block}
 .cframe .m1,.cframe .m2{font-size:16cqw}
+/* a couple's own monogram picture stands on its own, without the frame */
+.cframe.gambar{background:none;width:62cqw;aspect-ratio:896/700;top:20%}
+.cframe.gambar .mono,.frameS.gambar .mono{inset:0}
+.cframe.gambar .mono img,.frameS.gambar .mono img{max-width:100%;max-height:100%}
+.frameS.gambar{background:none;width:calc(var(--k,1)*50cqw);aspect-ratio:896/700}
 .c-nm{position:absolute;left:4%;right:4%;top:44.5%;text-align:center;font:400 11cqw/1.1 "Great Vibes",cursive;color:var(--ink);white-space:nowrap}
 .c-dt{position:absolute;left:0;right:0;top:53.5%;text-align:center;font:700 4cqw Cinzel,serif;letter-spacing:.2em;color:var(--ink)}
 .c-jalur{position:absolute;left:50%;bottom:-3%;width:120%;transform:translateX(-50%);height:auto}
@@ -325,7 +331,7 @@ const fitAll=()=>$$('.pg').forEach(fitPage);
 const monoHTML=()=>K.monogram?`<img src="${esc(K.monogram)}" alt="Monogram ${esc(V.p1)} dan ${esc(V.p2)}">`:`<span class="m1">${ini(V.p1)}</span><span class="m2">${ini(V.p2)}</span>`;
 const fitName=()=>{const nm=$('#cNm');nm.style.fontSize='';if(nm.scrollWidth>nm.clientWidth)nm.style.fontSize=(parseFloat(getComputedStyle(nm).fontSize)*nm.clientWidth/nm.scrollWidth*.96)+'px'};
 const coverText=()=>{$('#cfit').querySelectorAll('[data-split]').forEach(e=>{delete e.dataset.split});
- $('#cTaj').textContent=V.tajuk;$('#cMono').innerHTML=monoHTML();$('#cNm').textContent=`${V.p1} & ${V.p2}`;$('#cDt').textContent=`${V.hari.toUpperCase()} · ${V.tarikhTitik}`;requestAnimationFrame(fitName)};
+ $('#cTaj').textContent=V.tajuk;$('#cMono').innerHTML=monoHTML();$('.cframe').classList.toggle('gambar',!!K.monogram);$('#cNm').textContent=`${V.p1} & ${V.p2}`;$('#cDt').textContent=`${V.hari.toUpperCase()} · ${V.tarikhTitik}`;requestAnimationFrame(fitName)};
 // the four title cards of the film
 const lines=n=>String(n||'').split('\n');
 const cards=()=>{const n1=lines(V.n1),n2=lines(V.n2);
@@ -337,7 +343,7 @@ const cards=()=>{const n1=lines(V.n1),n2=lines(V.n2);
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  coverText();cards();
  const keep=order[cur];$$('.pg').forEach(p=>p.remove());$('#panel').insertAdjacentHTML('beforeend',build());order=$$('.pg').map(p=>p.dataset.id);cur=Math.max(0,order.indexOf(keep));
- $$('.frameS .mono').forEach(m=>m.innerHTML=monoHTML());
+ $$('.frameS').forEach(f=>{f.classList.toggle('gambar',!!K.monogram);f.querySelector('.mono').innerHTML=monoHTML()});
  $('#navSum').hidden=!order.includes('sumbangan');
  $('#dots').innerHTML=order.map(()=>'<i></i>').join('');
  const VQ=encodeURIComponent(V.tempatPenuh);
