@@ -2,6 +2,7 @@
 window.KAD = {
   tema: "pintu",
   walkway: true,
+  latar: "statik",
   tajuk: "Walimatulurus",
   pengantin: [
     { p: "Aiman", n: "Muhammad Aiman\nbin Rashid" },

@@ -77,6 +77,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
    <button type="button" data-t="buku" aria-pressed="false">Buku<small>selak halaman</small></button>
   </div>
   <div class="sw" data-only="pintu"><span>Animasi walkway di awal</span><input type="checkbox" id="walkway" checked></div>
+  <div class="sw" data-only="pintu skrol"><span>Latar statik (butiran bergerak dalam bingkai)</span><input type="checkbox" id="latar" checked></div>
  </fieldset>
 
  <fieldset><legend>Pengantin</legend>
@@ -185,7 +186,7 @@ for(const id of ['atc','hub'])$('#'+id).addEventListener('click',e=>{if(e.target
 const v=id=>$('#'+id).value.trim();
 let tema='pintu';
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const collect=()=>{const k={tema,walkway:$('#walkway').checked,tajuk:v('tajuk')||'Walimatulurus',
+const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
  pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
@@ -198,7 +199,7 @@ const collect=()=>{const k={tema,walkway:$('#walkway').checked,tajuk:v('tajuk')|
  pembuka:[v('pb1')||'Dengan penuh kesyukuran ke hadrat Ilahi,',v('pb2')||'kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'],
  slug:v('slug')||slugify(`${v('p1')}-${v('p2')}`)};return k};
 const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
- $('#walkway').checked=k.walkway!==false;
+ $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
  set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
  set('tajuk',k.tajuk);set('ib1',k.ibubapa?.[0]);set('ib2',k.ibubapa?.[1]);set('jemput',k.jemput);set('doa',k.doa);
@@ -208,7 +209,7 @@ const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
  set('pb1',k.pembuka?.[0]===DEF_PB[0]?'':k.pembuka?.[0]);set('pb2',k.pembuka?.[1]===DEF_PB[1]?'':k.pembuka?.[1]);set('slug',k.slug);
  $('#atc').innerHTML='';(k.aturcara||[]).forEach(r=>$('#atc').appendChild(rowA(r)));
  $('#hub').innerHTML='';(k.hubungi||[]).forEach(r=>$('#hub').appendChild(rowH(r)));
- for(const b of $$('#tema button'))b.setAttribute('aria-pressed',b.dataset.t===tema);$$('[data-only]').forEach(x=>x.hidden=x.dataset.only!==tema)};
+ for(const b of $$('#tema button'))b.setAttribute('aria-pressed',b.dataset.t===tema);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema))};
 const DEF_PB=['Dengan penuh kesyukuran ke hadrat Ilahi,','kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'];
 
 /* ---------- uploads (kept small; preview only, real files are attached in chat) ---------- */
@@ -226,7 +227,7 @@ $('#F').addEventListener('input',upd);
 $('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;if(b.dataset.j==='awal'){load();return}jump=b.dataset.j;send()};
 $('#pvOpen').onclick=()=>{$('#pv').classList.add('on');send()};
 $('#pvClose').onclick=()=>$('#pv').classList.remove('on');
-$('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=x.dataset.only!==tema);load();save()};
+$('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));load();save()};
 
 /* ---------- status lines ---------- */
 const status=()=>{const k=collect();$('#slugUrl').textContent=k.slug?`Link: khairiazali-stack.github.io/kad/${k.slug}/`:'';

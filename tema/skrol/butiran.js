@@ -1,6 +1,7 @@
 /* Butiran kad. Semua teks dan pilihan kad datang dari fail ini. */
 window.KAD = {
   tema: "skrol",
+  latar: "statik",
   tajuk: "Walimatulurus",
   pengantin: [
     { p: "Fazirah", n: "Nur Fazirah\nbinti Kamarudin" },
