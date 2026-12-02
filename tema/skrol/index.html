@@ -505,7 +505,7 @@ fr();
 /* open */
 $('#skip').onclick=finish;
 $('#openBtn').onclick=()=>{if(opened)return;opened=true;$('#cover').classList.add('gone');if(!PREVIEW)startM();if(still){finish();return}$('#skip').classList.add('on');requestAnimationFrame(play)};
-addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'||e.data.lompat==='pintu'){opened=true;$('#cover').classList.add('gone');finish();setTimeout(()=>$(e.data.lompat==='kad'?'#jemputan':'#story').scrollIntoView(),60)}}});
+addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'||e.data.lompat==='pintu'){opened=true;$('#cover').classList.add('gone');finish();setTimeout(()=>{const el=$(e.data.lompat==='kad'?'#jemputan':'#story');if(!(window.__pager&&__pager.toEl(el)))el.scrollIntoView()},60)}}});
 paint(window.KAD||{});
 addEventListener('resize',()=>$$('[data-fit]').forEach(fitLine));
 document.fonts&&document.fonts.ready.then(()=>$$('[data-fit]').forEach(fitLine));
@@ -532,7 +532,8 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let vy=0;
 const docH=()=>WRAP.offsetTop+WRAP.offsetHeight;
 const maxY=()=>Math.max(0,docH()-innerHeight);
-const realTop=()=>{if(H.scrollTop)H.scrollTop=0;if(B.scrollTop)B.scrollTop=0};
+const natTo=window.scrollTo.bind(window),natY=(Object.getOwnPropertyDescriptor(window,'scrollY')||{}).get;
+const realTop=()=>{if(H.scrollTop)H.scrollTop=0;if(B.scrollTop)B.scrollTop=0;try{if(natY&&natY.call(window))natTo(0,0)}catch(_){}};
 const setY=y=>{vy=Math.max(0,Math.min(maxY(),y));WRAP.style.transform=vy?`translate3d(0,${-vy}px,0)`:'';realTop();dispatchEvent(new Event('scroll'))};
 try{Object.defineProperty(window,'scrollY',{configurable:true,get:()=>vy});Object.defineProperty(window,'pageYOffset',{configurable:true,get:()=>vy})}catch(_){}
 const yOf=(a,b)=>a&&typeof a==='object'?(a.top??vy):(b??vy);
@@ -553,6 +554,8 @@ const to=i=>{if(!stops.length)return;i=Math.max(0,Math.min(stops.length-1,i));cu
  const f=now=>{const t=Math.min(1,(now-t0)/D);setY(y0+(y1-y0)*ease(t));if(t<1)anim=requestAnimationFrame(f);else anim=0};anim=requestAnimationFrame(f);mark()};
 const active=()=>!B.classList.contains('locked')&&!document.querySelector('.sheet.on,[role=dialog].on');
 const step=d=>{if(!active()||anim||performance.now()<busyT)return;build();cur=near();if(cur+d<0||cur+d>=stops.length)return;moved=true;busyT=performance.now()+350;to(cur+d)};
+// a button press (from the form's preview): may cut into a slide that is still moving
+const nudge=d=>{if(!active())return;build();if(!anim)cur=near();const i=cur+d;if(i<0||i>=stops.length)return;moved=true;to(i)};
 // page dots and the first-page hint
 const pd=document.createElement('div');pd.id='pgDots';pd.setAttribute('aria-label','Halaman');B.appendChild(pd);
 const hint=document.createElement('div');hint.id='pgHint';hint.textContent='Leret ke atas ↑';hint.setAttribute('aria-hidden','true');B.appendChild(hint);
@@ -568,11 +571,25 @@ let ty=0,tx=0,tr=false;
 addEventListener('touchstart',e=>{tr=active()&&!inScroll(e.target);ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
 addEventListener('touchmove',e=>{if(tr&&e.cancelable)e.preventDefault()},{passive:false});
 addEventListener('touchend',e=>{if(!tr)return;tr=false;const t=e.changedTouches[0],dy=ty-t.clientY,dx=tx-t.clientX;if(Math.abs(dy)>30&&Math.abs(dy)>Math.abs(dx))step(dy>0?1:-1)},{passive:true});
+// inside the form's preview (an iframe) iPhone may hand the swipe to the page around it and cancel
+// the touch before it ends: there the slide is taken while the finger is still moving, and a
+// cancelled touch still counts. Listened for on window, document and body, each touch handled once.
+if(window.top!==window){
+ let fy=0,fx=0,ly=0,lx=0,ft=false,fd=false;
+ const go=(dy,dx,min)=>{if(fd||Math.abs(dy)<=min||Math.abs(dy)<=Math.abs(dx))return;fd=true;tr=false;step(dy>0?1:-1)};
+ const T={touchstart:e=>{const t=e.touches[0];ft=active()&&!inScroll(e.target);fd=false;fy=ly=t.clientY;fx=lx=t.clientX},
+  touchmove:e=>{if(!ft)return;if(e.cancelable)e.preventDefault();const t=e.touches[0];ly=t.clientY;lx=t.clientX;go(fy-ly,fx-lx,36)},
+  touchend:e=>{if(!ft)return;ft=false;const t=e.changedTouches&&e.changedTouches[0];go(fy-(t?t.clientY:ly),fx-(t?t.clientX:lx),18)}};
+ T.touchcancel=T.touchend;
+ const seen=new WeakSet();
+ for(const tg of [window,document,B])for(const k in T)tg.addEventListener(k,e=>{if(seen.has(e))return;seen.add(e);T[k](e)},{passive:k!=='touchmove',capture:true});
+ addEventListener('message',e=>{const m=e.data;if(m&&m.type==='kad-langkah'&&(m.d===1||m.d===-1))nudge(m.d)});
+}
 // a form field brought into view by the phone keyboard: put the document back afterwards
 addEventListener('focusout',()=>setTimeout(realTop,60));
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(anim)return;build();if(active()&&stops.length)setY(stops[Math.min(cur,stops.length-1)]);else setY(vy)},150)});
 new MutationObserver(()=>{build();if(active()){cur=near();mark()}else hint.classList.remove('on')}).observe(B,{attributes:true,attributeFilter:['class']});
-window.__pager={toEl:el=>{build();const i=secs().indexOf(el.closest(SEL)||el);if(i<0)return false;moved=true;to(first[i]);return true}};
+window.__pager={step:nudge,toEl:el=>{build();const i=secs().indexOf(el.closest(SEL)||el);if(i<0)return false;moved=true;to(first[i]);return true}};
 addEventListener('load',build);build();
 }
 </script>

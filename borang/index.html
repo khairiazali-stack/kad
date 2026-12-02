@@ -56,6 +56,9 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 @media(min-width:900px){.phone{height:min(820px,calc(100dvh - 90px));width:380px}}
 .phone iframe{width:100%;height:100%;border:0;display:block}
 .pv .bar{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.pv .pg{min-width:52px;padding:0 12px;font-size:15px;letter-spacing:0}
+/* while the preview covers the screen, the form behind it must not scroll (so iPhone hands every swipe to the card) */
+@media(max-width:899px){html.pvOn,html.pvOn body{overflow:hidden;overscroll-behavior:none}.pv{overscroll-behavior:contain;touch-action:none}}
 .jump{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 @media(min-width:900px){.pvBtn2{display:none!important}}
 .out{position:sticky;bottom:0;background:linear-gradient(#fbf6f100,#fbf6f1 30%);padding:16px 0 10px;display:flex;gap:8px;flex-wrap:wrap}
@@ -165,7 +168,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 <div class="pv" id="pv">
  <div class="phone"><iframe id="frame" title="Pratonton kad"></iframe></div>
  <div class="jump" id="jump"><button class="btn o s" type="button" data-j="awal">Muka depan</button><button class="btn o s" type="button" data-j="pintu" data-only="pintu">Pintu</button><button class="btn o s" type="button" data-j="kad">Butiran</button></div>
- <div class="bar"><button class="btn s" type="button" id="pvClose">Tutup pratonton</button></div>
+ <div class="bar"><button class="btn o s pg" type="button" data-only="pintu skrol" data-l="-1" aria-label="Halaman sebelum" title="Halaman sebelum">▲</button><button class="btn s" type="button" id="pvClose">Tutup pratonton</button><button class="btn o s pg" type="button" data-only="pintu skrol" data-l="1" aria-label="Halaman seterusnya" title="Halaman seterusnya">▼</button></div>
 </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -238,8 +241,10 @@ frame.onload=()=>{ready=true;send()};
 let tm=0;const upd=()=>{clearTimeout(tm);tm=setTimeout(()=>{send();save();status()},250)};
 $('#F').addEventListener('input',upd);
 $('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;if(b.dataset.j==='awal'){load();return}jump=b.dataset.j;send()};
-$('#pvOpen').onclick=()=>{$('#pv').classList.add('on');send()};
-$('#pvClose').onclick=()=>$('#pv').classList.remove('on');
+$('#pvOpen').onclick=()=>{$('#pv').classList.add('on');document.documentElement.classList.add('pvOn');send()};
+$('#pvClose').onclick=()=>{$('#pv').classList.remove('on');document.documentElement.classList.remove('pvOn')};
+/* page up / down in the card: always works, even where a swipe inside the preview does not */
+for(const b of $$('[data-l]'))b.onclick=()=>{try{frame.contentWindow.postMessage({type:'kad-langkah',d:+b.dataset.l},'*')}catch(_){}};
 $('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));load();save()};
 
 /* ---------- status lines ---------- */
