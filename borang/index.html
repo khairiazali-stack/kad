@@ -90,8 +90,10 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 
  <fieldset><legend>Jemputan</legend>
   <label for="tajuk">Tajuk</label><input id="tajuk" placeholder="Walimatulurus">
-  <label for="ib1">Ibu bapa (baris 1)</label><input id="ib1" placeholder="Zulkifli bin Alias & Norliza binti Ujang">
-  <label for="ib2">Ibu bapa (baris 2, pilihan)</label><input id="ib2" placeholder="Jamil bin Hashim & Zaiton binti Hashim">
+  <label for="ib1">Ibu bapa (tuan rumah)</label><input id="ib1" placeholder="Zulkifli bin Alias & Norliza binti Ujang">
+  <div id="ib2w" hidden><label for="ib2">Ibu bapa kedua</label><input id="ib2" placeholder="Jamil bin Hashim & Zaiton binti Hashim"></div>
+  <div style="margin-top:8px"><button class="btn o s" type="button" id="ib2t">+ Pasangan ibu bapa kedua</button></div>
+  <p class="hint">Asalnya sepasang sahaja. Tambah pasangan kedua hanya jika customer minta.</p>
   <label for="jemput">Ayat jemputan</label><textarea id="jemput"></textarea>
   <label for="doa">Ayat doa / penutup</label><textarea id="doa"></textarea>
  </fieldset>
@@ -203,7 +205,7 @@ const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
  $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
  set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
- set('tajuk',k.tajuk);set('ib1',k.ibubapa?.[0]);set('ib2',k.ibubapa?.[1]);set('jemput',k.jemput);set('doa',k.doa);
+ set('tajuk',k.tajuk);set('ib1',k.ibubapa?.[0]);set('ib2',k.ibubapa?.[1]);showIb2(!!k.ibubapa?.[1]);set('jemput',k.jemput);set('doa',k.doa);
  set('tarikh',k.tarikh);set('mula',k.mula);set('tamat',k.tamat);set('tnama',k.tempat?.nama);set('talamat',k.tempat?.alamat);set('tnota',k.tempat?.nota);set('twarna',k.temaWarna);set('hashtag',k.hashtag);
  set('atarikh',k.akad?.tarikh);set('amasa',k.akad?.masa);set('atempat',k.akad?.tempat);set('anota',k.akad?.nota);set('rakhir',k.rsvp?.tarikhAkhir);
  set('wa',k.rsvp?.wa);set('borang',k.rsvp?.borang);set('bank',k.sumbangan?.bank);set('akaun',k.sumbangan?.akaun);set('bnama',k.sumbangan?.nama);
@@ -212,6 +214,10 @@ const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
  $('#hub').innerHTML='';(k.hubungi||[]).forEach(r=>$('#hub').appendChild(rowH(r)));
  for(const b of $$('#tema button'))b.setAttribute('aria-pressed',b.dataset.t===tema);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema))};
 const DEF_PB=['Dengan penuh kesyukuran ke hadrat Ilahi,','kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'];
+
+/* ---------- second pair of parents: only when asked ---------- */
+const showIb2=on=>{$('#ib2w').hidden=!on;$('#ib2t').textContent=on?'− Buang pasangan kedua':'+ Pasangan ibu bapa kedua'};
+$('#ib2t').onclick=()=>{const on=$('#ib2w').hidden;if(!on)$('#ib2').value='';showIb2(on);if(on)$('#ib2').focus();upd()};
 
 /* ---------- uploads (kept small; preview only, real files are attached in chat) ---------- */
 const shrink=(file,max)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)});
