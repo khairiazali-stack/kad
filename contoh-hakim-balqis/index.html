@@ -210,6 +210,21 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #light{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 45%,#fff,#fffdf8 55%,#fbf3ea)}
 #introFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#intro .mono,#intro .late,#intro .shine{animation:none;opacity:1;transform:none}}
+
+/* static frame: the frame stays still, the details scroll inside it */
+:root{--uu:calc(min(100vw,480px)/941)}
+.latar{display:none;position:fixed;top:0;left:50%;width:min(100vw,480px);height:100dvh;transform:translateX(-50%);box-sizing:border-box;border-style:solid;border-width:calc(330*var(--uu)) 0 calc(240*var(--uu));pointer-events:none}
+#latarB{z-index:0;border-image:url(img/bg.webp) 330 0 240 fill/calc(330*var(--uu)) 0 calc(240*var(--uu)) stretch}
+#latarA{z-index:3;border-image:url(img/bingkai-atas.webp) 330 0 240 fill/calc(330*var(--uu)) 0 calc(240*var(--uu)) stretch}
+body.statik .latar{display:block}
+body.statik .s{background:none;aspect-ratio:auto;min-height:calc(100dvh - 330*var(--uu));display:flex;align-items:center;scroll-snap-align:center;z-index:1}
+body.statik .cx{position:relative;inset:auto!important;top:auto!important;bottom:auto!important;width:73.2%;margin:0 auto;padding:calc(30*var(--uu)) 0}
+html:has(body.statik:not(.locked)){scroll-snap-type:y proximity}
+body.statik .page{background:transparent;box-shadow:none;position:relative;z-index:1;padding-top:calc(150*var(--uu));padding-bottom:calc(200*var(--uu))}
+.kredit{margin-top:calc(26*var(--u,0.42px));display:flex;justify-content:center}
+.kredit a{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 9px;border-radius:999px;background:#ffffffcc;border:1px solid #e3c88f;color:#6b4a2a;font:600 9.5px Cinzel,serif;letter-spacing:.1em;text-decoration:none;text-shadow:none;opacity:.9}
+.kredit a:focus-visible{outline:2px solid #c9993e;outline-offset:2px}
+.kredit svg{width:13px;height:13px;fill:currentColor}
 </style>
 </head>
 <body class="locked">
@@ -221,6 +236,7 @@ svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 </defs></svg>
 <div id="bf" aria-hidden="true"></div>
 <canvas id="fx"></canvas>
+<div class="latar" id="latarB" aria-hidden="true"></div><div class="latar" id="latarA" aria-hidden="true"></div>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <div id="intro" aria-label="Pembukaan jemputan">
  <div class="fit" id="walk"><img src="img/walkway.webp" alt="Laluan bermawar menuju pintu putih"></div>
@@ -429,9 +445,10 @@ const drawDoor=async()=>{try{await doorImg.decode();await document.fonts.load('1
  $('#cover').style.setProperty('--door',`url(${doorURL})`)};
 
 /* ---------- paint everything from the data ---------- */
-const fitLine=el=>{el.style.fontSize='';const box=el.parentElement.clientWidth;if(!box)return;let f=parseFloat(getComputedStyle(el).fontSize);while(f>10&&el.scrollWidth>box){f-=1;el.style.fontSize=f+'px'}};
+const fitLine=el=>{if(el.dataset.fs===undefined)el.dataset.fs=el.style.fontSize;el.style.fontSize=el.dataset.fs;const box=el.parentElement.clientWidth;if(!box)return;let f=parseFloat(getComputedStyle(el).fontSize);while(f>10&&el.scrollWidth>box){f-=1;el.style.fontSize=f+'px'}};
 const paint=k=>{K=k||{};const V=derive(K);
  document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
+ document.body.classList.toggle('statik',K.latar==='statik');
  $$('[data-k]').forEach(el=>{const v=V[el.dataset.k]??'';if(el.hasAttribute('data-br'))el.innerHTML=esc(v).replace(/\n/g,'<br>');else el.textContent=v.replace(/\n/g,' ')});
  $('#ibubapa').innerHTML=(K.ibubapa||[]).filter(Boolean).map(x=>`<div>${esc(x)}</div>`).join('');
  // monogram: uploaded picture, or the couple's initials in gold script
@@ -462,7 +479,7 @@ try{let g=(new URLSearchParams(location.search).get('untuk')||decodeURIComponent
  if(g&&!/^(jemputan|lokasi|aturcara|rsvp|salam|hubungi)$/i.test(g))guest=g}catch(_){}
 const fitIn=(el,box,max,min=6)=>{if(!el||!box)return;let f=max;el.style.fontSize=f+'px';while(f>min&&el.scrollWidth>box){f-=.25;el.style.fontSize=f+'px'}};
 const applyGuest=()=>{const name=guest||(PREVIEW?'Tetamu Istimewa':'');
- $('#guest').textContent=name||'Tetamu Istimewa';$('#guest2').textContent=name;
+ $('#guest').textContent=name;$('#guest2').textContent=name;$('#intro .guest').hidden=!name;
  const g=$('#intro .guest>div');if(g){fitIn($('#guest'),g.clientWidth,22);fitIn(g.querySelector('small'),g.clientWidth*.86,9)}
  const e=$('#enter');if(e)fitIn(e.firstChild,e.clientWidth*.6,14)};
 
@@ -612,6 +629,15 @@ paint(window.KAD||{});
 addEventListener('resize',()=>{applyGuest();$$('[data-fit]').forEach(fitLine)});
 document.fonts&&document.fonts.ready.then(()=>{applyGuest();$$('[data-fit]').forEach(fitLine)});
 }
+
+/* maker's credit: one shared file so every card updates together */
+{const put=()=>{const C=window.KREDIT;if(!C||!C.tiktok||document.querySelector('.kredit'))return;
+ const h=String(C.tiktok).replace(/^@/,'').replace(/[^\w.]/g,'');if(!h)return;
+ const host=document.querySelector('main .s:last-of-type .cx');if(!host)return;
+ const d=document.createElement('div');d.className='kredit';
+ d.innerHTML=`<a href="https://www.tiktok.com/@${h}" target="_blank" rel="noopener" aria-label="Kad oleh ${(C.nama||'@'+h).replace(/[<>&"]/g,'')} di TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.7 3.8 3.9 4v3.1c-1.4.1-2.7-.3-3.9-1.1v6.4c0 3.6-2.8 6-6.1 6-3.4 0-6-2.6-6-5.9 0-3.6 3.1-6.3 6.8-5.8v3.2c-1.8-.5-3.6.8-3.6 2.6 0 1.5 1.2 2.7 2.8 2.7 1.7 0 2.9-1.2 2.9-3.2V3Z"/></svg></a>`;
+ const a=d.firstChild;a.append(document.createTextNode(`Kad oleh ${C.nama||'@'+h}`));host.appendChild(d)};
+ const s=document.createElement('script');s.src='/kad/kredit.js';s.onload=put;document.head.appendChild(s);put()}
 </script>
 </body>
 </html>
