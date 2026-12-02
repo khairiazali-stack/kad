@@ -89,7 +89,6 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 
  <fieldset><legend>Pengantin</legend>
   <div class="g2"><div><label for="p1">Nama panggilan 1</label><input id="p1" placeholder="Alif"></div><div><label for="p2">Nama panggilan 2</label><input id="p2" placeholder="Suzy"></div></div>
-  <div class="g2" data-only="zamrud"><div><label for="j1">Nama jawi 1 (pilihan)</label><input id="j1" dir="rtl" lang="ms-Arab" placeholder="اليف"></div><div><label for="j2">Nama jawi 2 (pilihan)</label><input id="j2" dir="rtl" lang="ms-Arab" placeholder="سوزي"></div></div>
   <label for="n1">Nama penuh 1</label><textarea id="n1" rows="2" style="min-height:58px" placeholder="Mohammad Alif&#10;bin Jamil"></textarea>
   <label for="n2">Nama penuh 2</label><textarea id="n2" rows="2" style="min-height:58px" placeholder="Norsuzieyana Syakilla&#10;binti Zulkifli"></textarea>
   <p class="hint">Tekan Enter dalam nama penuh untuk pecah baris.</p>
@@ -197,7 +196,7 @@ const v=id=>$('#'+id).value.trim();
 let tema='pintu';
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
- pengantin:[{p:v('p1'),n:$('#n1').value.trim(),...(tema==='zamrud'&&v('j1')?{j:v('j1')}:{})},{p:v('p2'),n:$('#n2').value.trim(),...(tema==='zamrud'&&v('j2')?{j:v('j2')}:{})}],
+ pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
  akad:{tarikh:v('atarikh'),masa:v('amasa'),tempat:v('atempat'),nota:v('anota')},
@@ -211,7 +210,7 @@ const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar')
 const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
  $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
- set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);set('j1',k.pengantin?.[0]?.j);set('j2',k.pengantin?.[1]?.j);
+ set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
  set('tajuk',k.tajuk);set('ib1',k.ibubapa?.[0]);set('ib2',k.ibubapa?.[1]);showIb2(!!k.ibubapa?.[1]);set('jemput',k.jemput);set('doa',k.doa);
  set('tarikh',k.tarikh);set('mula',k.mula);set('tamat',k.tamat);set('tnama',k.tempat?.nama);set('talamat',k.tempat?.alamat);set('tnota',k.tempat?.nota);set('twarna',k.temaWarna);set('hashtag',k.hashtag);
  set('atarikh',k.akad?.tarikh);set('amasa',k.akad?.masa);set('atempat',k.akad?.tempat);set('anota',k.akad?.nota);set('rakhir',k.rsvp?.tarikhAkhir);

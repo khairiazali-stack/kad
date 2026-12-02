@@ -206,7 +206,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .ctx{transition:opacity .6s ease}
 #cover.buka .ctx{opacity:0;pointer-events:none}
 .c-ar{position:absolute;left:0;right:0;top:8.2%;text-align:center;font-size:8.2cqw;color:#e2c27a}
-.c-taj{position:absolute;left:0;right:0;top:15.5%;text-align:center;font:600 4.1cqw Cinzel,serif;letter-spacing:.32em;color:#f3e3b6;padding-left:.32em}
+.c-taj{position:absolute;left:0;right:0;top:13.5%;text-align:center;font:600 4.1cqw Cinzel,serif;letter-spacing:.32em;color:#f3e3b6;padding-left:.32em}
 .c-mono{position:absolute;left:50%;top:20.5%;height:25%;aspect-ratio:613/1000;transform:translateX(-50%);display:flex;align-items:center;justify-content:center}
 .c-mono img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;filter:drop-shadow(0 6px 12px #000a)}
 .c-mono .m1,.c-mono .m2{font:400 22cqw/1 "Great Vibes",cursive;color:#f1dfae}
@@ -253,7 +253,6 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
   <div class="tirai dL"></div><div class="tirai dR"></div>
   <div class="sinar ctx"></div>
   <div class="fit ctx" id="cfit">
-   <div class="c-ar ar lb" style="--d:.2s" lang="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
    <div class="c-taj" id="cTaj" data-t>Walimatulurus</div>
    <div class="c-mono lb" style="--d:.6s" id="cMono"></div>
    <div class="c-nm" id="cNm" data-t></div>
@@ -287,7 +286,7 @@ const parseForm=u=>{try{const U=new URL(u);const ids=[...U.searchParams.keys()].
 let K={},V={},FORM=null,START=new Date();
 const derive=k=>{const d=new Date((k.tarikh||'2027-01-01')+'T12:00:00'),p=k.pengantin||[{},{}];
  const H=HARI[d.getDay()],D=d.getDate(),M=BULAN[d.getMonth()],Y=d.getFullYear();
- return{d,p1:p[0]?.p||'',p2:p[1]?.p||'',n1:p[0]?.n||'',n2:p[1]?.n||'',j1:p[0]?.j||'',j2:p[1]?.j||'',tajuk:k.tajuk||'Walimatulurus',jemput:k.jemput||'',doa:k.doa||'',
+ return{d,p1:p[0]?.p||'',p2:p[1]?.p||'',n1:p[0]?.n||'',n2:p[1]?.n||'',tajuk:k.tajuk||'Walimatulurus',jemput:k.jemput||'',doa:k.doa||'',
   hari:H,tgl:`${D} ${M} ${Y}`,tarikhPenuh:`${H}, ${D} ${M} ${Y}`,tarikhTitik:`${String(D).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${Y}`,hijri:k.hijri||hijri(d),
   masa:k.masa||(k.mula?`${jam(k.mula)}${k.tamat?' – '+jam(k.tamat):''}`:''),
   tempat:k.tempat?.nama||'',alamat:k.tempat?.alamat||'',tempatPenuh:[k.tempat?.nama,k.tempat?.alamat].filter(Boolean).join(', '),
@@ -314,12 +313,10 @@ const play=(root,base=0)=>{split(root);const chs=[...root.querySelectorAll('.ch'
 
 const TAJUK_JAWI='img/tajuk-jawi.webp';
 const monoImg=()=>K.monogram?`<img src="${esc(K.monogram)}" alt="Monogram ${esc(V.p1)} dan ${esc(V.p2)}">`:`<span class="m1">${ini(V.p1)}</span><span class="m2">${ini(V.p2)}</span>`;
-const jawi=()=>[V.j1,V.j2].filter(Boolean).map(esc).join(' &amp; ');
 const jemputan=()=>`<img class="tjw lb" style="--d:.1s" src="${TAJUK_JAWI}" alt="Majlis Perkahwinan">
   <div class="jtj" data-t>${esc(V.tajuk.toUpperCase())}</div>
   <div class="monoJ lb" style="--d:.4s">${monoImg()}</div>
   <div class="jnm" data-t>${esc(V.p1)} &amp; ${esc(V.p2)}</div>
-  ${jawi()?`<div class="jjw ar lb" style="--d:.9s" lang="ms-Arab">${jawi()}</div>`:''}
   <hr class="rule songket lb" style="--d:1s">
   <div class="jdt" data-t>${esc(V.hari.toUpperCase())} · ${esc(V.tarikhTitik)}</div>
   <div class="jtm" data-t>${esc(V.tempat)}</div>`;
@@ -394,7 +391,7 @@ const mboxFill=()=>{const b=$('#mbox');if(!b)return;const H=K.huruf&&K.huruf.len
  b.className='mbox'+(K.monogram&&!H?' tunggal':'');
  b.innerHTML=H?`<img class="hz ha" src="${esc(K.huruf[1])}" alt=""><img class="hz alif" src="${esc(K.huruf[0])}" alt=""><img class="gab" src="${esc(K.monogram)}" alt=""><i class="kilau"></i>`
   :K.monogram?`<img class="gab" src="${esc(K.monogram)}" alt=""><i class="kilau"></i>`:`<div class="ini"><span>${ini(V.p1)}</span><span>${ini(V.p2)}</span></div>`};
-const cards=()=>{$('#kfit').innerHTML=`<div class="kartu atas" id="kT"><div class="k-tj" data-t>${esc(V.tajuk.toUpperCase())}</div></div><div class="kartu" id="kE"><div class="k-nm" data-t>${esc(V.p1)} &amp; ${esc(V.p2)}</div>${jawi()?`<div class="k-jw ar lb" style="--d:.7s" lang="ms-Arab">${jawi()}</div>`:''}<div class="k-dt" data-t>${esc(V.hari.toUpperCase())} · ${esc(V.tarikhTitik)}</div></div>`};
+const cards=()=>{$('#kfit').innerHTML=`<div class="kartu atas" id="kT"><div class="k-tj" data-t>${esc(V.tajuk.toUpperCase())}</div></div><div class="kartu" id="kE"><div class="k-nm" data-t>${esc(V.p1)} &amp; ${esc(V.p2)}</div><div class="k-dt" data-t>${esc(V.hari.toUpperCase())} · ${esc(V.tarikhTitik)}</div></div>`};
 
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  coverText();cards();mboxFill();
