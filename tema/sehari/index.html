@@ -64,7 +64,11 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .ct1 .a{font:500 7.4cqw/1 "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--ink)}
 .ct1 .b{font:400 10cqw/1.05 "Great Vibes",cursive;color:var(--gold);text-shadow:0 1px 0 #ffffffb3;margin-top:.5cqw}
 .crest{position:absolute;left:50%;top:21%;width:76cqw;aspect-ratio:739/760;transform:translateX(-50%);background:url(img/perisai.webp) center/contain no-repeat}
-.crest .mono{position:absolute;left:18.5%;right:17.5%;top:7%;bottom:24%;display:flex;align-items:center;justify-content:center}
+.crest .mono,.crestS .mono{position:absolute;left:18.5%;right:17.5%;top:7%;bottom:24%;display:flex;align-items:center;justify-content:center}
+.crestS{position:relative;width:calc(var(--k,1)*42cqw);aspect-ratio:739/760;background:url(img/perisai.webp) center/contain no-repeat;margin-bottom:-.6em}
+.crestS .mono img{max-width:78%;max-height:92%;width:auto;height:auto;display:block;filter:drop-shadow(0 3px 4px #7a5a1a40)}
+.crestS .m1,.crestS .m2{font:400 calc(var(--k,1)*17cqw)/1 "Great Vibes",cursive;color:var(--gold);padding:.12em .05em 0}
+.crestS .m1{margin-right:-.3em;position:relative;top:-.06em}.crestS .m2{margin-left:-.06em;position:relative;top:.08em}
 .mono .m1,.mono .m2{font:400 31cqw/1 "Great Vibes",cursive;color:var(--gold);padding:.12em .05em 0}
 .mono .m1{margin-right:-.3em;position:relative;top:-.06em}
 .mono .m2{margin-left:-.06em;position:relative;top:.08em}
@@ -257,7 +261,7 @@ const play=(root,base=0)=>{split(root);const chs=[...root.querySelectorAll('.ch'
 /* ---------- pages ---------- */
 const page=(id,inner,ov)=>`<section class="pg${ov?' ov':''}" id="p-${id}" data-id="${id}"><div class="in"><div class="c">${inner}</div></div></section>`;
 const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[],VQ=encodeURIComponent(V.tempatPenuh);
- P.push(page('salam',`<div class="monoS lb" style="--d:.1s">${K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<span>${ini(V.p1)}</span><span>${ini(V.p2)}</span>`}</div>
+ P.push(page('salam',`<div class="crestS lb" style="--d:.1s"><div class="mono">${K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<span class="m1">${ini(V.p1)}</span><span class="m2">${ini(V.p2)}</span>`}</div></div>
   <div class="ar lb" style="font-size:1.45em;--d:.3s" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
   <div class="kecil" data-t>Assalamualaikum &amp; Salam Sejahtera</div>
   <div class="nmB" data-t>${(K.ibubapa||[]).filter(Boolean).map(x=>x.split(/\s+&\s+/).map(y=>esc(y.toUpperCase())).join('<br>&amp;<br>')).join('<br><br>')}</div>
