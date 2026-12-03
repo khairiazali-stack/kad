@@ -57,7 +57,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #kolam .bgK{transform-origin:50.5% 45.5%;opacity:0;transition:transform 5.6s cubic-bezier(.45,0,.25,1),opacity 1.2s ease}
 .app.tiba #kolam .bgK{opacity:1}
 .app.dekat #kolam .bgK{transform:scale(2.4)}
-.psg{position:absolute;left:40.6%;width:23.9%;top:38.6%;height:15.55%;opacity:0;transition:opacity 1.6s ease}
+.psg{position:absolute;left:39.3%;width:23.9%;top:38.6%;height:15.55%;opacity:0;transition:opacity 1.6s ease}
 .psg img{width:100%;height:100%;display:block}
 .app.pasangan .psg{opacity:1}
 .kilau{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);
@@ -224,7 +224,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
 /* ---------- butterflies and petals ---------- */
 #udara{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
-.rm{position:absolute;left:0;top:0;width:var(--z,20px);height:var(--z,20px);will-change:transform;filter:drop-shadow(0 2px 3px #8a644838)}
+.rm{position:absolute;left:0;top:0;width:var(--z,20px);height:var(--z,20px);will-change:transform;filter:drop-shadow(0 1px 1px #8a64484d) drop-shadow(0 3px 4px #8a644833)}
 .rm svg{display:block;width:100%;height:100%;overflow:visible}
 .rm .wl,.rm .wr{transform-box:view-box;transform-origin:50% 50%;animation:kepak var(--fd,.28s) ease-in-out infinite alternate}
 .rm.hinggap .wl,.rm.hinggap .wr{animation-duration:1.6s}
@@ -239,8 +239,8 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 <body>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <linearGradient id="pinkA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f3"/><stop offset=".45" stop-color="#f6a9b8"/><stop offset="1" stop-color="#d47488"/></linearGradient>
- <linearGradient id="pinkB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8fa"/><stop offset="1" stop-color="#e08a9c"/></linearGradient>
+ <linearGradient id="pinkA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fbf7f5"/><stop offset="1" stop-color="#e6dcd6"/></linearGradient>
+ <linearGradient id="pinkB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9c8bf"/></linearGradient>
  <g id="sayap"><path d="M-1-2C-6-24-22-46-40-44-52-42-50-24-42-14-32-3-14 0-1 1Z"/><path d="M-1 3C-14 4-30 9-33 22-36 36-22 44-12 36-5 30-2 18-1 7Z"/></g></defs></svg>
 <div class="app" id="app">
 
@@ -459,7 +459,7 @@ if(!still){const u=$('#udara'),W=()=>app.clientWidth,H=()=>app.clientHeight,r=(a
 
 /* ---------- pink butterflies, wings only, flitting between the flowers of the current scene ---------- */
 if(!still){const u=$('#udara');
- const w='<use href="#sayap" fill="url(#pinkA)" stroke="#c9768a" stroke-width="2"/><path d="M-6-8-30-34M-6 8-24 28" stroke="url(#pinkB)" stroke-width="3" fill="none" opacity=".7"/>';
+ const w='<use href="#sayap" fill="url(#pinkA)" stroke="#cdbdb3" stroke-width="2"/><path d="M-6-8-30-34M-6 8-24 28" stroke="url(#pinkB)" stroke-width="3" fill="none" opacity=".7"/>';
  const svg=`<svg viewBox="-50 -50 100 100"><g class="wl">${w}</g><g class="wr"><g transform="scale(-1 1)">${w}</g></g></svg>`;
  // flower areas as fractions of the stage: [left, right, top, bottom]
  const Z=()=>app.classList.contains('laman')?[[.02,.98,.0,.12],[.0,.08,.25,.75],[.92,1,.25,.75]]
