@@ -46,6 +46,28 @@ body.locked{overflow:hidden;height:100dvh}
 #sc4 .cpl img{width:100%;display:block;filter:drop-shadow(0 10px 30px #0006)}
 #sc4 .title{position:absolute;left:13%;right:13%;top:12.5%;text-align:center;opacity:0;padding:14px 10px 16px;border-radius:26px;background:#fffaf2e6;border:1px solid #d9b46a;box-shadow:0 10px 30px #0005;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #veil{opacity:0;background:linear-gradient(#2a0a10,#2a0a10)}
+/* closing: the doors swing shut, then the camera pulls back to the house */
+#tf{z-index:3;background:#1c0509;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s;overflow:hidden}
+#tf.on{opacity:1;visibility:visible;transition:opacity .7s}
+#tf .fit{transform-origin:49.95% 57.06%}
+#tfP{perspective:1500px;translate:-50% -50%;transform:none}
+#tfR{translate:-50% -50%;transform:scale(2.19)}
+#tfP>img.bk{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+.dalam{position:absolute;left:15.94%;top:14.95%;width:68.01%;height:81.46%;background:url(img/balai.webp) center/cover}
+.dalam::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 55%,#fff3d6e6 0%,#f7c97a99 40%,#3a140800 80%)}
+.daun{position:absolute;top:14.95%;height:81.46%;width:34.01%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform 2.4s cubic-bezier(.5,0,.25,1)}
+.daun img{position:absolute;width:294.06%;top:-18.355%;height:auto;max-width:none}
+.daun::after{content:"";position:absolute;inset:0;background:#1c0509;opacity:.55;transition:opacity 2.4s ease}
+.daun.kiri{left:15.94%;transform-origin:0 50%;transform:rotateY(80deg)}
+.daun.kiri img{left:-46.875%}
+.daun.kanan{left:49.95%;transform-origin:100% 50%;transform:rotateY(-80deg)}
+.daun.kanan img{left:-146.875%}
+#tf.tutup .daun{transform:rotateY(0)}
+#tf.tutup .daun::after{opacity:0}
+#tf.tutup #tfP{animation:hentak .45s ease 2.3s}
+@keyframes hentak{40%{transform:scale(1.012)}}
+#tf.jauh #tfP{transform:scale(.4566);opacity:0;transition:transform 5.2s cubic-bezier(.3,.1,.2,1),opacity 1.5s ease .3s}
+#tf.jauh #tfR{transform:scale(1);transition:transform 5.2s cubic-bezier(.3,.1,.2,1)}
 .ar{font-family:Amiri,serif;direction:rtl;line-height:1.7}
 .sc{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
 .cap{font-family:Cinzel,serif;letter-spacing:.14em;text-transform:uppercase}
@@ -233,6 +255,10 @@ body:not(.locked) #pgDots{opacity:1;pointer-events:auto}
    </div></div>
    <div class="L" id="veil"></div>
 
+   <div class="L" id="tf" aria-hidden="true">
+    <div class="fit" id="tfR"><img class="bg" src="img/rumah.webp" alt=""></div>
+    <div class="fit" id="tfP"><div class="dalam"></div><div class="daun kiri"><img src="img/pintu.webp" alt=""></div><div class="daun kanan"><img src="img/pintu.webp" alt=""></div><img class="bk" src="img/pintu-bingkai.webp" alt=""></div>
+   </div>
    <div id="cover">
     <div class="fit"><div class="halo"></div><div class="mono" id="mono"></div></div>
     <div class="bot">
@@ -505,19 +531,19 @@ fr();
 
 /* open */
 $('#skip').onclick=finish;
-/* close: slide back to the top, then the film runs backwards in slow motion — out through the doors to the house — and the cover returns */
+/* close: slide back to the top, the doors swing shut, then the camera pulls back in slow motion to the house and the cover returns */
 let closing=false;
-const RK=[[0,.86],[2.6,.4],[8.6,0]];
-const back=t=>{for(let i=1;i<RK.length;i++)if(t<=RK[i][0]){const[a,pa]=RK[i-1],[b,pb]=RK[i];return pa+(pb-pa)*E((t-a)/(b-a))}return 0};
-$('#tutupKad').onclick=()=>{if(closing)return;closing=true;
+$('#tutupKad').onclick=()=>{if(closing)return;closing=true;const tf=$('#tf');
  if(!(window.__pager&&__pager.toEl($('#story'))))window.scrollTo({top:0,behavior:'smooth'});
- const end=()=>{done=false;opened=false;t0=0;render(0);bgm.pause();bgm.volume=1;setM(false);$('#cover').classList.remove('gone');setTimeout(()=>{closing=false},1200)};
- setTimeout(()=>{document.body.classList.add('locked');document.body.classList.remove('opened');$('#hint').classList.remove('on');$('#skip').classList.remove('on');
-  if(still){end();return}
-  const L=RK.at(-1)[0],v0=bgm.volume;let s0=0;
-  const f=now=>{if(!s0)s0=now;const t=(now-s0)/1000;render(back(t));try{bgm.volume=Math.max(0,v0*(1-t/L))}catch(_){}
-   if(t<L)requestAnimationFrame(f);else end()};
-  requestAnimationFrame(f)},still?0:1150)};
+ tf.classList.remove('tutup','jauh');void tf.offsetWidth;tf.classList.add('on');
+ const v0=bgm.volume,fade=setInterval(()=>{try{bgm.volume=Math.max(0,bgm.volume-v0/90)}catch(_){}},100);
+ const end=()=>{clearInterval(fade);done=false;opened=false;t0=0;render(0);bgm.pause();try{bgm.volume=v0||1}catch(_){}setM(false);
+  $('#cover').classList.remove('gone');setTimeout(()=>{tf.classList.remove('on');setTimeout(()=>{tf.classList.remove('tutup','jauh');closing=false},800)},400)};
+ const W=(ms,fn)=>setTimeout(fn,still?0:ms);
+ W(1150,()=>{document.body.classList.add('locked');document.body.classList.remove('opened');$('#hint').classList.remove('on');$('#skip').classList.remove('on')});
+ W(1750,()=>tf.classList.add('tutup'));
+ W(4800,()=>tf.classList.add('jauh'));
+ W(10100,end)};
 $('#openBtn').onclick=()=>{if(opened)return;opened=true;$('#cover').classList.add('gone');if(!PREVIEW)startM();if(still){finish();return}$('#skip').classList.add('on');requestAnimationFrame(play)};
 addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'||e.data.lompat==='pintu'){opened=true;$('#cover').classList.add('gone');finish();setTimeout(()=>{const el=$(e.data.lompat==='kad'?'#jemputan':'#story');if(!(window.__pager&&__pager.toEl(el)))el.scrollIntoView()},60)}}});
 paint(window.KAD||{});
