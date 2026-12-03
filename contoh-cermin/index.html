@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://khairiazali-stack.github.io/kad/contoh-cermin/img/kongsi.jpg">
 <link rel="icon" href="img/kongsi.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: soft fairytale Malay, gracious and warm
    IDEA: baby-blue palace doors tied with a satin bow; the guest slides the bow loose with a finger, the doors swing into a sunlit hall, a gilded mirror rises in the far niche and shows the couple's monogram, then gold words gleam over a mirror-polished floor
@@ -60,7 +60,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 
 /* ---------- the mirror ---------- */
 #cermin{z-index:2;pointer-events:none}
-.mir{position:absolute;left:18%;width:64%;top:32.3%;aspect-ratio:900/1147;opacity:0;transform:scale(.72) translateY(4%);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.bgM{position:absolute;left:50%;top:50%;width:var(--IW);aspect-ratio:941/1672;translate:-50% -50%;transform:scale(1.55);transform-origin:50% 50.2%}
+.mir{position:absolute;left:29.5%;width:41%;top:35.3%;aspect-ratio:900/1147;container-type:inline-size;opacity:0;transform:scale(.72) translateY(4%);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
 .app.cermin .mir{opacity:1;transform:none}
 .app.pecah .mir{opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 1.2s ease}
 .kaca{position:absolute;left:17%;right:19%;top:13.5%;bottom:14%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 40% 30%,#ffffff 0%,#eaf3fa 30%,#cfe1ef 65%,#a9c6de 100%);box-shadow:inset 0 0 30px #6f94b866}
@@ -70,7 +71,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .kaca .mn{position:absolute;inset:16% 14%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.85);transition:opacity 1.6s ease,transform 2s cubic-bezier(.2,.7,.2,1)}
 .app.mono .kaca .mn{opacity:1;transform:none}
 .kaca .mn img{max-width:100%;max-height:100%;display:block}
-.kaca .mn .ini{font:400 22cqw "Great Vibes",cursive}
+.kaca .mn .ini{font:400 34cqw "Pinyon Script",cursive}
 .mir>img.bk{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mir .pt{position:absolute;left:0;right:0;top:100%;height:60%;overflow:hidden;opacity:.3;-webkit-mask-image:linear-gradient(#000,#0000 80%);mask-image:linear-gradient(#000,#0000 80%)}
 .mir .pt img{width:100%;display:block;transform:scaleY(-1);filter:blur(1px)}
@@ -84,7 +85,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .k-wal{font:400 15cqw/1.1 "Great Vibes",cursive;padding:0 .2em}
 .k-mono{height:24%;display:block;filter:drop-shadow(0 3px 6px #6b4a3540)}
 .k-mono.ini{height:auto;font:400 20cqw "Great Vibes",cursive}
-.k-nm{font:400 11cqw/1.1 "Great Vibes",cursive;white-space:nowrap;padding:0 .2em}
+.k-nm{font:400 12.5cqw/1.2 "Pinyon Script",cursive;white-space:nowrap;padding:0 .2em}
 .k-dt{font:700 3.6cqw Cinzel,serif;letter-spacing:.22em;color:var(--ink);padding-left:.22em;text-shadow:0 1px 0 #fff}
 .kartu.pantul{opacity:0;transform:scaleY(-1);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(180deg,#0000 35%,#000c 100%);mask-image:linear-gradient(180deg,#0000 35%,#000c 100%);filter:blur(.7px)}
 .kartu.pantul.on{opacity:.38;animation:alun 5s ease-in-out infinite alternate}
@@ -109,8 +110,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .app.lerai .ptek{opacity:0}
 .app.lerai .hint{animation:none;opacity:0}
 .p-taj{font:700 3.4cqw Cinzel,serif;letter-spacing:.32em;color:var(--ink);padding-left:.32em;text-shadow:0 1px 0 #fff9}
-.p-nm{font:400 12cqw/1.05 "Great Vibes",cursive;white-space:nowrap}
-.p-dan{font:400 7cqw/1 "Great Vibes",cursive;color:var(--ink)}
+.p-nm{font:400 14cqw/1.2 "Pinyon Script",cursive;white-space:nowrap;padding:0 .15em}
+.p-dan{font:400 9cqw/1 "Pinyon Script",cursive;color:var(--gold);margin:-1cqw 0}
 .p-dt{font:700 3.5cqw Cinzel,serif;letter-spacing:.22em;color:var(--ink);text-shadow:0 1px 0 #fff9;margin-top:1cqw}
 .rb{position:absolute;top:48%;height:9cqw;width:50%;will-change:transform;background:linear-gradient(#e9dcc2,#fffaf0 28%,#f3e7cf 52%,#fffaf0 74%,#e4d6bb);box-shadow:0 4px 10px #4a6a8a40}
 .rb::before,.rb::after{content:"";position:absolute;left:0;right:0;height:2cqw;background:radial-gradient(circle at 50% 0,#fbf3e3 45%,#0000 50%) 0 0/2.6cqw 2cqw repeat-x}
@@ -138,7 +139,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .sl.c{aspect-ratio:1082/344;background-image:url(img/panel-c.webp)}
 .sl.d{flex:1 1 0;background-image:url(img/panel-d.webp)}
 .sl.e{aspect-ratio:1082/258;background-image:url(img/panel-e.webp)}
-.tk-in{position:absolute;left:11cqw;right:11cqw;top:19cqw;bottom:14cqw}
+.tk-in{position:absolute;left:16.5cqw;right:16.5cqw;top:24cqw;bottom:23cqw}
 .pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translate3d(0,16px,0);will-change:opacity,transform;transition:opacity .6s ease,transform .8s cubic-bezier(.22,.7,.2,1),visibility 0s .6s}
 .pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .22s,transform 1s cubic-bezier(.22,.7,.2,1) .22s,visibility 0s}
 .pg.out{transform:translate3d(0,-16px,0)}
@@ -266,7 +267,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
   <div class="px" id="pxD"><div class="bgD"><img src="img/dewan.webp" alt=""><div id="debu"></div></div></div>
  </section>
  <section class="scene" id="cermin" aria-hidden="true">
-  <div class="px" id="pxC"><div class="fit"><div class="mir"><div class="kaca"><div class="mn" id="kMono"></div></div><img class="bk" src="img/cermin.webp" alt=""><div class="pt"><img src="img/cermin.webp" alt=""></div></div></div></div>
+  <div class="px" id="pxC"><div class="bgM"><div class="mir"><div class="kaca"><div class="mn" id="kMono"></div></div><img class="bk" src="img/cermin.webp" alt=""><div class="pt"><img src="img/cermin.webp" alt=""></div></div></div></div>
  </section>
  <section class="scene" id="kad" aria-live="polite"><div class="px" id="pxK"><div class="fit" id="kfit"></div></div></section>
  <button id="langkau" type="button">Langkau ›</button>
