@@ -29,6 +29,6 @@ window.KAD = {
   hubungi: [["Kamarudin", "Bapa", "013-245 7781"], ["Rohani", "Ibu", "019-336 2045"]],
   temaWarna: "Maroon & Emas",
   hashtag: "#FikriFazirahBersatu",
-  monogram: "",
+  monogram: "img/monogram.webp",
   muzik: "audio/lagu.mp3"
 };
