@@ -6,11 +6,11 @@ window.KAD = {
  "pengantin": [
   {
    "p": "Hakim",
-   "n": "Muhammad Hakim\nbin Zainal"
+   "n": "Muhammad Hakim"
   },
   {
    "p": "Balqis",
-   "n": "Nur Balqis\nbinti Hamdan"
+   "n": "Nur Balqis"
   }
  ],
  "ibubapa": [

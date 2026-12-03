@@ -3,8 +3,8 @@ window.KAD = {
   tema: "pasport",
   tajuk: "Walimatulurus",
   pengantin: [
-    { p: "Naufal", n: "Muhammad Naufal\nbin Zulkifli" },
-    { p: "Maisarah", n: "Nur Maisarah\nbinti Kamal" }
+    { p: "Naufal", n: "Muhammad Naufal" },
+    { p: "Maisarah", n: "Nur Maisarah" }
   ],
   ibubapa: ["Kamal bin Ahmad & Rosnah binti Ali"],
   jemput: "Dengan penuh rasa kesyukuran ke hadrat Allah SWT, kami dengan segala hormatnya menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan anakanda kami",
