@@ -44,8 +44,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #taman{z-index:1}
 .org{position:absolute;filter:drop-shadow(0 8px 8px #3a2a1440)}
 .org img{width:100%;height:100%;display:block}
-.org.lk{left:25.3%;top:49.4%;width:21.7%;height:27.5%}
-.org.pr{left:51.2%;top:51.2%;width:30.3%;height:25.7%}
+.org.lk{left:30.6%;top:49.4%;width:21.7%;height:27.5%}
+.org.pr{left:45.6%;top:51.2%;width:30.3%;height:25.7%}
 .org::after{content:"";position:absolute;left:10%;right:10%;bottom:-2%;height:5%;border-radius:50%;background:radial-gradient(#3a2a1450,#3a2a1400 70%);z-index:-1}
 
 /* ---------- the misty forest ---------- */
@@ -71,6 +71,11 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .kartu::before{content:"";position:absolute;inset:-16% -12%;z-index:-1;background:radial-gradient(ellipse at 50% 50%,#f3ece2f2 0%,#f3ece2c7 46%,#f3ece200 72%)}
 .k-taj{font:400 15cqw/1 "Great Vibes",cursive;color:var(--tc);text-shadow:0 1px 0 #fff8}
 .k-nm{font:400 11.5cqw/1.15 "Pinyon Script",cursive;color:var(--ink);white-space:nowrap;padding:0 .15em}
+.kartu.kenal{top:9%}
+.kn-lbl{font:700 3.4cqw Cinzel,serif;letter-spacing:.34em;color:var(--tc);padding-left:.34em}
+.kn-nm{font:400 13cqw/1.2 "Pinyon Script",cursive;color:var(--ink);padding:0 .15em}
+.kn-garis{width:0;height:1px;background:linear-gradient(90deg,#c0623b00,#c0623b,#c0623b00);transition:width 1.6s ease .6s}
+.kartu.on .kn-garis{width:46cqw}
 .k-dt{font:700 3.6cqw Cinzel,serif;letter-spacing:.22em;color:var(--ink);padding-left:.22em}
 #langkau{position:absolute;right:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid #c0623b80;background:#f3ece2e0;color:var(--ink);font:600 10px Cinzel,serif;letter-spacing:.18em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
 .app.filem #langkau{opacity:1;pointer-events:auto;transition-delay:1.5s}
@@ -328,7 +333,6 @@ const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[],VQ=encodeUR
   <div class="nmB" data-t>${(K.ibubapa||[]).filter(Boolean).map(x=>x.split(/\s+&\s+/).map(y=>esc(y.toUpperCase())).join('<br>&amp;<br>')).join('<br><br>')}</div>
   <p class="p" style="font-size:.92em" data-t>${esc(V.jemput)}</p>
   <div class="nmS" data-t>${br(V.n1)}</div><div class="nmS" style="font-size:1.1em" data-t>&amp;</div><div class="nmS" data-t>${br(V.n2)}</div>`));
- P.push(page('pp0',orang(0)));P.push(page('pp1',orang(1)));
  P.push(page('majlis',`<div class="h" data-t>Butiran Majlis</div>
   <div class="blk"><div class="lbl" data-t>Tarikh</div><div class="p" style="font-size:.9em" data-t>${esc(V.tarikhPenuh)}${V.hijri?' bersamaan '+esc(V.hijri):''}</div></div>
   <div class="blk"><div class="lbl" data-t>Masa</div><div class="p" style="font-size:.9em" data-t>${esc(V.masa)}</div></div>
@@ -368,7 +372,7 @@ const fitName=()=>{fitLine($('#cNm'));fitLine($('#kE .k-nm'))};
 const app=$('#app');
 
 /* ---------- the camera: put a point of a picture at a point of the screen, at a zoom, never showing past its edges ---------- */
-const FOK={pr:[.635,.64,2.3],lk:[.361,.63,2.4]};
+const FOK={pr:[.58,.64,2.3],lk:[.414,.63,2.4]};
 const cam=(el,s,fx,fy,ax,ay,instant)=>{const W=app.clientWidth,H=app.clientHeight,IW=el.offsetWidth,IH=el.offsetHeight,L=(W-IW)/2,T=(H-IH)/2;
  let tx=ax*W-L-s*fx*IW,ty=ay*H-T-s*fy*IH;
  tx=Math.min(-L,Math.max(W-L-s*IW,tx));ty=Math.min(-T,Math.max(H-T-s*IH,ty));
@@ -381,12 +385,12 @@ const shot=(id,instant)=>{const T=$('#camT'),Hh=$('#camH');
 
 const coverText=()=>{$('#ctek').querySelectorAll('[data-split]').forEach(e=>{delete e.dataset.split});
  $('#cTaj').textContent=V.tajuk;$('#cNm').textContent=`${V.p1} & ${V.p2}`;$('#cDt').textContent=`${V.hari.toUpperCase()} · ${V.tarikhTitik}`;
- $('#kfit').innerHTML=`<div class="kartu" id="kE"><div class="k-taj">${esc(V.tajuk)}</div><div class="k-nm">${esc(V.p1)} &amp; ${esc(V.p2)}</div><div class="k-dt">${esc(V.hari.toUpperCase())} · ${esc(V.tarikhTitik)}</div></div>`;
+ $('#kfit').innerHTML=[0,1].map(i=>{const s=siapa(i);return `<div class="kartu kenal" id="k-${s}"><div class="kn-lbl" data-t>${s==='pr'?'Pengantin Perempuan':'Pengantin Lelaki'}</div><div class="kn-garis"></div><div class="kn-nm" data-t>${br(i?V.n2:V.n1)}</div></div>`}).join('')+`<div class="kartu" id="kE"><div class="k-taj">${esc(V.tajuk)}</div><div class="k-nm">${esc(V.p1)} &amp; ${esc(V.p2)}</div><div class="k-dt">${esc(V.hari.toUpperCase())} · ${esc(V.tarikhTitik)}</div></div>`;
  requestAnimationFrame(fitName)};
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  coverText();
  const keep=order[cur];$$('.pg').forEach(p=>p.remove());$('#panel').insertAdjacentHTML('beforeend',build());order=$$('.pg').map(p=>p.dataset.id);cur=Math.max(0,order.indexOf(keep));
- $$('.pg').forEach(p=>{if(['salam','pp0','pp1'].includes(p.dataset.id))p.classList.add('atas')});
+ $$('.pg').forEach(p=>{if(p.dataset.id==='salam')p.classList.add('atas')});
  $('#navSum').hidden=!order.includes('sumbangan');
  $('#dots').innerHTML=order.map(()=>'<i></i>').join('');
  const VQ=encodeURIComponent(V.tempatPenuh);
@@ -433,13 +437,16 @@ let wT=0;pgEl.addEventListener('wheel',e=>{const box=$$('.pg')[cur]?.querySelect
 /* ---------- opening: doors swing, the camera walks through, the pelamin settles ---------- */
 let T=[];const at=(ms,fn)=>T.push(setTimeout(fn,still?0:ms));const stopFilm=()=>{T.forEach(clearTimeout);T=[]};
 const P=$('#camP');
-const kartu=v=>$('#kE')?.classList.toggle('on',v);
+const kartu=v=>{$('#kE')?.classList.toggle('on',v);if(!v)$$('.kartu.kenal').forEach(c=>c.classList.remove('on'))};
 const toLaman=()=>{stopFilm();app.classList.remove('filem','tirai','tutupan');app.classList.add('buka','laman','masuk');$('#pintu').classList.add('gone');kartu(false);cur=0;show(0,true);fitAll();setTimeout(()=>play($$('.pg')[cur],.1),400)};
 const film=()=>{stopFilm();startM();app.classList.add('buka','filem');cam($('#camT'),1.3,.5,.6,.5,.55,true);
  at(1200,()=>cam(P,2.9,.4995,.5,.5,.5));
  at(2600,()=>{$('#pintu').classList.add('gone');cam($('#camT'),1,.5,.5,.5,.5)});
- at(4100,()=>{kartu(true);fitName()});
- at(9600,toLaman)};
+ const kenal=(s,t)=>{at(t,()=>{const f=FOK[s];cam($('#camT'),f[2],f[0],f[1],.5,.74)});at(t+900,()=>{const c=$('#k-'+s);c.classList.add('on');play(c,.1)});at(t+4600,()=>$('#k-'+s).classList.remove('on'))};
+ kenal('lk',4200);kenal('pr',9400);
+ at(14800,()=>cam($('#camT'),1,.5,.5,.5,.5));
+ at(15900,()=>{kartu(true);fitName()});
+ at(20800,toLaman)};
 $('#bukaBtn').onclick=()=>{if(app.classList.contains('buka'))return;film()};
 $('#langkau').onclick=toLaman;
 
@@ -456,9 +463,12 @@ $('#ulang').onclick=()=>{stopFilm();app.classList.remove('laman','masuk');cam(P,
 
 /* ---------- petals and motes ---------- */
 if(!still){const u=$('#udara'),r=(a,b)=>a+Math.random()*(b-a);
- for(let i=0;i<14;i++){const e=document.createElement('i');e.className='kp';const d=r(11,19);
+ for(let i=0;i<9;i++){const e=document.createElement('i');e.className='kp';const d=r(11,19);
   e.innerHTML=`<img src="img/kelopak/k${1+i%12}.webp" alt="" decoding="async">`;
   e.style.cssText=`left:${r(0,100).toFixed(1)}%;--s:${r(13,21).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-r(0,d)).toFixed(1)}s;--x:${r(-40,90).toFixed(0)}px;--g:${r(2.2,3.6).toFixed(1)}s;--r0:${r(-60,0).toFixed(0)}deg;--r1:${r(20,80).toFixed(0)}deg`;u.appendChild(e)}
+ for(let i=0;i<12;i++){const e=document.createElement('i');e.className='kp';const d=r(9,16);
+  e.innerHTML=`<img src="img/daun/d${1+i%20}.webp" alt="" decoding="async">`;
+  e.style.cssText=`left:${r(-5,100).toFixed(1)}%;--s:${r(16,30).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-r(0,d)).toFixed(1)}s;--x:${r(20,140).toFixed(0)}px;--g:${r(1.8,3.2).toFixed(1)}s;--r0:${r(-90,0).toFixed(0)}deg;--r1:${r(40,140).toFixed(0)}deg`;u.appendChild(e)}
  for(let i=0;i<16;i++)u.insertAdjacentHTML('beforeend',`<i class="mt" style="left:${r(5,95).toFixed(1)}%;top:${r(20,90).toFixed(1)}%;--du:${r(6,11).toFixed(1)}s;--dl:${(-r(0,10)).toFixed(1)}s;--x:${r(-30,30).toFixed(0)}px"></i>`)}
 
 /* ---------- interactive bits inside pages ---------- */
