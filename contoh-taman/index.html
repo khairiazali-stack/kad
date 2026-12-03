@@ -54,30 +54,30 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 
 /* ---------- the pool garden (behind everything) ---------- */
 #kolam{z-index:0}
-#kolam .bgK{transform-origin:50.5% 45.5%;opacity:0;transition:transform 5.6s cubic-bezier(.45,0,.25,1),opacity 1.2s ease}
+#kolam .bgK{will-change:transform,opacity;transform-origin:50.5% 45.5%;opacity:0;transition:transform 5.6s cubic-bezier(.45,0,.25,1),opacity 1.2s ease}
 .app.tiba #kolam .bgK{opacity:1}
 .app.dekat #kolam .bgK{transform:scale(2.4)}
 .psg{position:absolute;left:39.3%;width:23.9%;top:38.6%;height:15.55%;opacity:0;transition:opacity 1.6s ease}
 .psg img{width:100%;height:100%;display:block}
 .app.pasangan .psg{opacity:1}
-.kilau{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);
- background:repeating-linear-gradient(180deg,#fff0 0 14px,#fff6 18px,#fff0 24px);background-size:100% 48px;mix-blend-mode:soft-light;opacity:.7;animation:alun 4s linear infinite}
-@keyframes alun{to{background-position:0 48px}}
+.kilau{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;-webkit-clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);opacity:.35}
+.kilau::before{content:"";position:absolute;left:0;right:0;top:-48px;bottom:0;background:repeating-linear-gradient(180deg,#fff0 0 14px,#fff9 18px,#fff0 24px);background-size:100% 48px;animation:alun 4s linear infinite;will-change:transform}
+@keyframes alun{to{transform:translate3d(0,48px,0)}}
 .bintik{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px #fff8;opacity:0;animation:kelip var(--du,2.6s) ease-in-out var(--dl,0s) infinite}
 @keyframes kelip{50%{opacity:.95}}
 
 /* ---------- the pavilion with the pelamin ---------- */
 #pavilion{z-index:1;transition:opacity 1.1s ease}
-#pavilion .bgP{transform-origin:50% 81%;transition:transform 3s cubic-bezier(.5,0,.4,1)}
+#pavilion .bgP{will-change:transform;transform-origin:50% 81%;transition:transform 3s cubic-bezier(.5,0,.4,1)}
 .app.masuk #pavilion .bgP{transform:scale(2.7)}
 .app.tiba #pavilion{opacity:0;pointer-events:none}
 .pel{position:absolute;left:18%;width:64%;top:24.6%;aspect-ratio:1023/1488;perspective:1400px;container-type:inline-size}
-.pel .ph{position:absolute;top:0;bottom:0;width:50.1%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.8s cubic-bezier(.5,0,.3,1),opacity 1.4s ease .3s;filter:drop-shadow(0 8px 12px #8a644826)}
+.pel .ph{position:absolute;top:0;bottom:0;width:50.1%;background-size:100% 100%;background-repeat:no-repeat;transition:transform 1.8s cubic-bezier(.5,0,.3,1),opacity 1.4s ease .3s}
 .pel .ph.kiri{left:0;background-image:url(img/pelamin-kiri.webp);transform-origin:0 50%}
 .pel .ph.kanan{right:0;background-image:url(img/pelamin-kanan.webp);transform-origin:100% 50%}
 .app.belah .pel .ph.kiri{transform:translateX(-42%) rotateY(52deg);opacity:0}
 .app.belah .pel .ph.kanan{transform:translateX(42%) rotateY(-52deg);opacity:0}
-.wisIn{position:absolute;left:17%;width:66%;top:13.2%;z-index:2;pointer-events:none;transform-origin:50% 0;animation:goyang 7s ease-in-out -2s infinite alternate;filter:drop-shadow(0 4px 6px #8a644826)}
+.wisIn{position:absolute;left:17%;width:66%;top:13.2%;z-index:2;pointer-events:none;transform-origin:50% 0;animation:goyang 7s ease-in-out -2s infinite alternate}
 .pel{z-index:1}
 .pteks{position:absolute;left:24%;right:24%;top:25%;bottom:9%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.6cqw;transition:opacity .6s ease}
 .app.belah .pteks{opacity:0;pointer-events:none}
@@ -95,8 +95,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .app.belah #buka{animation:none;opacity:1;transform:scale(1.15);box-shadow:0 0 0 1.2cqw #fff,0 0 30px 12px #fff;transition:transform .4s}
 
 /* ---------- wisteria garland swaying over the top ---------- */
-.wis{position:absolute;left:-8%;right:-8%;top:-1%;z-index:4;pointer-events:none;transform-origin:50% 0;animation:goyang 6s ease-in-out infinite alternate;transition:translate 2.6s cubic-bezier(.5,0,.3,1),scale 2.6s cubic-bezier(.5,0,.3,1),opacity 1.6s}
-.wis img{width:100%;display:block;filter:drop-shadow(0 6px 8px #8a644826)}
+.wis{will-change:transform;position:absolute;left:-8%;right:-8%;top:-1%;z-index:4;pointer-events:none;transform-origin:50% 0;animation:goyang 6s ease-in-out infinite alternate;transition:translate 2.6s cubic-bezier(.5,0,.3,1),scale 2.6s cubic-bezier(.5,0,.3,1),opacity 1.6s}
+.wis img{width:100%;display:block}
 @keyframes goyang{from{rotate:-.8deg}to{rotate:.8deg}}
 .app.masuk .wis{translate:0 -70%;scale:1.5;opacity:0}
 .app.laman .wis{translate:0 0;scale:1;opacity:1;transition:translate 1.4s ease .3s,scale 1.4s ease .3s,opacity 1.2s ease .3s}
@@ -122,7 +122,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #pages{z-index:6;opacity:0;pointer-events:none;transition:opacity 1s ease}
 .app.laman #pages{opacity:1;pointer-events:auto}
 .app.laman #kolam .bgK{filter:saturate(.9) brightness(1.03)}
-.panel{position:absolute;left:7%;right:7%;top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:calc(env(safe-area-inset-bottom) + 124px);border-radius:48% 48% 16px 16px/20% 20% 16px 16px;background:#fdf9f6eb;border:1px solid #d6af93;box-shadow:0 10px 30px #8a644826,inset 0 0 0 6px #fdf9f6,inset 0 0 0 7px #d6af9380;container-type:size;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.panel{position:absolute;left:7%;right:7%;top:calc(max(12px,env(safe-area-inset-top)) + 54px);bottom:calc(env(safe-area-inset-bottom) + 124px);border-radius:48% 48% 16px 16px/20% 20% 16px 16px;background:#fdf9f6eb;border:1px solid #d6af93;box-shadow:0 10px 30px #8a644826,inset 0 0 0 6px #fdf9f6,inset 0 0 0 7px #d6af9380;container-type:size}
 .pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translate3d(0,16px,0);will-change:opacity,transform;transition:opacity .6s ease,transform .8s cubic-bezier(.22,.7,.2,1),visibility 0s .6s}
 .pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .22s,transform 1s cubic-bezier(.22,.7,.2,1) .22s,visibility 0s}
 .pg.out{transform:translate3d(0,-16px,0)}
@@ -224,13 +224,13 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
 /* ---------- butterflies and petals ---------- */
 #udara{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
-.rm{position:absolute;left:0;top:0;width:var(--z,20px);height:var(--z,20px);will-change:transform;filter:drop-shadow(0 1px 1px #8a64484d) drop-shadow(0 3px 4px #8a644833)}
+.rm{position:absolute;left:0;top:0;width:var(--z,20px);height:var(--z,20px);will-change:transform}
 .rm svg{display:block;width:100%;height:100%;overflow:visible}
 .rm .wl,.rm .wr{transform-box:view-box;transform-origin:50% 50%;animation:kepak var(--fd,.28s) ease-in-out infinite alternate}
 .rm.hinggap .wl,.rm.hinggap .wr{animation-duration:1.6s}
 @keyframes kepak{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
 .kp{position:absolute;top:-8%;width:var(--s,18px);will-change:transform;animation:jatuh var(--du,12s) linear var(--dl,0s) infinite;perspective:200px}
-.kp img{width:100%;height:auto;display:block;animation:liuk var(--g,2.8s) ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #8a644830)}
+.kp img{width:100%;height:auto;display:block;animation:liuk var(--g,2.8s) ease-in-out infinite alternate;will-change:transform}
 @keyframes jatuh{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,30px),112vh,0)}}
 @keyframes liuk{from{transform:translateX(-14px) rotate(var(--r0,-30deg)) rotateX(10deg) rotateY(-20deg)}to{transform:translateX(14px) rotate(var(--r1,40deg)) rotateX(55deg) rotateY(35deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.lb{opacity:1}.ch{-webkit-text-fill-color:currentColor}#buka{opacity:1}}
@@ -460,7 +460,8 @@ if(!still){const u=$('#udara'),W=()=>app.clientWidth,H=()=>app.clientHeight,r=(a
 /* ---------- pink butterflies, wings only, flitting between the flowers of the current scene ---------- */
 if(!still){const u=$('#udara');
  const w='<use href="#sayap" fill="url(#pinkA)" stroke="#cdbdb3" stroke-width="2"/><path d="M-6-8-30-34M-6 8-24 28" stroke="url(#pinkB)" stroke-width="3" fill="none" opacity=".7"/>';
- const svg=`<svg viewBox="-50 -50 100 100"><g class="wl">${w}</g><g class="wr"><g transform="scale(-1 1)">${w}</g></g></svg>`;
+ const sh='<use href="#sayap" fill="#8a6448" opacity=".16" transform="translate(3 5)"/>';
+ const svg=`<svg viewBox="-50 -50 100 100"><g class="wl">${sh}${w}</g><g class="wr"><g transform="scale(-1 1)">${sh}${w}</g></g></svg>`;
  // flower areas as fractions of the stage: [left, right, top, bottom]
  const Z=()=>app.classList.contains('laman')?[[.02,.98,.0,.12],[.0,.08,.25,.75],[.92,1,.25,.75]]
   :app.classList.contains('tiba')?[[.0,.3,.0,.35],[.7,1,.0,.4],[.0,.25,.7,.95],[.75,1,.7,.95]]
@@ -469,16 +470,17 @@ if(!still){const u=$('#udara');
  for(let i=0;i<6;i++){const el=document.createElement('div');el.className='rm';const sz=16+Math.random()*7;el.style.setProperty('--z',sz.toFixed(1)+'px');el.style.setProperty('--fd',(.22+Math.random()*.12).toFixed(2)+'s');el.innerHTML=svg;u.appendChild(el);
   const b={el,sz,zi:i,a:-Math.PI/2,v:0,t:Math.random()*9,rest:0};pick(b);b.x=b.tx;b.y=b.ty;pick(b);B.push(b)}
  let last=0;
- const step=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+ const step=ts=>{const dt=Math.min(.1,(ts-(last||ts))/1000);last=ts;
   for(const b of B){b.t+=dt;
    if(b.rest>0){b.rest-=dt;b.el.classList.add('hinggap');if(b.rest<=0){b.el.classList.remove('hinggap');pick(b)}}
    else{const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);
     if(d<6){if(Math.random()<.45)b.rest=1+Math.random()*2.2;else pick(b)}
     const ta=Math.atan2(dy,dx)+Math.sin(b.t*3.1)*.6;let da=ta-b.a;da=Math.atan2(Math.sin(da),Math.cos(da));b.a+=da*Math.min(1,dt*3.2);
-    b.v=d>70?Math.min(150,d*.9):Math.min(46,Math.max(16,d*1.2));b.x+=Math.cos(b.a)*b.v*dt;b.y+=Math.sin(b.a)*b.v*dt}
-   b.el.style.transform=`translate(${(b.x-b.sz/2).toFixed(1)}px,${(b.y-b.sz/2+(b.rest>0?0:Math.sin(b.t*8)*2)).toFixed(1)}px) rotate(${(b.a*180/Math.PI+90).toFixed(0)}deg)`}
+    const tv=d>70?Math.min(120,d*.8):Math.min(42,Math.max(16,d*1.1));b.v+=(tv-b.v)*Math.min(1,dt*2.5);b.x+=Math.cos(b.a)*b.v*dt;b.y+=Math.sin(b.a)*b.v*dt}
+   b.el.style.transform=`translate3d(${(b.x-b.sz/2).toFixed(1)}px,${(b.y-b.sz/2+(b.rest>0?0:Math.sin(b.t*8)*2)).toFixed(1)}px,0) rotate(${(b.a*180/Math.PI+90).toFixed(1)}deg)`}
   requestAnimationFrame(step)};
- new MutationObserver(()=>setTimeout(()=>B.forEach(b=>{b.rest=0;b.el.classList.remove('hinggap');pick(b)}),600)).observe(app,{attributes:true,attributeFilter:['class']});
+ const scene=()=>app.classList.contains('laman')?2:app.classList.contains('tiba')?1:0;let sc=scene(),scT=0;
+ new MutationObserver(()=>{const n=scene();if(n===sc)return;sc=n;clearTimeout(scT);scT=setTimeout(()=>B.forEach((b,i)=>setTimeout(()=>{b.rest=0;b.el.classList.remove('hinggap');pick(b)},i*220)),500)}).observe(app,{attributes:true,attributeFilter:['class']});
  requestAnimationFrame(step)}
 
 /* ---------- interactive bits inside pages ---------- */
