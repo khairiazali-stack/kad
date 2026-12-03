@@ -262,6 +262,37 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .pw{display:inline-flex;gap:1px;margin:0 .32em .22em 0;white-space:nowrap}
 .pw i{font-style:normal;display:inline-block;width:1.05em;text-align:center;padding:.22em 0;border-radius:2px;background:linear-gradient(#2b271e 49%,#0d0c09 49% 52%,#24211a 52%);color:#f2ede2}
 .pm .pw i{color:#f6c343}
+.tk-in{bottom:44px}
+.stub{position:absolute;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;border-top:1.5px dashed #c9b27a;font:700 9.5px "Roboto Mono",monospace;letter-spacing:.14em;color:var(--mut)}
+.stub svg{height:18px;width:38%}
+.setem{position:absolute;z-index:0;pointer-events:none;opacity:.16;color:var(--c,#a3262a);transform:rotate(var(--r,-14deg));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 2.6cqw/1.25 "Roboto Mono",monospace;letter-spacing:.12em}
+.setem b{font:700 6.4cqw/1.05 Cinzel,serif;letter-spacing:.04em;margin:.6cqw 0}
+.setem.bulat{width:38cqw;aspect-ratio:1;border-radius:50%;border:1cqw double currentColor}
+.setem.segi{width:46cqw;padding:2.4cqw 2cqw;border:.8cqw solid currentColor;border-radius:2cqw}
+.setem.bujur{width:50cqw;aspect-ratio:1.7;border-radius:50%;border:.8cqw solid currentColor}
+.setem.kb{right:-3%;bottom:-2%}.setem.ka{left:-4%;top:-3%}
+.pg>.in{z-index:1}
+.crestW{position:relative;width:62%;aspect-ratio:3/1;flex:none}
+.crestW img.s{position:absolute;inset:0;width:100%;height:100%}
+.crestW .mn{position:absolute;left:50%;top:44%;height:72%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
+.crestW .mn img{max-width:100%;max-height:100%}
+.crestW .mn .ini{font:700 .9em Cinzel,serif;color:#4a3305}
+.gate{display:flex;align-items:stretch;width:100%;border-radius:6px;overflow:hidden;background:#f6c343;color:var(--ink);box-shadow:0 3px 8px #0002;text-align:left}
+.gate span{display:flex;align-items:center;background:var(--ink);color:#f6c343;font:700 .5em "Roboto Mono",monospace;letter-spacing:.16em;padding:0 .8em}
+.gate b{flex:1;font:700 .62em/1.25 "Roboto Mono",monospace;letter-spacing:.06em;padding:.55em .7em;text-transform:uppercase}
+.gate svg{width:1.3em;align-self:center;margin-right:.5em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cd div{background:#17150f;border-color:#2c281f;border-radius:6px;position:relative}
+.cd div::after{content:"";position:absolute;left:0;right:0;top:44%;border-top:1px solid #000}
+.cd b{color:#f6c343}.cd span{color:#bdb39d;font-family:"Roboto Mono",monospace}
+.ctc{position:relative;border:0;border-radius:6px 10px 10px 6px;background:#f6d27a;padding-left:2.1em;box-shadow:0 3px 6px #5a3d0626;transform:rotate(var(--r,0deg));
+ clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.ctc:nth-child(odd){--r:-1.2deg}.ctc:nth-child(even){--r:1deg}
+.ctc::before{content:"";position:absolute;left:.8em;top:50%;width:.6em;height:.6em;border-radius:50%;background:var(--iv);box-shadow:inset 0 0 0 2px #b47b06;transform:translateY(-50%)}
+.ctc small{color:#6b4a07}
+.ilus{height:calc(var(--k,1)*62cqw);width:auto;display:block;filter:drop-shadow(0 6px 10px #5a3d0630)}
+#kapal2{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px;z-index:7;pointer-events:none;fill:#1d1a14;opacity:0}
+#jejak2{position:absolute;inset:0;pointer-events:none;z-index:7}
+#jejak2 i{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:#1d1a14;opacity:.45;animation:titik 4.5s ease forwards}
 #ulang{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;z-index:8;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 11px;border-radius:999px;border-style:solid;border-width:1px;font:600 10px Cinzel,serif;letter-spacing:.14em;cursor:pointer;box-shadow:0 4px 10px #0002}
 #ulang svg{width:13px;height:13px;fill:currentColor}
 .app:not(.laman) :is(.ctl,.nav,.tutup,#ulang){opacity:0;pointer-events:none;transition:opacity .25s}
@@ -315,7 +346,8 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
   <div class="peta" style="opacity:.4"></div>
   <div class="awanT" style="--y:3%;--w:70%;--du:80s;--dl:-20s;--o:.8"><img src="img/awan.webp" alt=""></div>
   <div class="awanT" style="--y:72%;--w:120%;--du:100s;--dl:-70s;--o:.9"><img src="img/awan.webp" alt=""></div>
-  <div class="panel"><div class="tk-h"><b><svg viewBox="0 0 64 64"><use href="#pesawat"/></svg><span id="air" style="font:inherit;letter-spacing:inherit"></span></b><span>BOARDING PASS</span></div><div class="tk-in" id="panel"></div></div>
+  <div class="panel"><div class="tk-h"><b><svg viewBox="0 0 64 64"><use href="#pesawat"/></svg><span id="air" style="font:inherit;letter-spacing:inherit"></span></b><span>BOARDING PASS</span></div><div class="tk-in" id="panel"></div><div class="stub"><span id="sek"></span><svg id="stubBar" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+  <div id="jejak2"></div><svg id="kapal2" viewBox="0 0 64 64" aria-hidden="true"><use href="#pesawat"/></svg>
   <button id="ulang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Ulang intro</button>
   <button class="tutup" id="tutup" type="button" aria-label="Tutup kad"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Tutup</button>
   <div class="ctl"><button class="arw" type="button" id="prev" aria-label="Halaman sebelum">‹</button><div class="dots" id="dots"></div><button class="arw" type="button" id="next" aria-label="Halaman seterusnya">›</button></div>
@@ -398,22 +430,29 @@ const tiles=s=>String(s||'').toUpperCase().split(/\s+/).filter(Boolean).map(w=>`
 const papan=()=>`<div class="h" data-t>Papan Berlepas</div><div class="kecil" data-t>${esc(V.tarikhPenuh)}</div>
   <div class="papan lb" style="--d:.3s" aria-label="Aturcara majlis"><div class="ph">${PL}<span>BERLEPAS · DEPARTURES</span></div>
   ${(K.aturcara||[]).filter(r=>r&&(r[0]||r[1])).map(r=>`<div class="pr"><span class="pm">${tiles(r[0])}</span><span class="pa">${tiles(r[1])}</span></div>`).join('')}</div>`;
+const SETEM=[['bulat','#a3262a','-14deg','kb',()=>`<span>✈ IMIGRESEN ✈</span><b>CINTA</b><span>DITERIMA</span>`],
+ ['segi','#24477e','8deg','ka',()=>`<span>ARRIVED · TIBA</span><b>${esc(ini(V.p1)+ini(V.p2))} AIR</b><span>${esc(V.tarikhTitik)}</span>`],
+ ['bujur','#2c6a4a','-9deg','kb',()=>`<span>VISA KASIH</span><b>SEUMUR HIDUP</b><span>✈ ✈ ✈</span>`],
+ ['bulat','#8a5a05','12deg','ka',()=>`<span>✓ DISAHKAN</span><b>BAHAGIA</b><span>${esc(kodP())}</span>`]];
+const crestW=()=>`<div class="crestW lb" style="--d:.1s"><img class="s" src="img/sayap.webp" alt=""><div class="mn">${K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<span class="ini">${ini(V.p1)}${ini(V.p2)}</span>`}</div></div>`;
+const gate=()=>`<div class="gate lb" style="--d:.3s"><span>GATE</span><b>${esc(V.tempat)}</b><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>`;
 /* ---------- pages ---------- */
 const page=(id,inner,ov)=>`<section class="pg${ov?' ov':''}" id="p-${id}" data-id="${id}"><div class="in"><div class="c">${inner}</div></div></section>`;
 const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[],VQ=encodeURIComponent(V.tempatPenuh);
  P.push(page('jemputan',jemputan()));
- P.push(page('salam',`<div class="ar lb" style="font-size:1.45em;--d:.3s" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+ P.push(page('salam',`${crestW()}
+  <div class="ar lb" style="font-size:1.45em;--d:.3s" lang="ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
   <div class="kecil" data-t>Assalamualaikum &amp; Salam Sejahtera</div>
   <div class="nmB" data-t>${(K.ibubapa||[]).filter(Boolean).map(x=>x.split(/\s+&\s+/).map(y=>esc(y.toUpperCase())).join('<br>&amp;<br>')).join('<br><br>')}</div>
   <p class="p" style="font-size:.92em" data-t>${esc(V.jemput)}</p>
   <div class="nmS" data-t>${br(V.n1)}</div><div class="nmS" style="font-size:1.1em" data-t>&amp;</div><div class="nmS" data-t>${br(V.n2)}</div>`));
- P.push(page('majlis',`<div class="h" data-t>Destinasi Majlis</div>
+ P.push(page('majlis',`<div class="h" data-t>Destinasi Majlis</div>${gate()}
   <div class="blk"><div class="lbl" data-t>Tarikh</div><div class="p" style="font-size:.9em" data-t>${esc(V.tarikhPenuh)}${V.hijri?' bersamaan '+esc(V.hijri):''}</div></div>
   <div class="blk"><div class="lbl" data-t>Masa</div><div class="p" style="font-size:.9em" data-t>${esc(V.masa)}</div></div>
   <div class="blk"><div class="lbl" data-t>Lokasi Majlis</div><div class="p" style="font-size:.9em;font-weight:700" data-t>${esc(V.tempat.toUpperCase())}</div><div class="p" style="font-size:.85em" data-t>${esc(V.alamat)}</div></div>
   <div class="qrBox lb" style="--d:.9s"><b>SCAN ME</b>${qrSvg('https://waze.com/ul?q='+VQ+'&navigate=yes')}</div>
   <div class="btns lb" style="--d:1.1s"><a class="btn" id="wz" target="_blank" rel="noopener">Waze</a><a class="btn" id="gm" target="_blank" rel="noopener">Maps</a><a class="btn o ico" id="cal" target="_blank" rel="noopener" aria-label="Simpan ke kalendar">${ico.cal}</a></div>
-  <div class="cd lb" style="--d:1.3s"><div><b id="cdD">0</b><span>Hari</span></div><div><b id="cdH">0</b><span>Jam</span></div><div><b id="cdM">0</b><span>Minit</span></div><div><b id="cdS">0</b><span>Saat</span></div></div>`));
+  <div class="lbl lb" style="--d:1.2s">Berlepas dalam</div><div class="cd lb" style="--d:1.3s"><div><b id="cdD">0</b><span>Hari</span></div><div><b id="cdH">0</b><span>Jam</span></div><div><b id="cdM">0</b><span>Minit</span></div><div><b id="cdS">0</b><span>Saat</span></div></div>`));
  P.push(page('aturcara',papan()));
  P.push(page('rsvp',`<div class="h" data-t>Check-in Tetamu</div><div class="kecil" data-t>${K.rsvp?.tarikhAkhir?'Mohon sahkan sebelum '+esc(K.rsvp.tarikhAkhir.split('-').reverse().join('.')):'Mohon sahkan kehadiran anda'}</div>
   <form id="f" class="lb" style="--d:.5s" novalidate><div class="seg" id="seg"><button type="button" data-v="Hadir" aria-pressed="true">Hadir</button><button type="button" data-v="Tidak hadir" aria-pressed="false">Tidak hadir</button></div>
@@ -422,7 +461,7 @@ const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[],VQ=encodeUR
   <textarea class="fi" id="uc" placeholder="Ucapan & doa" aria-label="Ucapan dan doa"></textarea><p id="err">Sila isi nama anda.</p>
   <button class="btn" type="submit">Hantar</button></form>
   <div id="done"><div class="h">Terima kasih!</div><p class="p" id="doneTx"></p><a class="btn o" id="wa" target="_blank" rel="noopener">Hantar melalui WhatsApp</a><p class="p verse" id="doneNote" style="margin-top:.4em"></p></div>`));
- P.push(page('ucapan',`<div class="h" data-t>Ucapan &amp; Doa</div><div id="wish"><p class="p verse" style="font-size:.95em" data-t>Titipkan ucapan dan doa anda buat kedua mempelai.</p></div><button class="btn o lb" style="--d:.8s" type="button" data-go="rsvp">Tulis ucapan</button>`));
+ P.push(page('ucapan',`<div class="h" data-t>Ucapan &amp; Doa</div><img class="ilus lb" style="--d:.3s" src="${esc(K.gambar||'img/pengantin.webp')}" alt=""><div id="wish"><p class="p verse" style="font-size:.95em" data-t>Titipkan ucapan dan doa anda buat kedua mempelai.</p></div><button class="btn o lb" style="--d:.8s" type="button" data-go="rsvp">Tulis ucapan</button>`));
  if(hasS)P.push(page('sumbangan',`<div class="h" data-t>Sumbangan</div><p class="p verse" style="font-size:.92em" data-t>Kehadiran dan doa anda sudah memadai. Jika ingin memberi tanda kasih:</p>
   ${s.qr?`<img class="qr lb" style="--d:.6s" src="${esc(s.qr)}" alt="Kod QR DuitNow">`:''}<div class="lbl" data-t>${esc(V.bank)}</div><div class="lb" style="white-space:nowrap;--d:.9s"><span class="acc">${esc(V.akaun)}</span><button class="salin" id="cp" type="button">Salin</button></div><div class="p" style="font-weight:600" data-t>${esc(V.bNama)}</div>`));
  P.push(page('hubungi',`<div class="h" data-t>Hubungi Krew</div><p class="p verse" style="font-size:.92em" data-t>Untuk sebarang pertanyaan</p><hr class="rule lb" style="--d:.4s">
@@ -469,7 +508,8 @@ const coverText=()=>{$('#mfit').querySelectorAll('[data-split]').forEach(e=>{del
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  coverText();
  const keep=order[cur];$$('.pg').forEach(p=>p.remove());$('#panel').insertAdjacentHTML('beforeend',build());order=$$('.pg').map(p=>p.dataset.id);cur=Math.max(0,order.indexOf(keep));
- putBar($('#pgBar'),kodP()+V.p1+V.p2);
+ putBar($('#pgBar'),kodP()+V.p1+V.p2);putBar($('#stubBar'),kodP()+'stub');
+ $$('.pg').forEach((pg,i)=>{const [k,c,r,pos,f]=SETEM[i%4];pg.insertAdjacentHTML('afterbegin',`<div class="setem ${k} ${pos}" style="--c:${c};--r:${r}" aria-hidden="true">${f()}</div>`)});
  $('#navSum').hidden=!order.includes('sumbangan');
  $('#dots').innerHTML=order.map(()=>'<i></i>').join('');
  const VQ=encodeURIComponent(V.tempatPenuh);
@@ -503,7 +543,7 @@ const show=(i,instant)=>{i=Math.max(0,Math.min(order.length-1,i));const pgs=$$('
  else if(i!==cur){const o=pgs[cur];if(o){o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),700)}pgs[i].classList.add('on')}
  cur=i;
  if(app.classList.contains('laman')&&pgs[i]){play(pgs[i],instant?.2:.45);if(order[i]==='aturcara')setTimeout(()=>flap(pgs[i]),instant?300:600)}
- $$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));$('#prev').disabled=cur===0;$('#next').disabled=cur===order.length-1;
+ $$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));$('#sek').textContent=`${kodP()} · SEK ${String(cur+1).padStart(2,'0')}/${String(order.length).padStart(2,'0')}`;$('#prev').disabled=cur===0;$('#next').disabled=cur===order.length-1;
  $$('#nav [data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===order[cur]))};
 const go=i=>{if(i!==cur)show(i)};
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
@@ -519,17 +559,19 @@ pgEl.addEventListener('touchend',e=>{if(!tracking)return;tracking=false;const t=
 let wT=0;pgEl.addEventListener('wheel',e=>{const box=$$('.pg')[cur]?.querySelector('.in');if(box&&box.scrollHeight>box.clientHeight+1)return;if(performance.now()<wT||Math.abs(e.deltaY)<10)return;wT=performance.now()+700;go(cur+(e.deltaY>0?1:-1))},{passive:true});
 
 /* ---------- a little plane crosses the sky, leaving a dotted trail ---------- */
-let flyRaf=0,flyT=0;
-const terbang=()=>{cancelAnimationFrame(flyRaf);clearTimeout(flyT);const pl=$('#kapal');if(still||app.classList.contains('masuk')){pl.style.opacity=0;return}
- const W=innerWidth>480?480:innerWidth,H=innerHeight,ox=(innerWidth-W)/2;
- const P=[[-.12,.9],[.25,1.02],[.62,.04],[1.14,.1]].map(([x,y])=>[ox+x*W,y*H]);
- const B=(t,i)=>(1-t)**3*P[0][i]+3*(1-t)**2*t*P[1][i]+3*(1-t)*t*t*P[2][i]+t**3*P[3][i];
- const t0=performance.now(),dur=6200;let lx=-99,ly=-99;const tr=$('#jejak');
- const step=now=>{const u=Math.min(1,(now-t0)/dur),t=u;const x=B(t,0),y=B(t,1),x2=B(Math.min(1,t+.01),0),y2=B(Math.min(1,t+.01),1);
-  pl.style.opacity=1;pl.style.transform=`translate(${x}px,${y}px) rotate(${Math.atan2(y2-y,x2-x)}rad)`;
-  if(Math.hypot(x-lx,y-ly)>15){lx=x;ly=y;const d=document.createElement('i');d.style.left=x+'px';d.style.top=y+'px';tr.appendChild(d);setTimeout(()=>d.remove(),5100)}
-  if(u<1)flyRaf=requestAnimationFrame(step);else{pl.style.opacity=0;flyT=setTimeout(terbang,2600)}};
- flyRaf=requestAnimationFrame(step)};
+const flyer=(pl,tr,ok,path,dur,rest)=>{let raf=0,to=0;
+ const run=()=>{cancelAnimationFrame(raf);clearTimeout(to);if(still||!ok()){pl.style.opacity=0;to=setTimeout(run,1200);return}
+  const W=app.clientWidth,H=app.clientHeight,P=path().map(([x,y])=>[x*W,y*H]);
+  const B=(t,k)=>(1-t)**3*P[0][k]+3*(1-t)**2*t*P[1][k]+3*(1-t)*t*t*P[2][k]+t**3*P[3][k];
+  const t0=performance.now();let lx=-99,ly=-99;
+  const step=now=>{if(!ok()){pl.style.opacity=0;to=setTimeout(run,1200);return}const t=Math.min(1,(now-t0)/dur);const x=B(t,0),y=B(t,1),x2=B(Math.min(1,t+.01),0),y2=B(Math.min(1,t+.01),1);
+   pl.style.opacity=1;pl.style.transform=`translate(${x}px,${y}px) rotate(${Math.atan2(y2-y,x2-x)}rad)`;
+   if(Math.hypot(x-lx,y-ly)>15){lx=x;ly=y;const d=document.createElement('i');d.style.left=x+'px';d.style.top=y+'px';tr.appendChild(d);setTimeout(()=>d.remove(),5100)}
+   if(t<1)raf=requestAnimationFrame(step);else{pl.style.opacity=0;to=setTimeout(run,rest)}};
+  raf=requestAnimationFrame(step)};
+ return run};
+const terbang=flyer($('#kapal'),$('#jejak'),()=>!app.classList.contains('masuk'),()=>[[-.12,.9],[.25,1.02],[.62,.04],[1.14,.1]],6200,2600);
+const terbang2=flyer($('#kapal2'),$('#jejak2'),()=>app.classList.contains('laman'),()=>Math.random()<.5?[[-.1,.13],[.3,.01],[.7,.12],[1.1,.03]]:[[1.1,.9],[.7,.97],[.3,.86],[-.1,.93]],7000,7000);
 
 /* ---------- the cabin chime: two soft tones, scheduled during the tap so iPhone allows them ---------- */
 let AC=null,bunyi=[];
@@ -542,7 +584,7 @@ const senyap=()=>{bunyi.forEach(g=>{try{g.disconnect()}catch(_){}});bunyi=[]};
 let T=[];const at=(ms,fn)=>T.push(setTimeout(fn,still?0:ms));const stopFilm=()=>{T.forEach(clearTimeout);T=[]};
 const MK=['buka','lipat','dicop','kabin','zum','filem'];
 const toLaman=()=>{stopFilm();senyap();app.classList.remove('filem');app.classList.add('laman');show(cur,true);fitAll();fitName();setTimeout(()=>{play($$('.pg')[cur],.1);if(order[cur]==='aturcara')flap($$('.pg')[cur])},500)};
-const film=withChime=>{stopFilm();app.classList.remove('laman',...MK);app.classList.add('masuk','filem');terbang();
+const film=withChime=>{stopFilm();app.classList.remove('laman',...MK);app.classList.add('masuk','filem');
  if(withChime)chime(still?0:5.9);
  void app.offsetWidth;
  at(60,()=>app.classList.add('buka'));
@@ -556,7 +598,7 @@ $('#langkau').onclick=toLaman;
 $('#ulang').onclick=()=>{cur=0;film(true)};
 
 const openCover=()=>{if(app.classList.contains('masuk'))return;startM();film(true)};
-const closeCover=()=>{stopFilm();senyap();app.classList.remove('laman','masuk',...MK);cur=0;play($('#mfit'),.2);terbang()};
+const closeCover=()=>{stopFilm();senyap();app.classList.remove('laman','masuk',...MK);cur=0;play($('#mfit'),.2)};
 $('#buka').onclick=openCover;$('#tutup').onclick=closeCover;
 
 /* ---------- interactive bits inside pages ---------- */
@@ -590,9 +632,9 @@ const putCredit=()=>{const C=window.KREDIT;const host=$('#p-doa .c');if(!C||!C.t
 
 
 /* ---------- start ---------- */
-addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopFilm();app.classList.remove(...MK);app.classList.add('masuk','buka','lipat','dicop','kabin','zum');terbang();toLaman()}}});
+addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopFilm();app.classList.remove(...MK);app.classList.add('masuk','buka','lipat','dicop','kabin','zum');toLaman()}}});
 paint(window.KAD||{});
-play($('#mfit'),.3);terbang();
+play($('#mfit'),.3);terbang();terbang2();
 addEventListener('resize',()=>{fitAll();fitName()});
 document.fonts&&document.fonts.ready.then(()=>{fitAll();fitName()});
 }
