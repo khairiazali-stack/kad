@@ -51,7 +51,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 
 /* ---------- the hall ---------- */
 #dewan{z-index:0}
-.px{position:absolute;inset:-3%;will-change:translate}
+.px{position:absolute;inset:0;will-change:translate}
 .bgD{position:absolute;left:50%;top:50%;width:var(--IW);aspect-ratio:941/1672;translate:-50% -50%;transform:scale(1.12);transform-origin:50% 50.2%;will-change:transform;transition:transform 3.8s cubic-bezier(.45,0,.25,1)}
 .bgD img{width:100%;height:100%;display:block}
 .app.masuk .bgD{transform:scale(1.55)}
@@ -453,10 +453,12 @@ let wT=0;pgEl.addEventListener('wheel',e=>{const box=$$('.pg')[cur]?.querySelect
 /* ---------- tilt: the hall drifts one way, the mirror and words the other ---------- */
 let tgx=0,tgy=0,gx=0,gy=0,tiltOn=false;
 const tiltLoop=()=>{gx+=(tgx-gx)*.08;gy+=(tgy-gy)*.08;
- $('#pxD').style.translate=`${(-gx*10).toFixed(2)}px ${(-gy*8).toFixed(2)}px`;
- const t=`${(gx*14).toFixed(2)}px ${(gy*10).toFixed(2)}px`;$('#pxC').style.translate=t;$('#pxK').style.translate=t;
+ const t=`${(gx*8).toFixed(2)}px ${(gy*6).toFixed(2)}px`;$('#pxC').style.translate=t;$('#pxK').style.translate=t;
  requestAnimationFrame(tiltLoop)};
-const onTilt=e=>{if(e.gamma==null)return;tgx=Math.max(-1,Math.min(1,e.gamma/25));tgy=Math.max(-1,Math.min(1,((e.beta||45)-45)/25))};
+// measured against how the phone is being held, so the hall sits centred at rest and only a change of tilt moves the mirror
+let b0=null,g0=null;
+const onTilt=e=>{if(e.gamma==null)return;const g=e.gamma,b=e.beta||0;if(b0===null){b0=b;g0=g}b0+=(b-b0)*.015;g0+=(g-g0)*.015;
+ tgx=Math.max(-1,Math.min(1,(g-g0)/18));tgy=Math.max(-1,Math.min(1,(b-b0)/18))};
 const startTilt=()=>{if(tiltOn||still)return;tiltOn=true;
  const D=window.DeviceOrientationEvent;
  if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})}
