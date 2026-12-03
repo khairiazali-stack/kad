@@ -26,5 +26,6 @@ window.KAD = {
   sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Nadhirah binti Kamal", qr: "img/qr-contoh.png" },
   hubungi: [["Kamal", "Bapa pengantin perempuan", "012-345 6789"], ["Zulkifli", "Bapa pengantin lelaki", "013-456 7890"]],
   hashtag: "#SyafiqNadhirah",
+  monogram: "img/monogram.webp",
   muzik: "audio/lagu.mp3"
 };

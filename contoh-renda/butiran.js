@@ -90,5 +90,5 @@ window.KAD = {
   "kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati"
  ],
  "hashtag": "#SyafiqNadhirah",
- "monogram": ""
+ "monogram": "img/monogram.png"
 };
