@@ -505,14 +505,19 @@ fr();
 
 /* open */
 $('#skip').onclick=finish;
-/* close: slide back to the top, then return to the cover as it first was */
+/* close: slide back to the top, then the film runs backwards in slow motion — out through the doors to the house — and the cover returns */
 let closing=false;
-$('#tutupKad').onclick=()=>{if(closing)return;closing=true;const stg=$('#stage');
+const RK=[[0,.86],[2.6,.4],[8.6,0]];
+const back=t=>{for(let i=1;i<RK.length;i++)if(t<=RK[i][0]){const[a,pa]=RK[i-1],[b,pb]=RK[i];return pa+(pb-pa)*E((t-a)/(b-a))}return 0};
+$('#tutupKad').onclick=()=>{if(closing)return;closing=true;
  if(!(window.__pager&&__pager.toEl($('#story'))))window.scrollTo({top:0,behavior:'smooth'});
- setTimeout(()=>{stg.style.transition='opacity .5s';stg.style.opacity=0;
-  setTimeout(()=>{document.body.classList.add('locked');document.body.classList.remove('opened');$('#hint').classList.remove('on');$('#skip').classList.remove('on');
-   done=false;opened=false;t0=0;render(0);bgm.pause();setM(false);$('#cover').classList.remove('gone');stg.style.opacity=1;
-   setTimeout(()=>{stg.style.transition='';closing=false},600)},520)},still?0:1100)};
+ const end=()=>{done=false;opened=false;t0=0;render(0);bgm.pause();bgm.volume=1;setM(false);$('#cover').classList.remove('gone');setTimeout(()=>{closing=false},1200)};
+ setTimeout(()=>{document.body.classList.add('locked');document.body.classList.remove('opened');$('#hint').classList.remove('on');$('#skip').classList.remove('on');
+  if(still){end();return}
+  const L=RK.at(-1)[0],v0=bgm.volume;let s0=0;
+  const f=now=>{if(!s0)s0=now;const t=(now-s0)/1000;render(back(t));try{bgm.volume=Math.max(0,v0*(1-t/L))}catch(_){}
+   if(t<L)requestAnimationFrame(f);else end()};
+  requestAnimationFrame(f)},still?0:1150)};
 $('#openBtn').onclick=()=>{if(opened)return;opened=true;$('#cover').classList.add('gone');if(!PREVIEW)startM();if(still){finish();return}$('#skip').classList.add('on');requestAnimationFrame(play)};
 addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'||e.data.lompat==='pintu'){opened=true;$('#cover').classList.add('gone');finish();setTimeout(()=>{const el=$(e.data.lompat==='kad'?'#jemputan':'#story');if(!(window.__pager&&__pager.toEl(el)))el.scrollIntoView()},60)}}});
 paint(window.KAD||{});
