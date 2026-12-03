@@ -57,7 +57,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #kolam .bgK{transform-origin:50.5% 45.5%;opacity:0;transition:transform 5.6s cubic-bezier(.45,0,.25,1),opacity 1.2s ease}
 .app.tiba #kolam .bgK{opacity:1}
 .app.dekat #kolam .bgK{transform:scale(2.4)}
-.psg{position:absolute;left:38.5%;width:23.9%;top:38.6%;height:15.55%;opacity:0;transition:opacity 1.6s ease}
+.psg{position:absolute;left:40.6%;width:23.9%;top:38.6%;height:15.55%;opacity:0;transition:opacity 1.6s ease}
 .psg img{width:100%;height:100%;display:block}
 .app.pasangan .psg{opacity:1}
 .kilau{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;-webkit-clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);clip-path:polygon(35.1% 55.9%,65.4% 55.9%,90.3% 89.7%,10.1% 89.7%);
@@ -224,22 +224,24 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
 /* ---------- butterflies and petals ---------- */
 #udara{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
-.rm{position:absolute;left:0;top:0;width:var(--s,22px);animation:rmT var(--du,18s) ease-in-out var(--dl,0s) infinite;will-change:transform}
-.rm svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 2px #8a644833)}
-.rm .sy{transform-box:fill-box;animation:kepak .22s ease-in-out infinite alternate}
-.rm .sy.k{transform-origin:100% 50%}.rm .sy.n{transform-origin:0 50%}
-@keyframes kepak{to{transform:scaleX(.25)}}
-@keyframes rmT{0%{transform:translate(var(--ax),var(--ay)) rotate(-8deg)}25%{transform:translate(var(--bx),var(--by)) rotate(10deg)}50%{transform:translate(var(--cx),var(--cy)) rotate(-6deg)}75%{transform:translate(var(--dx),var(--dy)) rotate(12deg)}100%{transform:translate(var(--ax),var(--ay)) rotate(-8deg)}}
-.kp{position:absolute;top:-6%;width:var(--s,10px);height:calc(var(--s,10px)*1.3);border-radius:60% 40% 60% 40%;background:radial-gradient(circle at 35% 30%,#fff,#f8c7cf 55%,#ec9fad);opacity:.9;animation:jatuh var(--du,14s) linear var(--dl,0s) infinite}
-@keyframes jatuh{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(var(--x,40px),112vh,0) rotate(540deg)}}
+.rm{position:absolute;left:0;top:0;width:var(--z,20px);height:var(--z,20px);will-change:transform;filter:drop-shadow(0 2px 3px #8a644838)}
+.rm svg{display:block;width:100%;height:100%;overflow:visible}
+.rm .wl,.rm .wr{transform-box:view-box;transform-origin:50% 50%;animation:kepak var(--fd,.28s) ease-in-out infinite alternate}
+.rm.hinggap .wl,.rm.hinggap .wr{animation-duration:1.6s}
+@keyframes kepak{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+.kp{position:absolute;top:-8%;width:var(--s,18px);will-change:transform;animation:jatuh var(--du,12s) linear var(--dl,0s) infinite;perspective:200px}
+.kp img{width:100%;height:auto;display:block;animation:liuk var(--g,2.8s) ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px #8a644830)}
+@keyframes jatuh{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--x,30px),112vh,0)}}
+@keyframes liuk{from{transform:translateX(-14px) rotate(var(--r0,-30deg)) rotateX(10deg) rotateY(-20deg)}to{transform:translateX(14px) rotate(var(--r1,40deg)) rotateX(55deg) rotateY(35deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.lb{opacity:1}.ch{-webkit-text-fill-color:currentColor}#buka{opacity:1}}
 </style>
 </head>
 <body>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
- <radialGradient id="gSy" cx="30%" cy="35%" r="80%"><stop offset="0" stop-color="#fff2f4"/><stop offset=".55" stop-color="#f5a9b8"/><stop offset="1" stop-color="#d9788c"/></radialGradient></defs>
- <symbol id="kupu" viewBox="-20 -16 40 32"><g class="sy k"><path d="M-1 -1C-8 -16 -20 -14 -18 -5C-17 2 -8 3 -1 1Z" fill="url(#gSy)"/><path d="M-1 1C-9 4 -15 12 -9 14C-4 15 -1 8 -1 2Z" fill="url(#gSy)" opacity=".9"/></g><g class="sy n"><path d="M1 -1C8 -16 20 -14 18 -5C17 2 8 3 1 1Z" fill="url(#gSy)"/><path d="M1 1C9 4 15 12 9 14C4 15 1 8 1 2Z" fill="url(#gSy)" opacity=".9"/></g><ellipse cx="0" cy="0" rx="1" ry="6" fill="#8a6448"/></symbol></svg>
+ <linearGradient id="pinkA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f3"/><stop offset=".45" stop-color="#f6a9b8"/><stop offset="1" stop-color="#d47488"/></linearGradient>
+ <linearGradient id="pinkB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8fa"/><stop offset="1" stop-color="#e08a9c"/></linearGradient>
+ <g id="sayap"><path d="M-1-2C-6-24-22-46-40-44-52-42-50-24-42-14-32-3-14 0-1 1Z"/><path d="M-1 3C-14 4-30 9-33 22-36 36-22 44-12 36-5 30-2 18-1 7Z"/></g></defs></svg>
 <div class="app" id="app">
 
  <section class="scene" id="kolam" aria-hidden="true">
@@ -449,14 +451,35 @@ $('#ulang').onclick=()=>{closeCover();setTimeout(film,1400)};
 
 /* ---------- butterflies, petals and sparkles on the water ---------- */
 if(!still){const u=$('#udara'),W=()=>app.clientWidth,H=()=>app.clientHeight,r=(a,b)=>a+Math.random()*(b-a);
- for(let i=0;i<7;i++){const e=document.createElement('i');e.className='rm';e.innerHTML='<svg viewBox="-20 -16 40 32"><use href="#kupu"/></svg>';
-  const p=[0,1,2,3].map(()=>[r(.05,.9)*W(),r(.1,.85)*H()]);
-  e.style.cssText=`--s:${r(16,26).toFixed(0)}px;--du:${r(16,26).toFixed(1)}s;--dl:${(-r(0,20)).toFixed(1)}s;`+['a','b','c','d'].map((k,j)=>`--${k}x:${p[j][0].toFixed(0)}px;--${k}y:${p[j][1].toFixed(0)}px`).join(';');
-  e.querySelectorAll('.sy').forEach(s=>s.style.animationDuration=r(.16,.26).toFixed(2)+'s');u.appendChild(e)}
- for(let i=0;i<9;i++){const e=document.createElement('i');e.className='kp';const d=r(12,20);
-  e.style.cssText=`left:${r(0,100).toFixed(1)}%;--s:${r(7,11).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-r(0,d)).toFixed(1)}s;--x:${r(-40,90).toFixed(0)}px`;u.appendChild(e)}
+ for(let i=0;i<16;i++){const e=document.createElement('i');e.className='kp';const d=r(11,19);
+  e.innerHTML=`<img src="img/kelopak/k${1+i%12}.webp" alt="" decoding="async">`;
+  e.style.cssText=`left:${r(0,100).toFixed(1)}%;--s:${r(13,22).toFixed(1)}px;--du:${d.toFixed(1)}s;--dl:${(-r(0,d)).toFixed(1)}s;--x:${r(-40,90).toFixed(0)}px;--g:${r(2.2,3.6).toFixed(1)}s;--r0:${r(-60,0).toFixed(0)}deg;--r1:${r(20,80).toFixed(0)}deg`;u.appendChild(e)}
  const b=$('#bintik');for(let i=0;i<16;i++){const t=Math.random(),y=56+t*33,half=15+t*25;
   b.insertAdjacentHTML('beforeend',`<i class="bintik" style="left:${(50+(Math.random()*2-1)*half*.9).toFixed(1)}%;top:${y.toFixed(1)}%;--du:${r(1.8,3.4).toFixed(1)}s;--dl:${(-r(0,3)).toFixed(1)}s"></i>`)}}
+
+/* ---------- pink butterflies, wings only, flitting between the flowers of the current scene ---------- */
+if(!still){const u=$('#udara');
+ const w='<use href="#sayap" fill="url(#pinkA)" stroke="#c9768a" stroke-width="2"/><path d="M-6-8-30-34M-6 8-24 28" stroke="url(#pinkB)" stroke-width="3" fill="none" opacity=".7"/>';
+ const svg=`<svg viewBox="-50 -50 100 100"><g class="wl">${w}</g><g class="wr"><g transform="scale(-1 1)">${w}</g></g></svg>`;
+ // flower areas as fractions of the stage: [left, right, top, bottom]
+ const Z=()=>app.classList.contains('laman')?[[.02,.98,.0,.12],[.0,.08,.25,.75],[.92,1,.25,.75]]
+  :app.classList.contains('tiba')?[[.0,.3,.0,.35],[.7,1,.0,.4],[.0,.25,.7,.95],[.75,1,.7,.95]]
+  :[[.05,.95,.0,.14],[.2,.8,.12,.3],[.0,.28,.6,.9],[.72,1,.6,.9],[.25,.42,.75,.88],[.58,.75,.75,.88]];
+ const B=[];const pick=b=>{const z=Z(),q=z[(b.zi+Math.floor(Math.random()*z.length))%z.length],W=app.clientWidth,H=app.clientHeight;b.tx=(q[0]+Math.random()*(q[1]-q[0]))*W;b.ty=(q[2]+Math.random()*(q[3]-q[2]))*H};
+ for(let i=0;i<6;i++){const el=document.createElement('div');el.className='rm';const sz=16+Math.random()*7;el.style.setProperty('--z',sz.toFixed(1)+'px');el.style.setProperty('--fd',(.22+Math.random()*.12).toFixed(2)+'s');el.innerHTML=svg;u.appendChild(el);
+  const b={el,sz,zi:i,a:-Math.PI/2,v:0,t:Math.random()*9,rest:0};pick(b);b.x=b.tx;b.y=b.ty;pick(b);B.push(b)}
+ let last=0;
+ const step=ts=>{const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
+  for(const b of B){b.t+=dt;
+   if(b.rest>0){b.rest-=dt;b.el.classList.add('hinggap');if(b.rest<=0){b.el.classList.remove('hinggap');pick(b)}}
+   else{const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);
+    if(d<6){if(Math.random()<.45)b.rest=1+Math.random()*2.2;else pick(b)}
+    const ta=Math.atan2(dy,dx)+Math.sin(b.t*3.1)*.6;let da=ta-b.a;da=Math.atan2(Math.sin(da),Math.cos(da));b.a+=da*Math.min(1,dt*3.2);
+    b.v=d>70?Math.min(150,d*.9):Math.min(46,Math.max(16,d*1.2));b.x+=Math.cos(b.a)*b.v*dt;b.y+=Math.sin(b.a)*b.v*dt}
+   b.el.style.transform=`translate(${(b.x-b.sz/2).toFixed(1)}px,${(b.y-b.sz/2+(b.rest>0?0:Math.sin(b.t*8)*2)).toFixed(1)}px) rotate(${(b.a*180/Math.PI+90).toFixed(0)}deg)`}
+  requestAnimationFrame(step)};
+ new MutationObserver(()=>setTimeout(()=>B.forEach(b=>{b.rest=0;b.el.classList.remove('hinggap');pick(b)}),600)).observe(app,{attributes:true,attributeFilter:['class']});
+ requestAnimationFrame(step)}
 
 /* ---------- interactive bits inside pages ---------- */
 let att='Hadir',sending=false;
