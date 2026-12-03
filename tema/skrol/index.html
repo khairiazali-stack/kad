@@ -346,6 +346,7 @@ body:not(.locked) #pgDots{opacity:1;pointer-events:auto}
    <div class="cap" style="font-size:max(9.5px,calc(22*var(--u)));color:var(--mut)">Riwayat Abu Daud &amp; at-Tirmizi</div>
    <div class="sc mr" style="font-size:calc(120*var(--u));white-space:nowrap" data-fit><span data-k="p1"></span> <span class="goldtx" style="font:italic 600 .5em 'Cormorant Garamond',serif">&amp;</span> <span data-k="p2"></span></div>
    <div class="cap" style="font-size:max(10px,calc(24*var(--u)));color:var(--gd)" data-k="hashtag"></div>
+   <button class="btn o" id="tutupKad" type="button" style="align-self:center;margin-top:6px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>Tutup Kad</button>
   </div></section>
   <div class="foot"></div>
  </main>
@@ -504,6 +505,14 @@ fr();
 
 /* open */
 $('#skip').onclick=finish;
+/* close: slide back to the top, then return to the cover as it first was */
+let closing=false;
+$('#tutupKad').onclick=()=>{if(closing)return;closing=true;const stg=$('#stage');
+ if(!(window.__pager&&__pager.toEl($('#story'))))window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(()=>{stg.style.transition='opacity .5s';stg.style.opacity=0;
+  setTimeout(()=>{document.body.classList.add('locked');document.body.classList.remove('opened');$('#hint').classList.remove('on');$('#skip').classList.remove('on');
+   done=false;opened=false;t0=0;render(0);bgm.pause();setM(false);$('#cover').classList.remove('gone');stg.style.opacity=1;
+   setTimeout(()=>{stg.style.transition='';closing=false},600)},520)},still?0:1100)};
 $('#openBtn').onclick=()=>{if(opened)return;opened=true;$('#cover').classList.add('gone');if(!PREVIEW)startM();if(still){finish();return}$('#skip').classList.add('on');requestAnimationFrame(play)};
 addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'||e.data.lompat==='pintu'){opened=true;$('#cover').classList.add('gone');finish();setTimeout(()=>{const el=$(e.data.lompat==='kad'?'#jemputan':'#story');if(!(window.__pager&&__pager.toEl(el)))el.scrollIntoView()},60)}}});
 paint(window.KAD||{});
