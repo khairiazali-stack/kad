@@ -46,12 +46,6 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 .tema button:disabled{opacity:.45;cursor:not-allowed}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .sw input{width:auto;min-height:0;accent-color:var(--mr);transform:scale(1.4)}
-.warnaW{margin-top:12px}
-.sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.sws button,.sws .sendiri{display:flex;align-items:center;gap:7px;border:1.5px solid #e0cda5;border-radius:999px;background:#fff;padding:6px 12px 6px 6px;cursor:pointer;font:600 12px "Cormorant Garamond",serif;color:var(--mr);margin:0}
-.sws button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #fff8}
-.sws [aria-pressed=true]{border-color:var(--mr);background:#fbeef0;box-shadow:0 0 0 2px #7a152722}
-.sws .sendiri input{width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .up{display:flex;gap:10px;align-items:center;margin-top:6px}
 .up img{width:64px;height:64px;object-fit:contain;border:1px solid var(--ln);border-radius:10px;background:#fff}
 .up input{flex:1;padding:8px;font-size:14px}
@@ -99,13 +93,6 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
   </div>
   <div class="sw" data-only="pintu"><span>Animasi walkway di awal</span><input type="checkbox" id="walkway" checked></div>
   <div class="sw" data-only="pintu skrol"><span>Latar statik (butiran bergerak dalam bingkai)</span><input type="checkbox" id="latar" checked></div>
-  <div class="warnaW" data-only="senja"><label>Warna kad</label>
-   <div class="sws" id="warna">
-    <button type="button" data-w="terracotta" style="--c:#c0623b">Terracotta</button><button type="button" data-w="rose" style="--c:#c27886">Dusty Rose</button><button type="button" data-w="maroon" style="--c:#8e2f3c">Maroon</button><button type="button" data-w="sage" style="--c:#7b8a5a">Sage</button>
-    <button type="button" data-w="biru" style="--c:#6a8cae">Dusty Blue</button><button type="button" data-w="lavender" style="--c:#8f7db3">Lavender</button><button type="button" data-w="mustard" style="--c:#c09238">Mustard</button>
-    <label class="sendiri" title="Pilih warna sendiri"><input type="color" id="warnaC" value="#2e6b5e"><span>Warna sendiri</span></label>
-   </div>
-   <div class="sw"><span>Baju pengantin putih (bukan ikut warna kad)</span><input type="checkbox" id="bajuP"></div></div>
  </fieldset>
 
  <fieldset><legend>Pengantin</legend>
@@ -214,10 +201,9 @@ for(const id of ['atc','hub'])$('#'+id).addEventListener('click',e=>{if(e.target
 
 /* ---------- collect / fill ---------- */
 const v=id=>$('#'+id).value.trim();
-let tema='pintu',warna='terracotta';
-const tandaWarna=()=>{if(!$('#warna'))return;const hex=/^#/.test(warna);$$('#warna button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===warna));$('#warna .sendiri').setAttribute('aria-pressed',hex);if(hex)$('#warnaC').value=warna};
+let tema='pintu';
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const collect=()=>{const k={tema,warna,baju:$('#bajuP').checked?'putih':'',walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
+const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
  pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
@@ -229,7 +215,7 @@ const collect=()=>{const k={tema,warna,baju:$('#bajuP').checked?'putih':'',walkw
  monogram:img.monogram?'img/monogram.png':'',
  pembuka:[v('pb1')||'Dengan penuh kesyukuran ke hadrat Ilahi,',v('pb2')||'kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'],
  slug:v('slug')||slugify(`${v('p1')}-${v('p2')}`)};return k};
-const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';warna=k.warna||'terracotta';tandaWarna();$('#bajuP').checked=k.baju==='putih';
+const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
  $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
  set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
@@ -264,9 +250,6 @@ $('#pvOpen').onclick=()=>{$('#pv').classList.add('on');document.documentElement.
 $('#pvClose').onclick=()=>{$('#pv').classList.remove('on');document.documentElement.classList.remove('pvOn')};
 /* page up / down in the card: always works, even where a swipe inside the preview does not */
 for(const b of $$('[data-l]'))b.onclick=()=>{try{frame.contentWindow.postMessage({type:'kad-langkah',d:+b.dataset.l},'*')}catch(_){}};
-$('#warna').onclick=e=>{const b=e.target.closest('button');if(!b)return;warna=b.dataset.w;tandaWarna();upd()};
-$('#warnaC').oninput=e=>{warna=e.target.value;tandaWarna();upd()};
-$('#bajuP').onchange=upd;
 $('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));load();save()};
 
 /* ---------- status lines ---------- */
