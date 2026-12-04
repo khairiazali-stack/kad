@@ -91,5 +91,5 @@ window.KAD = {
  ],
  "hashtag": "#NizamFarisha",
  "warna": "sapphire",
- "monogram": ""
+ "monogram": "img/monogram.png"
 };

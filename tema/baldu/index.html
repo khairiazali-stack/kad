@@ -38,10 +38,19 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 
 /* ---------- curtain and stars ---------- */
 #tirai{z-index:0;background:var(--tb) var(--tirai) center/cover no-repeat}
+#tirai::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 48% 36% at 50% 42%,#00000026 0%,#000000b0 75%,#000000d9 100%);opacity:0;transition:opacity 1.8s ease .4s}
+.app.bukaT #tirai::before{opacity:1}
 #tirai::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 46% at 50% 42%,#ffffff1a 0%,#0000 55%),radial-gradient(ellipse 90% 70% at 50% 45%,#0000 30%,#000000b3 100%),linear-gradient(#00000059,#00000059)}
 .bt{position:absolute;width:var(--s,8px);aspect-ratio:1;margin:calc(var(--s,8px)/-2);background:radial-gradient(circle,#fff 0%,var(--m2) 50%,#fff0 72%);-webkit-clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:kerdip var(--du,3s) ease-in-out var(--dl,0s) infinite}
 .bt.b{width:3px;margin:-1.5px;border-radius:50%;-webkit-clip-path:none;clip-path:none;background:#fff;box-shadow:0 0 6px 1px #fff9}
 @keyframes kerdip{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* ---------- tied-back drapes framing the stage ---------- */
+#drape{z-index:1;pointer-events:none}
+.dr{position:absolute;inset:0;background:var(--drape) center/116% 100% no-repeat;opacity:0;transition:opacity 1.2s ease,transform 1.9s cubic-bezier(.2,.7,.2,1);will-change:transform,opacity;filter:drop-shadow(0 0 14px #000c)}
+.dr.kiri{-webkit-clip-path:inset(0 50% 0 0);clip-path:inset(0 50% 0 0);transform:translateX(18%)}
+.dr.kanan{-webkit-clip-path:inset(0 0 0 50%);clip-path:inset(0 0 0 50%);transform:translateX(-18%)}
+.app.bukaT .dr{opacity:1;transform:none;transition:opacity 1.4s ease .55s,transform 2s cubic-bezier(.2,.7,.2,1) .45s}
 
 /* ---------- the closed curtain with the monogram ---------- */
 #langsir{z-index:6;pointer-events:none}
@@ -64,7 +73,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .lingkar::after{content:"✦";position:absolute;top:-6.5%;left:50%;transform:translateX(-50%);font-size:6cqw;color:var(--m1);text-shadow:0 0 8px #fff8}
 .md-mono{display:flex;align-items:center;justify-content:center;font:700 19cqw/1 "Cinzel Decorative",Cinzel,serif}
 .md-mono i{font:400 9cqw "Cinzel Decorative",Cinzel,serif;margin:0 .5cqw;font-style:normal}
-.md-mono img{width:70%;height:auto;display:block}
+.md-mono img{width:80%;height:auto;display:block;filter:drop-shadow(0 4px 8px #000a)}
 .md-nm{font:700 6.4cqw/1.2 "Cinzel Decorative",Cinzel,serif;margin-top:2cqw}
 .md-dt{font:600 3.4cqw Cinzel,serif;letter-spacing:.24em;color:#ffffffd9;padding-left:.24em}
 #bukaT{margin-top:4cqw;min-height:44px;padding:0 26px;border-radius:999px;border:1px solid var(--m2);background:linear-gradient(180deg,#ffffff24,#ffffff0a);font:700 11px Cinzel,serif;letter-spacing:.26em;cursor:pointer;box-shadow:0 6px 18px #0008;pointer-events:auto;animation:denyut 2.6s ease-in-out 1.5s infinite}
@@ -240,6 +249,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <div class="app" id="app">
  <section class="scene" id="tirai" aria-hidden="true"><div id="bintang"></div></section>
+ <section class="scene" id="drape" aria-hidden="true"><div class="dr kiri"></div><div class="dr kanan"></div></section>
 
  <section class="scene" id="cermin" aria-label="Muka depan">
   <div class="fit" id="cfit">
@@ -341,7 +351,7 @@ let setKini='';
 const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'sapphire';if(w===setKini)return;setKini=w;const S=SET[w],M=LOGAM[S.logam],r=document.documentElement.style;
  r.setProperty('--ink',S.ink);r.setProperty('--acc',S.acc);r.setProperty('--gold',S.acc);r.setProperty('--rose',S.acc);r.setProperty('--tb',S.tb);
  ['--m1','--m2','--m3','--m4'].forEach((k,i)=>r.setProperty(k,M[i]));
- r.setProperty('--tirai',`url(img/tirai/${w}.webp)`);$('#cBingkai').src=`img/cermin/${S.logam}.webp`;
+ r.setProperty('--tirai',`url(img/tirai/${w}.webp)`);r.setProperty('--drape',`url(img/drape/${w}.webp)`);$('#cBingkai').src=`img/cermin/${S.logam}.webp`;
  $('#bImg1').src=$('#bImg2').src=`img/bunga/${S.bunga}.webp`;
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',S.tb)};
 /* ---------- pages ---------- */

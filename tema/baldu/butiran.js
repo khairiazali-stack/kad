@@ -26,6 +26,7 @@ window.KAD = {
   rsvp: { wa: "012-345 6789", borang: "" },
   sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Farisha binti Kamal", qr: "img/qr-contoh.png" },
   hubungi: [["Kamal", "Bapa pengantin perempuan", "012-345 6789"], ["Zulkifli", "Bapa pengantin lelaki", "013-456 7890"]],
+  monogram: "img/monogram.webp",
   hashtag: "#NizamFarisha",
   muzik: "audio/lagu.mp3"
 };
