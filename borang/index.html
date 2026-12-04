@@ -104,7 +104,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
     <button type="button" data-w="terracotta" style="--c:#c0623b">Terracotta</button><button type="button" data-w="rose" style="--c:#c27886">Dusty Rose</button><button type="button" data-w="maroon" style="--c:#8e2f3c">Maroon</button><button type="button" data-w="sage" style="--c:#7b8a5a">Sage</button>
     <button type="button" data-w="biru" style="--c:#6a8cae">Dusty Blue</button><button type="button" data-w="lavender" style="--c:#8f7db3">Lavender</button><button type="button" data-w="mustard" style="--c:#c09238">Mustard</button>
     <label class="sendiri" title="Pilih warna sendiri"><input type="color" id="warnaC" value="#2e6b5e"><span>Warna sendiri</span></label>
-   </div></div>
+   </div>
+   <div class="sw"><span>Baju pengantin putih (bukan ikut warna kad)</span><input type="checkbox" id="bajuP"></div></div>
  </fieldset>
 
  <fieldset><legend>Pengantin</legend>
@@ -216,7 +217,7 @@ const v=id=>$('#'+id).value.trim();
 let tema='pintu',warna='terracotta';
 const tandaWarna=()=>{if(!$('#warna'))return;const hex=/^#/.test(warna);$$('#warna button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===warna));$('#warna .sendiri').setAttribute('aria-pressed',hex);if(hex)$('#warnaC').value=warna};
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const collect=()=>{const k={tema,warna,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
+const collect=()=>{const k={tema,warna,baju:$('#bajuP').checked?'putih':'',walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
  pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
@@ -228,7 +229,7 @@ const collect=()=>{const k={tema,warna,walkway:$('#walkway').checked,latar:$('#l
  monogram:img.monogram?'img/monogram.png':'',
  pembuka:[v('pb1')||'Dengan penuh kesyukuran ke hadrat Ilahi,',v('pb2')||'kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'],
  slug:v('slug')||slugify(`${v('p1')}-${v('p2')}`)};return k};
-const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';warna=k.warna||'terracotta';tandaWarna();
+const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';warna=k.warna||'terracotta';tandaWarna();$('#bajuP').checked=k.baju==='putih';
  $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
  set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
@@ -265,6 +266,7 @@ $('#pvClose').onclick=()=>{$('#pv').classList.remove('on');document.documentElem
 for(const b of $$('[data-l]'))b.onclick=()=>{try{frame.contentWindow.postMessage({type:'kad-langkah',d:+b.dataset.l},'*')}catch(_){}};
 $('#warna').onclick=e=>{const b=e.target.closest('button');if(!b)return;warna=b.dataset.w;tandaWarna();upd()};
 $('#warnaC').oninput=e=>{warna=e.target.value;tandaWarna();upd()};
+$('#bajuP').onchange=upd;
 $('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));load();save()};
 
 /* ---------- status lines ---------- */
