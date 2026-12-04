@@ -46,6 +46,11 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
 .tema button:disabled{opacity:.45;cursor:not-allowed}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .sw input{width:auto;min-height:0;accent-color:var(--mr);transform:scale(1.4)}
+.warnaW{margin-top:12px}
+.sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sws button{display:flex;align-items:center;gap:7px;border:1.5px solid #e0cda5;border-radius:999px;background:#fff;padding:6px 12px 6px 6px;cursor:pointer;font:600 12px "Cormorant Garamond",serif;color:var(--mr);margin:0}
+.sws button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px #fff8}
+.sws [aria-pressed=true]{border-color:var(--mr);background:#fbeef0;box-shadow:0 0 0 2px #7a152722}
 .up{display:flex;gap:10px;align-items:center;margin-top:6px}
 .up img{width:64px;height:64px;object-fit:contain;border:1px solid var(--ln);border-radius:10px;background:#fff}
 .up input{flex:1;padding:8px;font-size:14px}
@@ -90,9 +95,15 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
    <button type="button" data-t="taman" aria-pressed="false">Taman Kasih<small>pelamin wisteria &amp; kolam taman</small></button>
    <button type="button" data-t="cermin" aria-pressed="false">Cermin Kayangan<small>leret reben, dewan &amp; cermin emas</small></button>
    <button type="button" data-t="senja" aria-pressed="false">Taman Senja<small>pintu jati, pelamin bohemian &amp; hutan berkabus</small></button>
+   <button type="button" data-t="baldu" aria-pressed="false">Baldu Kasih<small>langsir baldu, cermin &amp; 8 pilihan warna</small></button>
   </div>
   <div class="sw" data-only="pintu"><span>Animasi walkway di awal</span><input type="checkbox" id="walkway" checked></div>
   <div class="sw" data-only="pintu skrol"><span>Latar statik (butiran bergerak dalam bingkai)</span><input type="checkbox" id="latar" checked></div>
+  <div class="warnaW" data-only="baldu"><label>Warna kad</label>
+   <div class="sws" id="warna">
+    <button type="button" data-w="sapphire" style="--c:#1e3a78">Sapphire</button><button type="button" data-w="emerald" style="--c:#0f5a3c">Emerald</button><button type="button" data-w="burgundy" style="--c:#7a1428">Burgundy</button><button type="button" data-w="plum" style="--c:#5a1a66">Plum</button>
+    <button type="button" data-w="noir" style="--c:#1a1a1a">Noir</button><button type="button" data-w="mauve" style="--c:#b06a86">Mauve</button><button type="button" data-w="teal" style="--c:#0f5f66">Teal</button><button type="button" data-w="mocha" style="--c:#5a3320">Mocha</button>
+   </div></div>
  </fieldset>
 
  <fieldset><legend>Pengantin</legend>
@@ -137,7 +148,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
   <label for="borang">Link Google Form (pre-filled)</label><input id="borang" inputmode="url" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry…">
   <ol class="steps"><li>Form: Nama, Kehadiran (Hadir / Tidak Hadir), Bilangan, Telefon, Ucapan, ikut susunan ini.</li><li>⋮ → Get pre-filled link → isi semua → Get link → Copy.</li><li>Kosongkan kalau RSVP melalui WhatsApp sahaja.</li></ol>
   <p class="hint" id="formOk"></p>
-  <div data-only="skrol utusan raikan permata sehari istana zamrud pasport renda taman cermin senja"><label for="rakhir">Tarikh akhir RSVP (pilihan)</label><input id="rakhir" type="date"></div>
+  <div data-only="skrol utusan raikan permata sehari istana zamrud pasport renda taman cermin senja baldu"><label for="rakhir">Tarikh akhir RSVP (pilihan)</label><input id="rakhir" type="date"></div>
  </fieldset>
 
  <fieldset><legend>Sumbangan (pilihan)</legend>
@@ -201,9 +212,10 @@ for(const id of ['atc','hub'])$('#'+id).addEventListener('click',e=>{if(e.target
 
 /* ---------- collect / fill ---------- */
 const v=id=>$('#'+id).value.trim();
-let tema='pintu';
+let tema='pintu',warna='sapphire';
+const tandaWarna=()=>$$('#warna button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===warna));
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
+const collect=()=>{const k={tema,warna,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
  pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
@@ -215,7 +227,7 @@ const collect=()=>{const k={tema,walkway:$('#walkway').checked,latar:$('#latar')
  monogram:img.monogram?'img/monogram.png':'',
  pembuka:[v('pb1')||'Dengan penuh kesyukuran ke hadrat Ilahi,',v('pb2')||'kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'],
  slug:v('slug')||slugify(`${v('p1')}-${v('p2')}`)};return k};
-const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';
+const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';warna=k.warna||'sapphire';tandaWarna();
  $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
  set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
@@ -250,6 +262,7 @@ $('#pvOpen').onclick=()=>{$('#pv').classList.add('on');document.documentElement.
 $('#pvClose').onclick=()=>{$('#pv').classList.remove('on');document.documentElement.classList.remove('pvOn')};
 /* page up / down in the card: always works, even where a swipe inside the preview does not */
 for(const b of $$('[data-l]'))b.onclick=()=>{try{frame.contentWindow.postMessage({type:'kad-langkah',d:+b.dataset.l},'*')}catch(_){}};
+$('#warna').onclick=e=>{const b=e.target.closest('button');if(!b)return;warna=b.dataset.w;tandaWarna();upd()};
 $('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));load();save()};
 
 /* ---------- status lines ---------- */
