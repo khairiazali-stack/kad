@@ -93,16 +93,18 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
    <button type="button" data-t="pasport" aria-pressed="false">Pasport Cinta<small>pasport, tingkap kapal terbang &amp; boarding pass</small></button>
    <button type="button" data-t="renda" aria-pressed="false">Renda Putih<small>renda timbul, linen &amp; khat</small></button>
    <button type="button" data-t="taman" aria-pressed="false">Taman Kasih<small>pelamin wisteria &amp; kolam taman</small></button>
-   <button type="button" data-t="cermin" aria-pressed="false">Cermin Kayangan<small>leret reben, dewan &amp; cermin emas</small></button>
+   <button type="button" data-t="cermin" aria-pressed="false">Cermin Kayangan<small>8 pilihan warna · leret reben, dewan &amp; cermin emas</small></button>
    <button type="button" data-t="senja" aria-pressed="false">Taman Senja<small>pintu jati, pelamin bohemian &amp; hutan berkabus</small></button>
    <button type="button" data-t="baldu" aria-pressed="false">Baldu Kasih<small>langsir baldu, cermin &amp; 8 pilihan warna</small></button>
   </div>
   <div class="sw" data-only="pintu"><span>Animasi walkway di awal</span><input type="checkbox" id="walkway" checked></div>
   <div class="sw" data-only="pintu skrol"><span>Latar statik (butiran bergerak dalam bingkai)</span><input type="checkbox" id="latar" checked></div>
-  <div class="warnaW" data-only="baldu"><label>Warna kad</label>
+  <div class="warnaW" data-only="baldu cermin"><label>Warna kad</label>
    <div class="sws" id="warna">
-    <button type="button" data-w="sapphire" style="--c:#1e3a78">Sapphire</button><button type="button" data-w="emerald" style="--c:#0f5a3c">Emerald</button><button type="button" data-w="burgundy" style="--c:#7a1428">Burgundy</button><button type="button" data-w="plum" style="--c:#5a1a66">Plum</button>
-    <button type="button" data-w="noir" style="--c:#1a1a1a">Noir</button><button type="button" data-w="mauve" style="--c:#b06a86">Mauve</button><button type="button" data-w="teal" style="--c:#0f5f66">Teal</button><button type="button" data-w="mocha" style="--c:#5a3320">Mocha</button>
+    <button type="button" data-only="baldu" data-w="sapphire" style="--c:#1e3a78">Sapphire</button><button type="button" data-only="baldu" data-w="emerald" style="--c:#0f5a3c">Emerald</button><button type="button" data-only="baldu" data-w="burgundy" style="--c:#7a1428">Burgundy</button><button type="button" data-only="baldu" data-w="plum" style="--c:#5a1a66">Plum</button>
+    <button type="button" data-only="baldu" data-w="noir" style="--c:#1a1a1a">Noir</button><button type="button" data-only="baldu" data-w="mauve" style="--c:#b06a86">Mauve</button><button type="button" data-only="baldu" data-w="teal" style="--c:#0f5f66">Teal</button><button type="button" data-only="baldu" data-w="mocha" style="--c:#5a3320">Mocha</button>
+   
+    <button type="button" data-only="cermin" data-w="biru" style="--c:#bfd7ea">Baby Blue</button><button type="button" data-only="cermin" data-w="putih" style="--c:#f4f2ec">Pure White</button><button type="button" data-only="cermin" data-w="blush" style="--c:#f3cdd1">Blush Pink</button><button type="button" data-only="cermin" data-w="kelabu" style="--c:#d8dadf">Light Grey</button><button type="button" data-only="cermin" data-w="lavender" style="--c:#d6d1e8">Lavender Grey</button><button type="button" data-only="cermin" data-w="champagne" style="--c:#ead6b9">Champagne Beige</button><button type="button" data-only="cermin" data-w="sage" style="--c:#c7d4bb">Sage Green</button><button type="button" data-only="cermin" data-w="mauve" style="--c:#d8b1bb">Dusty Mauve</button>
    </div></div>
  </fieldset>
 
@@ -213,9 +215,10 @@ for(const id of ['atc','hub'])$('#'+id).addEventListener('click',e=>{if(e.target
 /* ---------- collect / fill ---------- */
 const v=id=>$('#'+id).value.trim();
 let tema='pintu',warna='sapphire';
-const tandaWarna=()=>$$('#warna button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===warna));
+const warnaSah=()=>{const ok=$$('#warna button').filter(b=>b.dataset.only.split(' ').includes(tema)).map(b=>b.dataset.w);if(ok.length&&!ok.includes(warna))warna=ok[0]};
+const tandaWarna=()=>{warnaSah();$$('#warna button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===warna))};
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const collect=()=>{const k={tema,warna,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
+const collect=()=>{warnaSah();const k={tema,warna,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
  pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
@@ -263,7 +266,7 @@ $('#pvClose').onclick=()=>{$('#pv').classList.remove('on');document.documentElem
 /* page up / down in the card: always works, even where a swipe inside the preview does not */
 for(const b of $$('[data-l]'))b.onclick=()=>{try{frame.contentWindow.postMessage({type:'kad-langkah',d:+b.dataset.l},'*')}catch(_){}};
 $('#warna').onclick=e=>{const b=e.target.closest('button');if(!b)return;warna=b.dataset.w;tandaWarna();upd()};
-$('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));load();save()};
+$('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));tandaWarna();load();save()};
 
 /* ---------- status lines ---------- */
 const status=()=>{const k=collect();$('#slugUrl').textContent=k.slug?`Link: khairiazali-stack.github.io/kad/${k.slug}/`:'';

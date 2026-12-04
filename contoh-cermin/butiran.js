@@ -90,5 +90,6 @@ window.KAD = {
   "kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati"
  ],
  "hashtag": "#KhalilSafiya",
+ "warna": "biru",
  "monogram": "img/monogram.png"
 };
