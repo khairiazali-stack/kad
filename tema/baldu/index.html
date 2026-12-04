@@ -37,11 +37,39 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .logam{background:linear-gradient(180deg,var(--m1) 0%,var(--m2) 38%,var(--m3) 62%,var(--m4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 3px #0009)}
 
 /* ---------- curtain and stars ---------- */
-#tirai{z-index:0;background:var(--tb) center/cover no-repeat}
-#tirai::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 50% at 50% 40%,#ffffff14 0%,#0000 60%),linear-gradient(#0000 55%,#00000059)}
+#tirai{z-index:0;background:var(--tb) var(--tirai) center/cover no-repeat}
+#tirai::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 46% at 50% 42%,#ffffff1a 0%,#0000 55%),radial-gradient(ellipse 90% 70% at 50% 45%,#0000 30%,#000000b3 100%),linear-gradient(#00000059,#00000059)}
 .bt{position:absolute;width:var(--s,8px);aspect-ratio:1;margin:calc(var(--s,8px)/-2);background:radial-gradient(circle,#fff 0%,var(--m2) 50%,#fff0 72%);-webkit-clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:kerdip var(--du,3s) ease-in-out var(--dl,0s) infinite}
 .bt.b{width:3px;margin:-1.5px;border-radius:50%;-webkit-clip-path:none;clip-path:none;background:#fff;box-shadow:0 0 6px 1px #fff9}
 @keyframes kerdip{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* ---------- the closed curtain with the monogram ---------- */
+#langsir{z-index:6;pointer-events:none}
+.md-nm{white-space:nowrap}
+.lh{position:absolute;top:0;bottom:0;width:50.4%;background:var(--tb) var(--tirai) no-repeat;background-size:var(--IW) auto;transition:transform 2.1s cubic-bezier(.65,0,.25,1);will-change:transform;--IW:max(var(--W),calc(100dvh*941/1672))}
+.lh.kiri{left:0;background-position:calc(var(--W)/2 - var(--IW)/2) center;transform-origin:0 50%}
+.lh.kanan{right:0;background-position:calc(var(--W)*.004 - var(--IW)/2) center;transform-origin:100% 50%}
+.lh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 55%,#00000080)}
+.lh.kanan::after{background:linear-gradient(270deg,#0000 55%,#00000080)}
+.lh::before{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--m3),var(--m1),var(--m3));opacity:.85;box-shadow:0 -2px 6px #0008}
+.app.bukaT .lh.kiri{transform:translateX(-96%) scaleX(.5)}
+.app.bukaT .lh.kanan{transform:translateX(96%) scaleX(.5)}
+.med{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;text-align:center;transition:opacity .7s ease;padding-bottom:6%}
+.app.bukaT .med{opacity:0;pointer-events:none}
+.md-taj{font:700 3.8cqw Cinzel,serif;letter-spacing:.34em;padding-left:.34em}
+.lingkar{position:relative;width:52cqw;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 38%,#ffffff1f 0%,#0000 60%),radial-gradient(circle,var(--tb) 0 60%,#000 100%);
+ box-shadow:0 0 0 3px var(--m3),0 0 0 7px var(--tb),0 0 0 9px var(--m2),0 0 0 10px var(--m3),0 14px 30px #000c,inset 0 0 30px #000a}
+.lingkar::before{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid var(--m2);opacity:.55}
+.lingkar::after{content:"✦";position:absolute;top:-6.5%;left:50%;transform:translateX(-50%);font-size:6cqw;color:var(--m1);text-shadow:0 0 8px #fff8}
+.md-mono{display:flex;align-items:center;justify-content:center;font:700 19cqw/1 "Cinzel Decorative",Cinzel,serif}
+.md-mono i{font:400 9cqw "Cinzel Decorative",Cinzel,serif;margin:0 .5cqw;font-style:normal}
+.md-mono img{width:70%;height:auto;display:block}
+.md-nm{font:700 6.4cqw/1.2 "Cinzel Decorative",Cinzel,serif;margin-top:2cqw}
+.md-dt{font:600 3.4cqw Cinzel,serif;letter-spacing:.24em;color:#ffffffd9;padding-left:.24em}
+#bukaT{margin-top:4cqw;min-height:44px;padding:0 26px;border-radius:999px;border:1px solid var(--m2);background:linear-gradient(180deg,#ffffff24,#ffffff0a);font:700 11px Cinzel,serif;letter-spacing:.26em;cursor:pointer;box-shadow:0 6px 18px #0008;pointer-events:auto;animation:denyut 2.6s ease-in-out 1.5s infinite}
+#bukaT span{background:linear-gradient(180deg,var(--m1),var(--m2) 45%,var(--m4));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.app.bukaT #bukaT{pointer-events:none}
 
 /* ---------- the mirror ---------- */
 #cermin{z-index:2;pointer-events:none}
@@ -231,6 +259,11 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
   <div class="fit"><div class="bg2"><i><img id="bImg2" alt=""></i></div><div class="bg1"><i><img id="bImg1" alt=""></i></div></div>
  </section>
 
+ <section class="scene" id="langsir" aria-label="Muka depan">
+  <div class="lh kiri"></div><div class="lh kanan"></div>
+  <div class="fit"><div class="med" id="med"></div></div>
+ </section>
+
  <section class="scene" id="ui">
   <button id="ulang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>Ulang intro</button>
   <button class="tutup" id="tutup" type="button" aria-label="Tutup kad"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>Tutup</button>
@@ -308,7 +341,7 @@ let setKini='';
 const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'sapphire';if(w===setKini)return;setKini=w;const S=SET[w],M=LOGAM[S.logam],r=document.documentElement.style;
  r.setProperty('--ink',S.ink);r.setProperty('--acc',S.acc);r.setProperty('--gold',S.acc);r.setProperty('--rose',S.acc);r.setProperty('--tb',S.tb);
  ['--m1','--m2','--m3','--m4'].forEach((k,i)=>r.setProperty(k,M[i]));
- $('#tirai').style.backgroundImage=`url(img/tirai/${w}.webp)`;$('#cBingkai').src=`img/cermin/${S.logam}.webp`;
+ r.setProperty('--tirai',`url(img/tirai/${w}.webp)`);$('#cBingkai').src=`img/cermin/${S.logam}.webp`;
  $('#bImg1').src=$('#bImg2').src=`img/bunga/${S.bunga}.webp`;
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',S.tb)};
 /* ---------- pages ---------- */
@@ -358,6 +391,8 @@ const fitMir=()=>{const mc=$('#mNama');if(!mc||!mc.clientHeight)return;let k=1;m
  for(let n=0;n<20&&(mc.scrollHeight>mc.clientHeight+1||[...mc.querySelectorAll('.m-nm')].some(e=>e.scrollWidth>mc.clientWidth+1))&&k>.5;n++){k-=.04;mc.style.fontSize=(base*k)+'px'}};
 const app=$('#app');
 const coverText=()=>{$('#cfit').querySelectorAll('[data-split]').forEach(e=>{delete e.dataset.split});
+ $('#med').innerHTML=`<div class="md-taj logam">${esc(V.tajuk.toUpperCase())}</div><div class="lingkar"><div class="md-mono logam">${K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`${ini(V.p1)}<i>&amp;</i>${ini(V.p2)}`}</div></div><div class="md-nm logam">${esc(V.p1)} &amp; ${esc(V.p2)}</div><div class="md-dt">${esc(V.hari.toUpperCase())} · ${esc(V.tarikhTitik)}</div><button id="bukaT" type="button"><span>Buka</span></button>`;
+ $('#bukaT').onclick=bukaTirai;requestAnimationFrame(()=>fitMed());
  $('#cTaj').textContent=V.tajuk;
  $('#mNama').innerHTML=`<div class="m-nm" data-t>${esc(V.p1)}</div><div class="m-dan">&amp;</div><div class="m-nm" data-t>${esc(V.p2)}</div><div class="m-dt" data-t>${esc(V.hari.toUpperCase())} | ${esc(V.tarikhTitik)}</div>${K.hashtag?`<div class="m-tag" data-t>${esc(K.hashtag)}</div>`:''}`;
  requestAnimationFrame(fitMir)};
@@ -374,6 +409,7 @@ const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}
  if(K.muzik&&!bgm.src.endsWith(K.muzik))bgm.src=K.muzik;
  wire();show(cur,true);requestAnimationFrame(fitAll);putCredit();
  if(app.classList.contains('c3')&&!app.classList.contains('laman'))play($('#cfit'),.2)};
+const fitMed=()=>{const e=$('.md-nm');if(!e)return;e.style.fontSize='';const w=$('#med').clientWidth*.92;if(e.scrollWidth>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth)+'px'};
 /* ---------- countdown ---------- */
 const tick=()=>{if(!$('#cdD'))return;const d=Math.max(0,START-Date.now())/1000;[['D',d/86400],['H',d%86400/3600],['M',d%3600/60],['S',d%60]].forEach(([k,v])=>$('#cd'+k).textContent=Math.floor(v))};
 setInterval(tick,1000);
@@ -410,6 +446,7 @@ let wT=0;pgEl.addEventListener('wheel',e=>{const box=$$('.pg')[cur]?.querySelect
 /* ---------- the intro: bouquets grow, the mirror mists then clears ---------- */
 let T=[];const at=(ms,fn)=>T.push(setTimeout(fn,still?0:ms));const stopT=()=>{T.forEach(clearTimeout);T=[]};
 const ST=['b1','c1','c2','c3','c4','buka','laman','masuk','tutupan','ayat'];
+const bukaTirai=()=>{if(app.classList.contains('bukaT'))return;startM();app.classList.add('bukaT');setTimeout(intro,still?0:700)};
 const intro=()=>{stopT();app.classList.remove(...ST);void app.offsetWidth;
  at(400,()=>app.classList.add('b1'));
  at(1500,()=>app.classList.add('c1'));
@@ -421,11 +458,12 @@ const buka=()=>{if(!app.classList.contains('c4')||app.classList.contains('buka')
  at(650,()=>{app.classList.add('laman','masuk');fitAll();setTimeout(()=>play($$('.pg')[0],.2),900)})};
 $('#buka').onclick=buka;$('#mirBtn').onclick=buka;
 /* closing: the arch slides away, the mirror shows the verse, then the names return */
+/* closing: the arch slides away, the mirror shows the verse, then the curtain closes over the monogram */
 const tutup=()=>{stopT();app.classList.remove('laman','buka','masuk');app.classList.add('tutupan','ayat');
- at(6800,()=>{app.classList.remove('ayat')});
- at(7800,()=>{app.classList.remove('tutupan');app.classList.add('c4');play($('#cfit'),.1)})};
+ at(5200,()=>app.classList.remove('bukaT'));
+ at(7600,()=>{app.classList.remove(...ST);cur=0})};
 $('#tutup').onclick=tutup;const closeCover=tutup;
-$('#ulang').onclick=()=>{intro()};
+$('#ulang').onclick=()=>{stopT();app.classList.remove(...ST,'bukaT');setTimeout(bukaTirai,1900)};
 
 /* ---------- stars ---------- */
 if(!still){const b=$('#bintang'),r=(a,c)=>a+Math.random()*(c-a);
@@ -462,11 +500,10 @@ const putCredit=()=>{const C=window.KREDIT;const host=$('#p-doa .c');if(!C||!C.t
 
 
 /* ---------- start ---------- */
-addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();app.classList.add('b1','c1','c2','c3','c4','buka','laman','masuk');app.classList.remove('tutupan','ayat');show(cur,true);fitAll()}}});
+addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();app.classList.add('bukaT','b1','c1','c2','c3','c4','buka','laman','masuk');app.classList.remove('tutupan','ayat');show(cur,true);fitAll()}}});
 paint(window.KAD||{});
-intro();
-addEventListener('resize',()=>{fitAll();fitMir()});
-document.fonts&&document.fonts.ready.then(()=>{fitAll();fitMir()});
+addEventListener('resize',()=>{fitAll();fitMir();fitMed()});
+document.fonts&&document.fonts.ready.then(()=>{fitAll();fitMir();fitMed()});
 }
 </script>
 </body>

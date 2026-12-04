@@ -5,12 +5,12 @@ window.KAD = {
  "tajuk": "Walimatulurus",
  "pengantin": [
   {
-   "p": "Nasser",
-   "n": "Muhammad Nasser"
+   "p": "Nizam",
+   "n": "Muhammad Nizam"
   },
   {
-   "p": "Alia",
-   "n": "Nur Alia"
+   "p": "Farisha",
+   "n": "Nur Farisha"
   }
  ],
  "ibubapa": [
@@ -70,7 +70,7 @@ window.KAD = {
  "sumbangan": {
   "bank": "Maybank",
   "akaun": "1642 0098 1123",
-  "nama": "Nur Alia binti Hassan",
+  "nama": "Nur Farisha binti Hassan",
   "qr": "img/qr.png"
  },
  "hubungi": [
@@ -89,7 +89,7 @@ window.KAD = {
   "Dengan penuh kesyukuran ke hadrat Ilahi,",
   "kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati"
  ],
- "hashtag": "#NasserAlia",
+ "hashtag": "#NizamFarisha",
  "warna": "sapphire",
  "monogram": ""
 };

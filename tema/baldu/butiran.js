@@ -4,8 +4,8 @@ window.KAD = {
   warna: "sapphire",
   tajuk: "Walimatulurus",
   pengantin: [
-    { p: "Nasser", n: "Muhammad Nasser" },
-    { p: "Alia", n: "Nur Alia" }
+    { p: "Nizam", n: "Muhammad Nizam" },
+    { p: "Farisha", n: "Nur Farisha" }
   ],
   ibubapa: ["Kamal bin Ahmad & Rosnah binti Ali"],
   jemput: "Dengan penuh rasa kesyukuran ke hadrat Allah SWT, kami dengan segala hormatnya menjemput Dato'/Datin/Tuan/Puan/Encik/Cik ke majlis perkahwinan anakanda kami",
@@ -24,8 +24,8 @@ window.KAD = {
     ["4.00 PM", "Majlis bersurai"]
   ],
   rsvp: { wa: "012-345 6789", borang: "" },
-  sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Alia binti Kamal", qr: "img/qr-contoh.png" },
+  sumbangan: { bank: "Maybank", akaun: "1234 5678 9012", nama: "Nur Farisha binti Kamal", qr: "img/qr-contoh.png" },
   hubungi: [["Kamal", "Bapa pengantin perempuan", "012-345 6789"], ["Zulkifli", "Bapa pengantin lelaki", "013-456 7890"]],
-  hashtag: "#NasserAlia",
+  hashtag: "#NizamFarisha",
   muzik: "audio/lagu.mp3"
 };
