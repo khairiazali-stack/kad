@@ -47,24 +47,13 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 
 /* ---------- tied-back drapes framing the stage ---------- */
 #drape{z-index:1;pointer-events:none}
-.dr{position:absolute;inset:0;background:var(--drape) center/116% 100% no-repeat;opacity:0;transition:opacity 1.2s ease,transform 1.9s cubic-bezier(.2,.7,.2,1);will-change:transform,opacity;filter:drop-shadow(0 0 14px #000c)}
-.dr.kiri{-webkit-clip-path:inset(0 50% 0 0);clip-path:inset(0 50% 0 0);transform:translateX(18%)}
-.dr.kanan{-webkit-clip-path:inset(0 0 0 50%);clip-path:inset(0 0 0 50%);transform:translateX(-18%)}
-.app.bukaT .dr{opacity:1;transform:none;transition:opacity 1.4s ease .55s,transform 2s cubic-bezier(.2,.7,.2,1) .45s}
+#trc{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* ---------- the closed curtain with the monogram ---------- */
 #langsir{z-index:6;pointer-events:none}
 .md-nm{white-space:nowrap}
-.lh{position:absolute;top:0;bottom:0;width:50.4%;background:var(--tb) var(--tirai) no-repeat;background-size:var(--IW) auto;transition:transform 2.1s cubic-bezier(.65,0,.25,1);will-change:transform;--IW:max(var(--W),calc(100dvh*941/1672))}
-.lh.kiri{left:0;background-position:calc(var(--W)/2 - var(--IW)/2) center;transform-origin:0 50%}
-.lh.kanan{right:0;background-position:calc(var(--W)*.004 - var(--IW)/2) center;transform-origin:100% 50%}
-.lh::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 55%,#00000080)}
-.lh.kanan::after{background:linear-gradient(270deg,#0000 55%,#00000080)}
-.lh::before{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--m3),var(--m1),var(--m3));opacity:.85;box-shadow:0 -2px 6px #0008}
-.app.bukaT .lh.kiri{transform:translateX(-96%) scaleX(.5)}
-.app.bukaT .lh.kanan{transform:translateX(96%) scaleX(.5)}
-.med{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;text-align:center;transition:opacity .7s ease;padding-bottom:6%}
-.app.bukaT .med{opacity:0;pointer-events:none}
+.med{position:absolute;inset:0;background:radial-gradient(ellipse 62% 40% at 50% 45%,#000000a6 0%,#00000059 45%,#0000 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqw;text-align:center;transition:opacity .9s ease 1.5s;padding-bottom:6%}
+.app.bukaT .med{opacity:0;pointer-events:none;transition:opacity .6s ease}
 .md-taj{font:700 3.8cqw Cinzel,serif;letter-spacing:.34em;padding-left:.34em}
 .lingkar{position:relative;width:52cqw;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
  background:radial-gradient(circle at 50% 38%,#ffffff1f 0%,#0000 60%),radial-gradient(circle,var(--tb) 0 60%,#000 100%);
@@ -249,7 +238,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <div class="app" id="app">
  <section class="scene" id="tirai" aria-hidden="true"><div id="bintang"></div></section>
- <section class="scene" id="drape" aria-hidden="true"><div class="dr kiri"></div><div class="dr kanan"></div></section>
+ <section class="scene" id="drape" aria-hidden="true"><canvas id="trc"></canvas></section>
 
  <section class="scene" id="cermin" aria-label="Muka depan">
   <div class="fit" id="cfit">
@@ -270,7 +259,6 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
  </section>
 
  <section class="scene" id="langsir" aria-label="Muka depan">
-  <div class="lh kiri"></div><div class="lh kanan"></div>
   <div class="fit"><div class="med" id="med"></div></div>
  </section>
 
@@ -348,10 +336,40 @@ const SET={
  teal:{bunga:'teal',logam:'emas',ink:'#103539',acc:'#1c6a70',tb:'#021012'},
  mocha:{bunga:'mocha',logam:'emas',ink:'#3a2417',acc:'#74452a',tb:'#120604'}};
 let setKini='';
+/* ---------- the velvet drapes: closed across the stage, then gathered into their tiebacks ---------- */
+const trc=$('#trc'),tx=trc.getContext('2d'),TRC={},TR={d:null,t:0,from:0,to:0,st:0,dur:1,raf:0};
+const trEdges=img=>{const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;
+ const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);const d=g.getImageData(0,0,w,h).data,L=new Float32Array(h),R=new Float32Array(h),m=w>>1;
+ for(let y=0;y<h;y++){const o=y*w;let l=0,r=w;
+  for(let x=m-1;x>=0;x--)if(d[(o+x)*4+3]>110){l=x+1;break}
+  for(let x=m;x<w;x++)if(d[(o+x)*4+3]>110){r=x;break}
+  L[y]=Math.max(l,2);R[y]=Math.min(r,w-2)}
+ const sm=A=>{const B=new Float32Array(h),k=10;for(let y=0;y<h;y++){let a=0,n=0;for(let q=Math.max(0,y-k);q<=Math.min(h-1,y+k);q++){a+=A[q];n++}B[y]=a/n}return B};
+ return{img,w,h,L:sm(L),R:sm(R)}};
+const trWarna=w=>{if(TRC[w]){TR.d=TRC[w];trDraw();return}const im=new Image();im.decoding='async';
+ im.onload=()=>{TRC[w]=trEdges(im);if(setKini===w){TR.d=TRC[w];trDraw()}};im.src=`img/drape/${w}.webp`};
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function trDraw(){const D=TR.d,W=trc.clientWidth,H=trc.clientHeight;if(!W||!H)return;const dpr=Math.min(2,devicePixelRatio||1);
+ if(trc.width!==Math.round(W*dpr)||trc.height!==Math.round(H*dpr)){trc.width=Math.round(W*dpr);trc.height=Math.round(H*dpr)}
+ tx.setTransform(dpr,0,0,dpr,0,0);tx.clearRect(0,0,W,H);if(!D)return;
+ const e=ease(TR.t),sx=1.16*W/D.w,ox=-.08*W,sy=H/D.h,K=.4,st=2,sB=smooth(.42,.96,e),mid=W/2;
+ for(let y=0;y<H;y+=st){const r=Math.min(D.h-1,Math.floor((y+st/2)/sy)),sh=st/sy,
+  xl=mid+1+(ox+D.L[r]*sx-mid-1)*e,xr=mid-1+(ox+D.R[r]*sx-mid+1)*e;
+  if(sB<1){const ra=Math.min(D.h-1,Math.floor(r*K)),sa=sh*K;tx.globalAlpha=1;
+   tx.drawImage(D.img,0,ra,D.L[ra],sa,ox,y,xl-ox,st+.5);tx.drawImage(D.img,D.R[ra],ra,D.w-D.R[ra],sa,xr,y,ox+D.w*sx-xr,st+.5)}
+  if(sB>0){tx.globalAlpha=sB;tx.drawImage(D.img,0,r,D.L[r],sh,ox,y,xl-ox,st+.5);tx.drawImage(D.img,D.R[r],r,D.w-D.R[r],sh,xr,y,ox+D.w*sx-xr,st+.5)}}
+ tx.globalAlpha=1;const c=1-e;
+ if(c>0){const g=tx.createLinearGradient(mid-W*.22,0,mid+W*.22,0);g.addColorStop(0,'#0000');g.addColorStop(.5,`rgba(0,0,0,${.5*c})`);g.addColorStop(1,'#0000');tx.fillStyle=g;tx.fillRect(0,0,W,H)}}
+const trTo=(to,instant)=>{cancelAnimationFrame(TR.raf);if(instant||still){TR.t=to;trDraw();return}
+ TR.from=TR.t;TR.to=to;TR.st=performance.now();TR.dur=(to>TR.from?2600:2200)*Math.abs(to-TR.from)||1;
+ const f=n=>{const k=Math.min(1,(n-TR.st)/TR.dur);TR.t=TR.from+(TR.to-TR.from)*k;trDraw();if(k<1)TR.raf=requestAnimationFrame(f)};TR.raf=requestAnimationFrame(f)};
+new MutationObserver(()=>{const o=document.getElementById('app').classList.contains('bukaT');if(o!==(TR.to===1))trTo(o?1:0)}).observe(document.getElementById('app'),{attributes:true,attributeFilter:['class']});
+addEventListener('resize',trDraw);
+
 const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'sapphire';if(w===setKini)return;setKini=w;const S=SET[w],M=LOGAM[S.logam],r=document.documentElement.style;
  r.setProperty('--ink',S.ink);r.setProperty('--acc',S.acc);r.setProperty('--gold',S.acc);r.setProperty('--rose',S.acc);r.setProperty('--tb',S.tb);
  ['--m1','--m2','--m3','--m4'].forEach((k,i)=>r.setProperty(k,M[i]));
- r.setProperty('--tirai',`url(img/tirai/${w}.webp)`);r.setProperty('--drape',`url(img/drape/${w}.webp)`);$('#cBingkai').src=`img/cermin/${S.logam}.webp`;
+ r.setProperty('--tirai',`url(img/tirai/${w}.webp)`);trWarna(w);$('#cBingkai').src=`img/cermin/${S.logam}.webp`;
  $('#bImg1').src=$('#bImg2').src=`img/bunga/${S.bunga}.webp`;
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',S.tb)};
 /* ---------- pages ---------- */
@@ -456,7 +474,7 @@ let wT=0;pgEl.addEventListener('wheel',e=>{const box=$$('.pg')[cur]?.querySelect
 /* ---------- the intro: bouquets grow, the mirror mists then clears ---------- */
 let T=[];const at=(ms,fn)=>T.push(setTimeout(fn,still?0:ms));const stopT=()=>{T.forEach(clearTimeout);T=[]};
 const ST=['b1','c1','c2','c3','c4','buka','laman','masuk','tutupan','ayat'];
-const bukaTirai=()=>{if(app.classList.contains('bukaT'))return;startM();app.classList.add('bukaT');setTimeout(intro,still?0:700)};
+const bukaTirai=()=>{if(app.classList.contains('bukaT'))return;startM();app.classList.add('bukaT');setTimeout(intro,still?0:1300)};
 const intro=()=>{stopT();app.classList.remove(...ST);void app.offsetWidth;
  at(400,()=>app.classList.add('b1'));
  at(1500,()=>app.classList.add('c1'));
@@ -470,10 +488,11 @@ $('#buka').onclick=buka;$('#mirBtn').onclick=buka;
 /* closing: the arch slides away, the mirror shows the verse, then the names return */
 /* closing: the arch slides away, the mirror shows the verse, then the curtain closes over the monogram */
 const tutup=()=>{stopT();app.classList.remove('laman','buka','masuk');app.classList.add('tutupan','ayat');
- at(5200,()=>app.classList.remove('bukaT'));
- at(7600,()=>{app.classList.remove(...ST);cur=0})};
+ at(5000,()=>app.classList.remove(...ST));
+ at(5500,()=>app.classList.remove('bukaT'));
+ at(7900,()=>{cur=0})};
 $('#tutup').onclick=tutup;const closeCover=tutup;
-$('#ulang').onclick=()=>{stopT();app.classList.remove(...ST,'bukaT');setTimeout(bukaTirai,1900)};
+$('#ulang').onclick=()=>{stopT();app.classList.remove(...ST,'bukaT');setTimeout(bukaTirai,2400)};
 
 /* ---------- stars ---------- */
 if(!still){const b=$('#bintang'),r=(a,c)=>a+Math.random()*(c-a);
@@ -510,7 +529,7 @@ const putCredit=()=>{const C=window.KREDIT;const host=$('#p-doa .c');if(!C||!C.t
 
 
 /* ---------- start ---------- */
-addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();app.classList.add('bukaT','b1','c1','c2','c3','c4','buka','laman','masuk');app.classList.remove('tutupan','ayat');show(cur,true);fitAll()}}});
+addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();app.classList.add('bukaT','b1','c1','c2','c3','c4','buka','laman','masuk');trTo(1,true);app.classList.remove('tutupan','ayat');show(cur,true);fitAll()}}});
 paint(window.KAD||{});
 addEventListener('resize',()=>{fitAll();fitMir();fitMed()});
 document.fonts&&document.fonts.ready.then(()=>{fitAll();fitMir();fitMed()});
