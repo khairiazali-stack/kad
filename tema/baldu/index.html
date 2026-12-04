@@ -231,22 +231,6 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 @keyframes goyang{from{rotate:-1.2deg}to{rotate:1.2deg}}
 .app.laman .bg1{transform:translate(10cqw,6%) scale(.74)}
 .app.laman .bg2{transform:translate(-12cqw,10%) scale(.62)}
-.bg3,.bg4,.bg5{position:absolute;will-change:transform;transition:transform 1.3s cubic-bezier(.5,0,.25,1),opacity 1s ease}
-.bg3{width:84cqw;left:8cqw;bottom:-9%;transform-origin:50% 100%}
-.bg4{width:46cqw;left:-17cqw;top:51%;transform-origin:20% 50%}
-.bg5{width:46cqw;right:-17cqw;top:51%;transform-origin:50% 50%}
-.bg3 img,.bg4 img,.bg5 img{width:100%;display:block;transform:scale(0);opacity:0;transition:transform 1.8s cubic-bezier(.2,1.1,.3,1),opacity 1s ease;filter:drop-shadow(0 8px 12px #0009)}
-.bg3 img{transform-origin:50% 95%;filter:drop-shadow(0 8px 12px #0009) brightness(.9)}
-.bg4 img{transform-origin:15% 55%;rotate:28deg}
-.bg5 img{transform-origin:15% 55%;rotate:28deg}
-.bg5{scale:-1 1}
-.app.b1 .bg3 img{transform:scale(1);opacity:1;transition-delay:.6s}
-.app.b1 .bg4 img,.app.b1 .bg5 img{transform:scale(1);opacity:1;transition-delay:.9s}
-.bg3>i,.bg4>i,.bg5>i{display:block;animation:goyang 7s ease-in-out infinite alternate}
-.bg4>i{animation-delay:-2s}.bg5>i{animation-delay:-5s}
-.app.laman .bg3{transform:translateY(40%) scale(.8);opacity:0}
-.app.laman .bg4{transform:translate(-15cqw,-6%) scale(.7)}
-.app.laman .bg5{transform:translate(-15cqw,-6%) scale(.7)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.lb{opacity:1}.ch{-webkit-text-fill-color:currentColor}}
 </style>
 </head>
@@ -271,7 +255,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
  <section class="scene" id="pages" aria-label="Butiran jemputan"><div class="panel" id="panel"></div></section>
 
  <section class="scene" id="bunga" aria-hidden="true">
-  <div class="fit"><div class="bg4"><i><img class="bImg" alt=""></i></div><div class="bg5"><i><img class="bImg" alt=""></i></div><div class="bg3"><i><img class="bImg" alt=""></i></div><div class="bg2"><i><img id="bImg2" alt=""></i></div><div class="bg1"><i><img id="bImg1" alt=""></i></div></div>
+  <div class="fit"><div class="bg2"><i><img id="bImg2" alt=""></i></div><div class="bg1"><i><img id="bImg1" alt=""></i></div></div>
  </section>
 
  <section class="scene" id="langsir" aria-label="Muka depan">
@@ -386,7 +370,7 @@ const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'sapphire';if(w===setKini)retur
  r.setProperty('--ink',S.ink);r.setProperty('--acc',S.acc);r.setProperty('--gold',S.acc);r.setProperty('--rose',S.acc);r.setProperty('--tb',S.tb);
  ['--m1','--m2','--m3','--m4'].forEach((k,i)=>r.setProperty(k,M[i]));
  r.setProperty('--tirai',`url(img/tirai/${w}.webp)`);trWarna(w);$('#cBingkai').src=`img/cermin/${S.logam}.webp`;
- $('#bImg1').src=$('#bImg2').src=`img/bunga/${S.bunga}.webp`;document.querySelectorAll('.bImg').forEach(e=>e.src=`img/bunga/${S.bunga}.webp`);
+ $('#bImg1').src=$('#bImg2').src=`img/bunga/${S.bunga}.webp`;
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',S.tb)};
 /* ---------- pages ---------- */
 const page=(id,inner,ov)=>`<section class="pg${ov?' ov':''}" id="p-${id}" data-id="${id}"><div class="in"><div class="c">${inner}</div></div></section>`;
