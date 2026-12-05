@@ -55,7 +55,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #atas::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 0%,#0000 48%,#0006 100%),radial-gradient(ellipse 70% 50% at 50% 70%,#0003,#0000);pointer-events:none}
 .ka{position:absolute;left:50%;top:5%;width:45cqw;transform:translate(-50%,0);transition:transform 2.6s cubic-bezier(.15,.65,.25,1);z-index:2}
 .ka i{display:block;animation:lenggang 5s ease-in-out infinite alternate;filter:drop-shadow(0 -1.5cqw 2cqw #0009)}
-.ka img{width:100%;display:block;transform:rotate(180deg)}
+.ka img{width:100%;display:block}
+.ka.putar img{transform:rotate(180deg)}
 @keyframes lenggang{0%{transform:translateX(-1.1cqw) rotate(-.5deg)}100%{transform:translateX(1.1cqw) rotate(.5deg)}}
 .app.jalan .ka{transform:translate(-50%,140cqh);transition:transform 1.7s cubic-bezier(.6,0,.85,.4)}
 .app.bawah .ka{transform:translate(-50%,-115cqh)}
@@ -84,16 +85,16 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .aw{position:absolute;left:0;opacity:.96;animation:awan var(--du) linear var(--dl) infinite;will-change:transform;pointer-events:none}
 .aw img{width:100%;display:block}
 @keyframes awan{from{transform:translate3d(calc(var(--W)*1.1),0,0)}to{transform:translate3d(-110%,0,0)}}
-.ks{position:absolute;left:-2%;width:104%;bottom:calc(max(19.4%,var(--W)*.3447) - var(--W)*.2412);aspect-ratio:2115/654;transform:translate3d(calc(var(--W)*1.1),0,0);will-change:transform}
+.ks{position:absolute;left:-2%;width:104%;bottom:calc(max(19.4%,var(--W)*.3447) - var(--W)*var(--kb,.2412));aspect-ratio:var(--ar,2115/654);transform:translate3d(calc(var(--W)*1.1),0,0);will-change:transform}
 .app.tiba .ks{transform:none;transition:transform 2.9s cubic-bezier(.2,.62,.3,1)}
 .app.tiba.pergi .ks{transform:translate3d(calc(var(--W)*-1.1),0,0);transition:transform 2.3s cubic-bezier(.55,0,.8,.45)}
 .ks::before{content:"";position:absolute;left:3%;right:2%;bottom:-3.5%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#000a 0%,#0005 45%,#0000 72%);filter:blur(2px)}
 .ks i>img{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.rd{position:absolute;width:16.076%;aspect-ratio:1;top:48.01%;transform:rotate(754deg)}
-.rd.d{left:10.59%}.rd.b{left:70.78%}
+.rd{position:absolute;aspect-ratio:1;transform:rotate(var(--r0,754deg))}
+.rd.d{left:10.59%;top:48.01%;width:16.076%}.rd.b{left:70.78%;top:48.01%;width:16.076%}
 .rd img{width:100%;height:100%;display:block}
 .app.tiba .rd{transform:rotate(0deg);transition:transform 2.9s cubic-bezier(.2,.62,.3,1)}
-.app.tiba.pergi .rd{transform:rotate(-754deg);transition:transform 2.3s cubic-bezier(.55,0,.8,.45)}
+.app.tiba.pergi .rd{transform:rotate(calc(var(--r0,754deg)*-1));transition:transform 2.3s cubic-bezier(.55,0,.8,.45)}
 .ks i{position:absolute;inset:0;display:block;animation:getar .18s linear infinite;animation-play-state:paused}
 .app.gerak .ks i{animation-play-state:running}
 @keyframes getar{50%{transform:translateY(-.6px)}}
@@ -238,7 +239,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
  <section class="scene" id="atas" aria-label="Muka depan">
   <div class="jl" aria-hidden="true"></div>
   <div class="fit" id="afit">
-   <div class="ka" aria-hidden="true"><i><img src="img/kereta-atas.webp" alt=""></i></div>
+   <div class="ka putar" id="kaA" aria-hidden="true"><i><img id="kaImg" src="img/kereta-atas.webp" alt=""></i></div>
    <div class="ctaj" id="cTaj"></div>
    <div class="cnm" id="cNama"></div>
    <button id="kaBtn" type="button" aria-label="Buka jemputan"></button>
@@ -251,7 +252,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
   <div class="aw" style="top:5%;width:62%;--du:95s;--dl:-30s" aria-hidden="true"><img src="img/awan1.webp" alt=""></div>
   <div class="aw" style="top:24%;width:44%;--du:120s;--dl:-85s" aria-hidden="true"><img src="img/awan2.webp" alt=""></div>
   <div class="aw" style="top:40%;width:34%;--du:80s;--dl:-12s;opacity:.85" aria-hidden="true"><img src="img/awan3.webp" alt=""></div>
-  <div class="ks" aria-hidden="true"><i><span class="rd d"><img src="img/roda.webp" alt=""></span><span class="rd b"><img src="img/roda.webp" alt=""></span><img src="img/kereta-sisi.webp" alt=""></i></div>
+  <div class="ks" id="ks" aria-hidden="true"><i><span class="rd d"><img class="rdImg" src="img/roda.webp" alt=""></span><span class="rd b"><img class="rdImg" src="img/roda.webp" alt=""></span><img id="ksImg" src="img/kereta-sisi.webp" alt=""></i></div>
   <div class="fit" id="sfit">
    <div class="sk skNama" id="sNama"></div>
    <div class="sk skAyat"><div class="a-ar ar" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</div><div class="a-tr">“Dan di antara tanda-tanda kekuasaan-Nya, Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</div><div class="a-rj">Surah ar-Rum · 30:21</div></div>
@@ -370,6 +371,14 @@ const fitAll=()=>$$('.pg').forEach(fitPage);
 // keep one-line names inside their width
 const fitLn=(sel,frac)=>$$(sel).forEach(e=>{e.style.fontSize='';const w=e.parentElement.clientWidth*frac;if(e.scrollWidth>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth)+'px'});
 const fitNm=()=>{fitLn('.c-nm',.98);fitLn('.s-nm',.98)};
+/* ---------- the car: five choices, each with its top view, side view and own wheels ---------- */
+const KERETA={"klasik":{"a":"img/kereta-atas.webp","s":"img/kereta-sisi.webp","r":"img/roda.webp","p":1,"w":2115,"h":654,"rd":[[394,484,170],[1667,483,170]]},"myvi":{"a":"img/k/myvi/atas.webp","s":"img/k/myvi/sisi.webp","r":"img/k/myvi/roda.webp","p":0,"w":1759,"h":709,"rd":[[337.0,558.0,152.0],[1507.0,558.0,152.0]]},"s70":{"a":"img/k/s70/atas.webp","s":"img/k/s70/sisi.webp","r":"img/k/s70/roda.webp","p":0,"w":2046,"h":667,"rd":[[413.0,509.0,150.0],[1627.0,510.0,150.0]]},"vellfire":{"a":"img/k/vellfire/atas.webp","s":"img/k/vellfire/sisi.webp","r":"img/k/vellfire/roda.webp","p":0,"w":1957,"h":717,"rd":[[376.0,568.0,148.0],[1579.0,568.0,148.0]]},"civic":{"a":"img/k/civic/atas.webp","s":"img/k/civic/sisi.webp","r":"img/k/civic/roda.webp","p":0,"w":2081,"h":669,"rd":[[419.0,511.0,160.0],[1668.0,511.0,160.0]]}};
+let keretaKini='';
+const pasangKereta=()=>{const n=KERETA[K.kereta]?K.kereta:'klasik';if(n===keretaKini)return;keretaKini=n;const c=KERETA[n],ks=$('#ks');
+ $('#kaImg').src=c.a;$('#kaA').classList.toggle('putar',!!c.p);$('#kaA').style.width=c.p?'':'52cqw';$('#ksImg').src=c.s;$$('.rdImg').forEach(e=>e.src=c.r);
+ ks.style.setProperty('--ar',`${c.w}/${c.h}`);ks.style.setProperty('--kb',(1.04*c.h/c.w*.75).toFixed(4));
+ const r=(c.rd[0][2]+c.rd[1][2])/2;ks.style.setProperty('--r0',(1.1*c.w/(1.04*r)*180/Math.PI).toFixed(0)+'deg');
+ $$('.rd').forEach((e,i)=>{const[x,y,rr]=c.rd[i];e.style.left=((x-rr)/c.w*100).toFixed(3)+'%';e.style.top=((y-rr)/c.h*100).toFixed(3)+'%';e.style.width=(2*rr/c.w*100).toFixed(3)+'%'})};
 const app=$('#app');
 const coverText=()=>{['#afit','#sfit'].forEach(s=>$(s).querySelectorAll('[data-split]').forEach(e=>{delete e.dataset.split}));
  $('#cTaj').textContent=V.tajuk;
@@ -377,7 +386,7 @@ const coverText=()=>{['#afit','#sfit'].forEach(s=>$(s).querySelectorAll('[data-s
  $('#sNama').innerHTML=`<div class="s-bis ar" lang="ar" data-t>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div><div class="s-sal" data-t>Assalamualaikum &amp; Salam Sejahtera</div><div class="s-taj" data-t>${esc(V.tajuk)}</div><div class="s-nm" data-t>${esc(V.p1)} <span class="s-dan">&amp;</span> ${esc(V.p2)}</div><div class="s-dt" data-t>${esc(V.hari.toUpperCase())} · ${esc(V.tarikhTitik)}</div>${K.hashtag?`<div class="s-tag" data-t>${esc(K.hashtag)}</div>`:''}`;
  requestAnimationFrame(fitNm)};
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
- coverText();
+ pasangKereta();coverText();
  const keep=order[cur];$$('.pg').forEach(p=>p.remove());$('#panel').insertAdjacentHTML('beforeend',build());order=$$('.pg').map(p=>p.dataset.id);cur=Math.max(0,order.indexOf(keep));
  $('#navSum').hidden=!order.includes('sumbangan');
  $('#dots').innerHTML=order.map(()=>'<i></i>').join('');

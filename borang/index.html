@@ -96,7 +96,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
    <button type="button" data-t="cermin" aria-pressed="false">Cermin Kayangan<small>8 pilihan warna · leret reben, dewan &amp; cermin emas</small></button>
    <button type="button" data-t="senja" aria-pressed="false">Taman Senja<small>pintu jati, pelamin bohemian &amp; hutan berkabus</small></button>
    <button type="button" data-t="baldu" aria-pressed="false">Baldu Kasih<small>langsir baldu, cermin &amp; 8 pilihan warna</small></button>
-   <button type="button" data-t="kembara" aria-pressed="false">Kembara Kasih<small>kereta klasik, jalan berbunga &amp; teres tasik</small></button>
+   <button type="button" data-t="kembara" aria-pressed="false">Kembara Kasih<small>5 pilihan kereta · jalan berbunga &amp; teres tasik</small></button>
   </div>
   <div class="sw" data-only="pintu"><span>Animasi walkway di awal</span><input type="checkbox" id="walkway" checked></div>
   <div class="sw" data-only="pintu skrol"><span>Latar statik (butiran bergerak dalam bingkai)</span><input type="checkbox" id="latar" checked></div>
@@ -107,6 +107,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.35}
    
     <button type="button" data-only="cermin" data-w="biru" style="--c:#bfd7ea">Baby Blue</button><button type="button" data-only="cermin" data-w="putih" style="--c:#f4f2ec">Pure White</button><button type="button" data-only="cermin" data-w="blush" style="--c:#f3cdd1">Blush Pink</button><button type="button" data-only="cermin" data-w="kelabu" style="--c:#d8dadf">Light Grey</button><button type="button" data-only="cermin" data-w="lavender" style="--c:#d6d1e8">Lavender Grey</button><button type="button" data-only="cermin" data-w="champagne" style="--c:#ead6b9">Champagne Beige</button><button type="button" data-only="cermin" data-w="sage" style="--c:#c7d4bb">Sage Green</button><button type="button" data-only="cermin" data-w="mauve" style="--c:#d8b1bb">Dusty Mauve</button>
    </div></div>
+  <div class="warnaW" data-only="kembara"><label>Kereta</label>
+   <div class="sws" id="kereta"><button type="button" data-k="klasik" style="--c:#1a1a1a">Klasik</button><button type="button" data-k="myvi" style="--c:#f2c200">Myvi</button><button type="button" data-k="s70" style="--c:#1f2f6b">S70</button><button type="button" data-k="vellfire" style="--c:#f1f1f1">Vellfire</button><button type="button" data-k="civic" style="--c:#fbfbfb">Civic</button></div></div>
  </fieldset>
 
  <fieldset><legend>Pengantin</legend>
@@ -215,11 +217,12 @@ for(const id of ['atc','hub'])$('#'+id).addEventListener('click',e=>{if(e.target
 
 /* ---------- collect / fill ---------- */
 const v=id=>$('#'+id).value.trim();
-let tema='pintu',warna='sapphire';
+let tema='pintu',warna='sapphire',kereta='klasik';
+const tandaKereta=()=>$$('#kereta button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kereta));
 const warnaSah=()=>{const ok=$$('#warna button').filter(b=>b.dataset.only.split(' ').includes(tema)).map(b=>b.dataset.w);if(ok.length&&!ok.includes(warna))warna=ok[0]};
 const tandaWarna=()=>{warnaSah();$$('#warna button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===warna))};
 const slugify=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const collect=()=>{warnaSah();const k={tema,warna,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
+const collect=()=>{warnaSah();const k={tema,warna,kereta,walkway:$('#walkway').checked,latar:$('#latar').checked?'statik':'bingkai',tajuk:v('tajuk')||'Walimatulurus',
  pengantin:[{p:v('p1'),n:$('#n1').value.trim()},{p:v('p2'),n:$('#n2').value.trim()}],
  ibubapa:[v('ib1'),v('ib2')].filter(Boolean),jemput:$('#jemput').value.trim(),doa:$('#doa').value.trim(),
  tarikh:v('tarikh'),mula:v('mula'),tamat:v('tamat'),tempat:{nama:v('tnama'),alamat:$('#talamat').value.trim(),nota:v('tnota')},temaWarna:v('twarna'),hashtag:v('hashtag'),
@@ -231,7 +234,7 @@ const collect=()=>{warnaSah();const k={tema,warna,walkway:$('#walkway').checked,
  monogram:img.monogram?'img/monogram.png':'',
  pembuka:[v('pb1')||'Dengan penuh kesyukuran ke hadrat Ilahi,',v('pb2')||'kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati'],
  slug:v('slug')||slugify(`${v('p1')}-${v('p2')}`)};return k};
-const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';warna=k.warna||'sapphire';tandaWarna();
+const fill=k=>{k={...DEF,...k};tema=k.tema||'pintu';warna=k.warna||'sapphire';tandaWarna();kereta=k.kereta||'klasik';tandaKereta();
  $('#walkway').checked=k.walkway!==false;$('#latar').checked=k.latar!=='bingkai';
  const set=(id,val)=>{$('#'+id).value=val||''};
  set('p1',k.pengantin?.[0]?.p);set('p2',k.pengantin?.[1]?.p);set('n1',k.pengantin?.[0]?.n);set('n2',k.pengantin?.[1]?.n);
@@ -266,6 +269,7 @@ $('#pvOpen').onclick=()=>{$('#pv').classList.add('on');document.documentElement.
 $('#pvClose').onclick=()=>{$('#pv').classList.remove('on');document.documentElement.classList.remove('pvOn')};
 /* page up / down in the card: always works, even where a swipe inside the preview does not */
 for(const b of $$('[data-l]'))b.onclick=()=>{try{frame.contentWindow.postMessage({type:'kad-langkah',d:+b.dataset.l},'*')}catch(_){}};
+$('#kereta').onclick=e=>{const b=e.target.closest('button');if(!b)return;kereta=b.dataset.k;tandaKereta();upd()};
 $('#warna').onclick=e=>{const b=e.target.closest('button');if(!b)return;warna=b.dataset.w;tandaWarna();upd()};
 $('#tema').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tema=b.dataset.t;for(const x of $$('#tema button'))x.setAttribute('aria-pressed',x===b);$$('[data-only]').forEach(x=>x.hidden=!x.dataset.only.split(' ').includes(tema));tandaWarna();load();save()};
 
