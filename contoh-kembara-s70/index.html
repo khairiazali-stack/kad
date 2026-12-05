@@ -51,8 +51,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 
 /* ---------- 1 · the road seen from above ---------- */
 #atas{z-index:0;opacity:0;transition:opacity .9s ease;--th:calc(var(--W)*1.45*1452/941)}
-.jl{position:absolute;left:50%;width:calc(var(--W)*1.45);top:calc(var(--th)*-1);height:calc(100% + var(--th)*2);background:url(img/jalan.webp) center top/100% auto repeat-y;transform:translate3d(-50%,0,0);animation:pandu 2.8s linear infinite;will-change:transform}
-@keyframes pandu{to{transform:translate3d(-50%,calc(var(--th)*-1),0)}}
+#jlc{position:absolute;inset:0;width:100%;height:100%;display:block}
 #atas::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 0%,#0000 48%,#0006 100%),radial-gradient(ellipse 70% 50% at 50% 70%,#0003,#0000);pointer-events:none}
 .ka{position:absolute;left:50%;top:5%;width:45cqw;transform:translate(-50%,0);transition:transform 2.6s cubic-bezier(.15,.65,.25,1);z-index:2}
 .ka i{display:block;animation:lenggang 5s ease-in-out infinite alternate;filter:drop-shadow(0 -1.5cqw 2cqw #0009)}
@@ -238,7 +237,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <div class="app" id="app">
  <section class="scene" id="atas" aria-label="Muka depan">
-  <div class="jl" aria-hidden="true"></div>
+  <canvas id="jlc" aria-hidden="true"></canvas>
   <div class="fit" id="afit">
    <div class="ka putar" id="kaA" aria-hidden="true"><i><img id="kaImg" alt=""></i></div>
    <div class="ctaj" id="cTaj"></div>
@@ -380,6 +379,16 @@ const pasangKereta=()=>{const n=KERETA[K.kereta]?K.kereta:'klasik';if(n===kereta
  ks.style.setProperty('--ar',`${c.w}/${c.h}`);ks.style.setProperty('--kb',(.75*c.h/c.w*.75).toFixed(4));
  const r=(c.rd[0][2]+c.rd[1][2])/2;ks.style.setProperty('--r0',(1.0*c.w/(.75*r)*180/Math.PI).toFixed(0)+'deg');
  $$('.rd').forEach((e,i)=>{const[x,y,rr]=c.rd[i];e.style.left=((x-rr)/c.w*100).toFixed(3)+'%';e.style.top=((y-rr)/c.h*100).toFixed(3)+'%';e.style.width=(2*rr/c.w*100).toFixed(3)+'%'})};
+/* ---------- the road: drawn on a canvas each frame (one small layer, no gaps when it loops) ---------- */
+const jlc=$('#jlc'),jx=jlc.getContext('2d'),jimg=new Image();jimg.src='img/jalan.webp';let jT0=0,jRaf=0;
+const lukisJalan=t=>{jRaf=requestAnimationFrame(lukisJalan);const a=document.getElementById('app');
+ if(a.classList.contains('tasik')&&!a.classList.contains('tutupan'))return;
+ const W=jlc.clientWidth,H=jlc.clientHeight;if(!W||!H||!jimg.naturalWidth)return;const d=Math.min(2,devicePixelRatio||1);
+ if(jlc.width!==Math.round(W*d)||jlc.height!==Math.round(H*d)){jlc.width=Math.round(W*d);jlc.height=Math.round(H*d)}
+ jx.setTransform(d,0,0,d,0,0);const TW=W*1.45,TH=TW*jimg.naturalHeight/jimg.naturalWidth,x0=(W-TW)/2;
+ if(!jT0)jT0=t;let y=-(((t-jT0)/2800*TH)%TH);if(still)y=0;
+ for(;y<H;y+=TH)jx.drawImage(jimg,x0,Math.floor(y),TW,Math.ceil(TH)+1)};
+jRaf=requestAnimationFrame(lukisJalan);
 const app=$('#app');
 const coverText=()=>{['#afit','#sfit'].forEach(s=>$(s).querySelectorAll('[data-split]').forEach(e=>{delete e.dataset.split}));
  $('#cTaj').textContent=V.tajuk;
