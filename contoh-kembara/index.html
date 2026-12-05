@@ -84,16 +84,16 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .aw{position:absolute;left:0;opacity:.96;animation:awan var(--du) linear var(--dl) infinite;will-change:transform;pointer-events:none}
 .aw img{width:100%;display:block}
 @keyframes awan{from{transform:translate3d(calc(var(--W)*1.1),0,0)}to{transform:translate3d(-110%,0,0)}}
-.ks{position:absolute;left:-9%;width:118%;bottom:4.5%;aspect-ratio:2115/654;transform:translate3d(calc(var(--W)*1.2),0,0);will-change:transform}
+.ks{position:absolute;left:-2%;width:104%;bottom:calc(max(19.4%,var(--W)*.3447) - var(--W)*.2412);aspect-ratio:2115/654;transform:translate3d(calc(var(--W)*1.1),0,0);will-change:transform}
 .app.tiba .ks{transform:none;transition:transform 2.9s cubic-bezier(.2,.62,.3,1)}
-.app.tiba.pergi .ks{transform:translate3d(calc(var(--W)*-1.15),0,0);transition:transform 2.3s cubic-bezier(.55,0,.8,.45)}
+.app.tiba.pergi .ks{transform:translate3d(calc(var(--W)*-1.1),0,0);transition:transform 2.3s cubic-bezier(.55,0,.8,.45)}
 .ks::before{content:"";position:absolute;left:3%;right:2%;bottom:-3.5%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#000a 0%,#0005 45%,#0000 72%);filter:blur(2px)}
 .ks i>img{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-.rd{position:absolute;width:16.076%;aspect-ratio:1;top:48.01%;transform:rotate(725deg)}
+.rd{position:absolute;width:16.076%;aspect-ratio:1;top:48.01%;transform:rotate(754deg)}
 .rd.d{left:10.59%}.rd.b{left:70.78%}
 .rd img{width:100%;height:100%;display:block}
 .app.tiba .rd{transform:rotate(0deg);transition:transform 2.9s cubic-bezier(.2,.62,.3,1)}
-.app.tiba.pergi .rd{transform:rotate(-695deg);transition:transform 2.3s cubic-bezier(.55,0,.8,.45)}
+.app.tiba.pergi .rd{transform:rotate(-754deg);transition:transform 2.3s cubic-bezier(.55,0,.8,.45)}
 .ks i{position:absolute;inset:0;display:block;animation:getar .18s linear infinite;animation-play-state:paused}
 .app.gerak .ks i{animation-play-state:running}
 @keyframes getar{50%{transform:translateY(-.6px)}}
