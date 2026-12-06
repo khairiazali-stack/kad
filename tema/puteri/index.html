@@ -62,8 +62,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .mk{position:absolute;left:12%;right:12%;top:14%;bottom:24%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3cqw;text-align:center;opacity:0;transition:opacity .9s ease,filter .9s ease}
 .app.muka .mk{opacity:1}
 .app.laman .mk,.app.tukar .mk{opacity:0;filter:blur(4px);transition:opacity .6s ease,filter .6s ease}
-.m-mono{height:21cqw;display:flex;align-items:center;justify-content:center;margin-bottom:1.5cqw}
-.m-mono img{height:100%;width:auto;display:block}
+.m-mono{height:21cqw;--mh:30cqw;display:flex;align-items:center;justify-content:center;margin-bottom:1.5cqw}
+.m-mono img{height:var(--mh);width:auto;display:block;margin:-4cqw 0 -1cqw;filter:drop-shadow(0 4px 8px #0002)}
 .m-mono span{font:400 21cqw/1 Italianno,cursive;color:var(--ink);letter-spacing:-.1em;padding-right:.1em}
 .m-taj{font:500 3.9cqw Cinzel,serif;letter-spacing:.18em;padding-left:.18em;color:var(--ink)}
 .m-nm{font:400 17.5cqw/1 Italianno,cursive;color:var(--ink);white-space:nowrap}
@@ -81,7 +81,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .m0{position:absolute;left:8%;right:8%;top:33%;text-align:center;color:var(--ink);opacity:0;transition:opacity 1.4s ease .2s}
 .app.sedia .m0{opacity:1}
 .m0 b{display:block;font:400 25cqw/1 Italianno,cursive;letter-spacing:-.06em;padding-right:.06em}
-.m0 b img{height:24cqw;width:auto}
+.m0 b img{height:46cqw;width:auto;display:block;margin:0 auto;filter:drop-shadow(0 6px 12px #0002)}
 .m0 small{display:block;font:600 3.4cqw Cinzel,serif;letter-spacing:.34em;padding-left:.34em;margin-top:4cqw}
 #bukaP{top:66cqh}
 .app.sedia:not(.buka) #bukaP{opacity:1;pointer-events:auto;animation:denyut 2.6s ease-in-out 1.2s infinite}
