@@ -49,7 +49,21 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 
 
 /* ---------- the cream wall ---------- */
-#dinding{z-index:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,color-mix(in srgb,var(--wall) 70%,#fff),var(--wall) 60%,color-mix(in srgb,var(--wall) 88%,#6b4a30) 100%)}
+#dinding{z-index:0;background:var(--wall)}
+/* damask wallpaper in the set's colour, half-drop repeat */
+#dinding .dm{position:absolute;inset:-2%;background:color-mix(in srgb,var(--acc) 21%,transparent);
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22170%22 viewBox=%220 0 120 170%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cg id=%22h%22%3E%3Cpath d=%22M60 14C50 30 47 44 60 58%22/%3E%3Cpath d=%22M60 58C40 50 24 60 26 78C28 94 46 96 48 84C49 76 40 74 38 80%22/%3E%3Cpath d=%22M60 66C46 70 40 84 46 96C52 108 60 104 60 104%22/%3E%3Cpath d=%22M60 104C44 104 30 114 32 128C34 140 48 140 50 130%22/%3E%3Cpath d=%22M60 112C52 122 52 138 60 150%22/%3E%3Cpath d=%22M38 80C30 70 18 72 14 82%22/%3E%3Cpath d=%22M26 78C16 66 6 70 4 80%22/%3E%3Ccircle cx=%2260%22 cy=%2210%22 r=%222.4%22 fill=%22%23000%22/%3E%3Cpath d=%22M0 0L6 6M0 170L6 164%22/%3E%3C/g%3E%3Cuse href=%22%23h%22 transform=%22translate(120 0) scale(-1 1)%22/%3E%3Cpath d=%22M60 58C66 66 66 78 60 86C54 78 54 66 60 58Z%22/%3E%3Ccircle cx=%220%22 cy=%2285%22 r=%223%22/%3E%3Ccircle cx=%22120%22 cy=%2285%22 r=%223%22/%3E%3Cpath d=%22M0 79L6 85L0 91M120 79L114 85L120 91%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22170%22 viewBox=%220 0 120 170%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cg id=%22h%22%3E%3Cpath d=%22M60 14C50 30 47 44 60 58%22/%3E%3Cpath d=%22M60 58C40 50 24 60 26 78C28 94 46 96 48 84C49 76 40 74 38 80%22/%3E%3Cpath d=%22M60 66C46 70 40 84 46 96C52 108 60 104 60 104%22/%3E%3Cpath d=%22M60 104C44 104 30 114 32 128C34 140 48 140 50 130%22/%3E%3Cpath d=%22M60 112C52 122 52 138 60 150%22/%3E%3Cpath d=%22M38 80C30 70 18 72 14 82%22/%3E%3Cpath d=%22M26 78C16 66 6 70 4 80%22/%3E%3Ccircle cx=%2260%22 cy=%2210%22 r=%222.4%22 fill=%22%23000%22/%3E%3Cpath d=%22M0 0L6 6M0 170L6 164%22/%3E%3C/g%3E%3Cuse href=%22%23h%22 transform=%22translate(120 0) scale(-1 1)%22/%3E%3Cpath d=%22M60 58C66 66 66 78 60 86C54 78 54 66 60 58Z%22/%3E%3Ccircle cx=%220%22 cy=%2285%22 r=%223%22/%3E%3Ccircle cx=%22120%22 cy=%2285%22 r=%223%22/%3E%3Cpath d=%22M0 79L6 85L0 91M120 79L114 85L120 91%22/%3E%3C/g%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22170%22 viewBox=%220 0 120 170%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cg id=%22h%22%3E%3Cpath d=%22M60 14C50 30 47 44 60 58%22/%3E%3Cpath d=%22M60 58C40 50 24 60 26 78C28 94 46 96 48 84C49 76 40 74 38 80%22/%3E%3Cpath d=%22M60 66C46 70 40 84 46 96C52 108 60 104 60 104%22/%3E%3Cpath d=%22M60 104C44 104 30 114 32 128C34 140 48 140 50 130%22/%3E%3Cpath d=%22M60 112C52 122 52 138 60 150%22/%3E%3Cpath d=%22M38 80C30 70 18 72 14 82%22/%3E%3Cpath d=%22M26 78C16 66 6 70 4 80%22/%3E%3Ccircle cx=%2260%22 cy=%2210%22 r=%222.4%22 fill=%22%23000%22/%3E%3Cpath d=%22M0 0L6 6M0 170L6 164%22/%3E%3C/g%3E%3Cuse href=%22%23h%22 transform=%22translate(120 0) scale(-1 1)%22/%3E%3Cpath d=%22M60 58C66 66 66 78 60 86C54 78 54 66 60 58Z%22/%3E%3Ccircle cx=%220%22 cy=%2285%22 r=%223%22/%3E%3Ccircle cx=%22120%22 cy=%2285%22 r=%223%22/%3E%3Cpath d=%22M0 79L6 85L0 91M120 79L114 85L120 91%22/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22170%22 viewBox=%220 0 120 170%22%3E%3Cg fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cg id=%22h%22%3E%3Cpath d=%22M60 14C50 30 47 44 60 58%22/%3E%3Cpath d=%22M60 58C40 50 24 60 26 78C28 94 46 96 48 84C49 76 40 74 38 80%22/%3E%3Cpath d=%22M60 66C46 70 40 84 46 96C52 108 60 104 60 104%22/%3E%3Cpath d=%22M60 104C44 104 30 114 32 128C34 140 48 140 50 130%22/%3E%3Cpath d=%22M60 112C52 122 52 138 60 150%22/%3E%3Cpath d=%22M38 80C30 70 18 72 14 82%22/%3E%3Cpath d=%22M26 78C16 66 6 70 4 80%22/%3E%3Ccircle cx=%2260%22 cy=%2210%22 r=%222.4%22 fill=%22%23000%22/%3E%3Cpath d=%22M0 0L6 6M0 170L6 164%22/%3E%3C/g%3E%3Cuse href=%22%23h%22 transform=%22translate(120 0) scale(-1 1)%22/%3E%3Cpath d=%22M60 58C66 66 66 78 60 86C54 78 54 66 60 58Z%22/%3E%3Ccircle cx=%220%22 cy=%2285%22 r=%223%22/%3E%3Ccircle cx=%22120%22 cy=%2285%22 r=%223%22/%3E%3Cpath d=%22M0 79L6 85L0 91M120 79L114 85L120 91%22/%3E%3C/g%3E%3C/svg%3E");
+ -webkit-mask-size:var(--dw) calc(var(--dw)*170/120);mask-size:var(--dw) calc(var(--dw)*170/120);
+ -webkit-mask-position:0 0,calc(var(--dw)/2) calc(var(--dw)*85/120);mask-position:0 0,calc(var(--dw)/2) calc(var(--dw)*85/120);--dw:calc(var(--W)*.27)}
+#dinding .vg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 44%,#ffffff59 0%,#ffffff00 55%,#3a241433 120%)}
+/* drifting golden bokeh */
+#kilau{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.bk{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffbea 0%,#f6dc95e6 30%,#e2b558aa 55%,#d9a84a00 72%);box-shadow:0 0 calc(var(--s)*.6) #f3d38a66;filter:blur(var(--bl));opacity:0;animation:bokeh var(--du) ease-in-out var(--dl) infinite}
+@keyframes bokeh{0%,100%{opacity:0;transform:translate3d(0,0,0) scale(.7)}25%{opacity:var(--o)}50%{opacity:calc(var(--o)*.5)}75%{opacity:var(--o)}100%{transform:translate3d(var(--dx),-18vh,0) scale(1.1)}}
+/* a soft light that glides across the gilded frame */
+.sinar{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--bingkai) center/100% 100% no-repeat;mask:var(--bingkai) center/100% 100% no-repeat;overflow:hidden}
+.sinar::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#0000 42%,#fff4d066 48%,#ffffffb3 50%,#fff4d066 52%,#0000 58%);transform:translateX(-70%);animation:sinar 9s cubic-bezier(.45,0,.3,1) 2s infinite;mix-blend-mode:soft-light}
+@keyframes sinar{0%{transform:translateX(-70%)}35%,100%{transform:translateX(70%)}}
 
 /* ---------- the stage: the frame painting at its own shape, centred; the camera moves it ---------- */
 .st{position:absolute;left:50%;top:50%;width:min(100%,calc(100dvh*941/1672));aspect-ratio:941/1672;translate:-50% -50%;container-type:size;
@@ -225,11 +239,12 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 <body>
 <audio id="bgm" src="audio/lagu.mp3" loop preload="auto"></audio>
 <div class="app" id="app">
- <section class="scene" id="dinding" aria-hidden="true"></section>
+ <section class="scene" id="dinding" aria-hidden="true"><div class="dm"></div><div class="vg"></div></section>
+ <div id="kilau" aria-hidden="true"></div>
  <div class="taj" id="taj">Raikan Cinta</div>
  <section class="scene" id="pentas">
   <div class="st" id="st">
-   <div class="fr" aria-hidden="true"></div>
+   <div class="fr" aria-hidden="true"></div><div class="sinar" aria-hidden="true"></div>
    <div class="ov" id="ov">
     <div class="mono" id="mono" aria-hidden="true"></div>
     <div class="mk" id="mk"></div>
@@ -439,8 +454,9 @@ const tutup=lagi=>{stopT();clearTimeout(tukarT);app.classList.remove('laman','ma
 $('#tutup').onclick=()=>tutup(false);const closeCover=()=>tutup(false);
 $('#ulang').onclick=()=>tutup(true);
 
-/* ---------- petals drifting down in the set's colour ---------- */
+/* ---------- petals drifting down in the set's colour; golden bokeh rising ---------- */
 if(!still){const b=$('#kelopak'),r=(a,c)=>a+Math.random()*(c-a);
+ for(let i=0;i<16;i++)$('#kilau').insertAdjacentHTML('beforeend',`<i class="bk" style="--x:${r(-5,95).toFixed(1)}%;--y:${r(10,100).toFixed(1)}%;--s:${r(8,26).toFixed(0)}px;--bl:${r(0,2.5).toFixed(1)}px;--o:${r(.35,.85).toFixed(2)};--du:${r(9,16).toFixed(1)}s;--dl:${(-r(0,16)).toFixed(1)}s;--dx:${r(-30,30).toFixed(0)}px"></i>`);
  for(let i=0;i<11;i++)b.insertAdjacentHTML('beforeend',`<i class="kl" style="--x:${r(0,95).toFixed(1)}%;--s:${r(8,14).toFixed(0)}px;--du:${r(10,16).toFixed(1)}s;--dl:${(-r(0,16)).toFixed(1)}s;--dx:${r(-60,60).toFixed(0)}px"></i>`)}
 
 /* ---------- interactive bits inside pages ---------- */
