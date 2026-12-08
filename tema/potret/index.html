@@ -44,7 +44,8 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
  -webkit-mask-position:0 0,calc(var(--dw)/2) calc(var(--dw)*85/120);mask-position:0 0,calc(var(--dw)/2) calc(var(--dw)*85/120);--dw:calc(var(--W)*.27)}
 #dinding .vg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 44%,#ffffff59 0%,#ffffff00 55%,#3a241433 120%)}
 /* drifting golden bokeh */
-#kilau{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+#kilau{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;transition:opacity 1s ease}
+.app.laman:not(.pgdoa) #kilau{opacity:.35}
 .bk{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffbea 0%,#f6dc95e6 30%,#e2b558aa 55%,#d9a84a00 72%);box-shadow:0 0 calc(var(--s)*.6) #f3d38a66;filter:blur(var(--bl));opacity:0;animation:bokeh var(--du) ease-in-out var(--dl) infinite}
 @keyframes bokeh{0%,100%{opacity:0;transform:translate3d(0,0,0) scale(.7)}25%{opacity:var(--o)}50%{opacity:calc(var(--o)*.5)}75%{opacity:var(--o)}100%{transform:translate3d(var(--dx),-18vh,0) scale(1.1)}}
 /* a soft light that glides across the gilded frame */
@@ -52,14 +53,24 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .sinar::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#0000 42%,#fff4d066 48%,#ffffffb3 50%,#fff4d066 52%,#0000 58%);transform:translateX(-70%);animation:sinar 9s cubic-bezier(.45,0,.3,1) 2s infinite;mix-blend-mode:soft-light}
 @keyframes sinar{0%{transform:translateX(-70%)}35%,100%{transform:translateX(70%)}}
 
-/* ---------- the stage: the frame painting at its own shape, centred; the camera moves it ---------- */
-.st{position:absolute;left:50%;top:50%;width:min(100%,calc(100dvh*941/1672));aspect-ratio:941/1672;translate:-50% -50%;container-type:size;
- transform-origin:48.8% 45%;transform:scale(var(--z,1)) translateY(var(--zy,0));transition:transform 2.6s cubic-bezier(.55,.05,.2,1);will-change:transform}
-.app:not(.buka) .st{--z:1.6;--zy:2cqh}
-.app.buka .st{--z:1;--zy:-3.5cqh}
-.app.laman .st{--z:1.24;--zy:-1.5cqh}
-.app.laman.tukar .st{--z:1.29;transition:transform .7s cubic-bezier(.4,0,.6,1)}
-.app.laman.pgdoa .st{--z:1.12;--zy:-7cqh}
+/* ---------- the room: wall, sprays hanging from the valance, the frame standing on the console table; the camera moves the whole room ---------- */
+#dunia{position:absolute;inset:0;transform-origin:0 0;will-change:transform;transition:transform 2.6s cubic-bezier(.55,.05,.2,1);container-type:size}
+.app.laman.tukar #dunia{transition-duration:.7s;transition-timing-function:cubic-bezier(.4,0,.6,1)}
+.dw{position:absolute;inset:0;background:var(--wall) var(--dinding) center bottom/cover no-repeat}
+.dw::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 45%,#fff0 40%,#3a241426 120%)}
+/* the frame stands on the table top (51.2% of the width above the bottom edge) */
+/* the frame keeps its full-screen layout size (so the sheets fit as before) and is scaled down to stand on the table */
+.st{position:absolute;left:0;top:0;aspect-ratio:941/1672;container-type:size;z-index:2;transform-origin:0 0}
+.meja{position:absolute;left:0;right:0;bottom:0;height:calc(100cqw*737/941);background:url(img/meja.webp) center bottom/100% 100% no-repeat;z-index:3;filter:drop-shadow(0 -2px 6px #3a201422)}
+.api{position:absolute;top:1.2%;width:9%;aspect-ratio:1;margin-left:-4.5%;border-radius:50%;background:radial-gradient(circle,#fff6d0 0%,#ffd98a99 25%,#ffb84a33 50%,#0000 70%);mix-blend-mode:screen;animation:kelip 2.4s ease-in-out infinite alternate}
+.api.k{left:27.1%}.api.n{left:72.8%;animation-delay:-1.1s}
+@keyframes kelip{0%{transform:scale(1);opacity:.85}40%{transform:scale(1.12) translateY(-2%);opacity:1}70%{transform:scale(.95);opacity:.8}100%{transform:scale(1.06);opacity:.95}}
+.tirai{position:absolute;left:-2%;right:-2%;top:-1%;height:calc(104cqw*461/941);background:url(img/tirai.webp) center top/100% 100% no-repeat;z-index:4;transform-origin:50% 0;animation:alun 7s ease-in-out infinite alternate;filter:drop-shadow(0 4px 6px #3a201422)}
+@keyframes alun{0%{transform:skewX(-.8deg) scaleY(1)}50%{transform:skewX(.4deg) scaleY(1.015)}100%{transform:skewX(.9deg) scaleY(.995)}}
+.jb{position:absolute;top:calc(104cqw*461/941*.62);width:30cqw;z-index:1;transform-origin:50% 0;animation:ayun 6s ease-in-out infinite alternate}
+.jb img{width:100%;display:block;transform:rotate(180deg) scaleX(-1);filter:drop-shadow(0 6px 8px #3a201433)}
+.jb.k{left:-7cqw}.jb.n{right:-7cqw;animation-delay:-3s}.jb.n img{transform:rotate(180deg)}
+@keyframes ayun{from{rotate:-2.2deg}to{rotate:2.2deg}}
 .fr{position:absolute;inset:0;background:var(--bingkai) center/100% 100% no-repeat;filter:drop-shadow(0 1.2cqw 2.2cqw #3a201433)}
 .fr i{position:absolute;inset:0;background:var(--bingkai) center/100% 100% no-repeat;animation:napas 7s ease-in-out infinite alternate;opacity:0}
 @keyframes napas{from{transform:scale(1)}to{transform:scale(1.006)}}
@@ -80,10 +91,10 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 .m-nm{font:400 19cqw/.95 Italianno,cursive;color:var(--ink);white-space:nowrap}
 .m-dan{font:400 12cqw/.8 Italianno,cursive;color:var(--ink)}
 .m-dt{font:700 4.3cqw Cinzel,serif;letter-spacing:.12em;padding-left:.12em;color:var(--ink);margin-top:3cqw}
-.taj{position:absolute;left:0;right:0;top:calc(max(14px,env(safe-area-inset-top)) + 4px);text-align:center;font:500 clamp(20px,7.4vw,34px)/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--ink);opacity:0;transform:translateY(-8px);transition:opacity 1s ease,transform 1.2s ease;z-index:4;pointer-events:none}
+.taj{position:absolute;left:0;right:0;top:calc(max(14px,env(safe-area-inset-top)) + 4px);text-align:center;text-shadow:0 0 8px #fff,0 0 3px #fff,0 0 1px #fff;font:600 clamp(20px,7.4vw,34px)/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--ink);opacity:0;transform:translateY(-8px);transition:opacity 1s ease,transform 1.2s ease;z-index:4;pointer-events:none}
 .app.muka:not(.laman) .taj{opacity:1;transform:none}
 /* the couple, rising in below the frame */
-.pas{position:absolute;left:50%;bottom:0;width:min(84%,calc(100dvh*.4));translate:-50% 0;z-index:3;pointer-events:none;opacity:0;transform:translateY(30%);transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease,width 1.2s ease}
+.pas{position:absolute;left:50%;bottom:0;width:min(66%,calc(100dvh*.33));translate:-50% 0;z-index:3;pointer-events:none;opacity:0;transform:translateY(30%);transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease,width 1.2s ease}
 .pas img{width:100%;display:block;-webkit-mask-image:linear-gradient(180deg,#000 72%,#0000 100%);mask-image:linear-gradient(180deg,#000 72%,#0000 100%)}
 .app.muka:not(.laman) .pas{opacity:1;transform:none}
 .app.laman.pgdoa .pas{opacity:1;transform:none;width:min(48%,calc(100dvh*.21));bottom:calc(env(safe-area-inset-bottom) + 104px);transition-delay:.4s}
@@ -96,15 +107,7 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 #bukaJ{bottom:calc(env(safe-area-inset-bottom) + 4.5%)}
 .app.muka.m2:not(.laman) #bukaJ{opacity:1;pointer-events:auto;animation:denyut 2.6s ease-in-out 1s infinite}
 
-/* short, wide screens: pull the frame back a little so the title and the couple have room */
-@media (min-aspect-ratio:1/2){
- .app.buka .st{--z:.84;--zy:4.5cqh}
- .app.buka.laman .st{--z:1.22;--zy:-1.5cqh}
- .app.buka.laman.tukar .st{--z:1.27}
- .pas{width:min(80%,calc(100dvh*.36))}
- .app.buka.laman.pgdoa .st{--z:1.04;--zy:-9cqh}
- .app.laman.pgdoa .pas{width:min(40%,calc(100dvh*.18))}
-}
+@media (min-aspect-ratio:1/2){.app.laman.pgdoa .pas{width:min(40%,calc(100dvh*.18))}}
 /* ---------- falling petals ---------- */
 #kelopak{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
 .app.buka #kelopak{opacity:1}
@@ -230,6 +233,9 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
  <div id="kilau" aria-hidden="true"></div>
  <div class="taj" id="taj">Raikan Cinta</div>
  <section class="scene" id="pentas">
+  <div id="dunia">
+  <div class="dw" aria-hidden="true"></div>
+  <div class="jb k" aria-hidden="true"><img class="jbImg" alt=""></div><div class="jb n" aria-hidden="true"><img class="jbImg" alt=""></div>
   <div class="st" id="st">
    <div class="fr" aria-hidden="true"></div><div class="sinar" aria-hidden="true"></div>
    <div class="ov" id="ov">
@@ -237,6 +243,9 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
     <div class="mk" id="mk"></div>
    </div>
    <div class="panel" id="panel"></div>
+  </div>
+  <div class="meja" aria-hidden="true"><i class="api k"></i><i class="api n"></i></div>
+  <div class="tirai" aria-hidden="true"></div>
   </div>
  </section>
  <div class="pas" id="pas" aria-hidden="true"><img src="img/pasangan.webp" alt=""></div>
@@ -363,7 +372,7 @@ const SET={
 let setKini='';
 const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'burgundy';if(w===setKini)return;setKini=w;const S=SET[w],r=document.documentElement.style;
  r.setProperty('--wall',S.wall);r.setProperty('--ink',S.ink);r.setProperty('--acc',S.acc);r.setProperty('--gold',S.acc);r.setProperty('--rose',S.acc);
- r.setProperty('--p1',S.p[0]);r.setProperty('--p2',S.p[1]);r.setProperty('--bingkai',`url(img/bingkai/${w}.webp)`);
+ r.setProperty('--p1',S.p[0]);r.setProperty('--p2',S.p[1]);r.setProperty('--bingkai',`url(img/bingkai/${w}.webp)`);r.setProperty('--dinding',`url(img/dinding/${w}.webp)`);$$('.jbImg').forEach(e=>e.src=`img/jambak/${w}.webp`);
  document.querySelector('meta[name=theme-color]')?.setAttribute('content',S.wall)};
 const app=$('#app');
 const tkh=()=>{const d=K.tarikh?iso('12:00'):null;if(!d||isNaN(d))return esc(V.tarikhTitik);return `${d.getDate()} ${['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'][d.getMonth()]} ${d.getFullYear()}`};
@@ -424,6 +433,21 @@ let wT=0;pgEl.addEventListener('wheel',e=>{const box=$$('.pg')[cur]?.querySelect
 /* ---------- the story ---------- */
 let T=[];const at=(ms,fn)=>T.push(setTimeout(fn,still?0:ms));const stopT=()=>{T.forEach(clearTimeout);T=[]};
 const lompat=fn=>{app.classList.add('lompat');fn();void app.offsetWidth;requestAnimationFrame(()=>app.classList.remove('lompat'))};
+/* ---------- the camera: frames the oval at each moment of the story ---------- */
+const dunia=$('#dunia'),stEl=$('#st');
+let F={x:0,y:0,w:0,h:0};
+const susun=()=>{const W=app.clientWidth,H=app.clientHeight;if(!W)return;const B=Math.min(W,H*941/1672),BH=B*1672/941;
+ const fh=Math.min(H-.512*W-.135*H,.72*W*1672/941),k=fh/BH,fw=B*k;
+ F={x:(W-fw)/2,y:H-.512*W+fh*.057-fh,w:fw,h:fh};
+ stEl.style.width=B+'px';stEl.style.transform=`translate(${F.x.toFixed(1)}px,${F.y.toFixed(1)}px) scale(${k.toFixed(4)})`};
+const kamera=()=>{susun();const c=app.classList,W=app.clientWidth,H=app.clientHeight,fw=F.w,fh=F.h;if(!fw)return;
+ const B=Math.min(W,H*941/1672),pendek=W/H>=.5;let tw=0,ty=0;
+ if(!c.contains('buka')){tw=1.6*B;ty=.5*H}
+ else if(c.contains('laman')){if(c.contains('pgdoa')){tw=(pendek?1.04:1.12)*B;ty=(pendek?.36:.4)*H}else{tw=(c.contains('tukar')?1.29:pendek?1.22:1.24)*B;ty=.475*H}}
+ if(!tw){dunia.style.transform='none';return}
+ const s=tw/fw,cx=F.x+fw*.488,cy=F.y+fh*.45;
+ dunia.style.transform=`translate(${(W/2-s*cx).toFixed(1)}px,${(ty-s*cy).toFixed(1)}px) scale(${s.toFixed(4)})`};
+new MutationObserver(kamera).observe(app,{attributes:true,attributeFilter:['class']});addEventListener('resize',kamera);
 /* the camera pulls back from the monogram; names are written; the couple rises */
 const bukaKad=()=>{if(app.classList.contains('buka'))return;stopT();startM();app.classList.add('buka');
  at(1500,()=>{app.classList.add('muka');fitNm();play($('#mk'),.1)});
@@ -478,9 +502,9 @@ const putCredit=()=>{const C=window.KREDIT;const host=$('#p-doa .c');if(!C||!C.t
 
 /* ---------- start ---------- */
 addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();lompat(()=>{app.classList.remove('tukar','muka','m2');app.classList.add('sedia','buka','laman','masuk')});show(cur,true);fitAll()}}});
-paint(window.KAD||{});
+paint(window.KAD||{});kamera();
 const muat=a=>Promise.all(a.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;if(i.decode)i.decode().then(r,r)})));
-Promise.race([muat([`img/bingkai/${setKini}.webp`,'img/pasangan.webp']),new Promise(r=>setTimeout(r,5000))]).then(()=>app.classList.add('sedia'));
+Promise.race([muat([`img/bingkai/${setKini}.webp`,`img/dinding/${setKini}.webp`,'img/pasangan.webp']),new Promise(r=>setTimeout(r,5000))]).then(()=>app.classList.add('sedia'));
 addEventListener('resize',()=>{fitAll();fitNm()});
 document.fonts&&document.fonts.ready.then(()=>{fitAll();fitNm()});
 }
