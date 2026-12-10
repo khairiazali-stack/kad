@@ -77,19 +77,13 @@ body{font:16px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--ink);-webkit-
 /* walking towards the frame: smaller and fading as the camera enters */
 .app.laman .pas{opacity:0;transform:translateY(-14%) scale(.62);transition:transform 2.2s cubic-bezier(.4,0,.6,1),opacity 1.6s ease .5s}
 .app.laman.pgdoa .pas{opacity:1;transform:none;width:min(40%,calc(100dvh*.2));bottom:calc(env(safe-area-inset-bottom) + 96px);transition-delay:.4s}
-#nmL,#nmR{font:400 min(19vw,92px)/.85 Italianno,cursive;letter-spacing:0}
-.nmB{position:absolute;color:#fff;text-shadow:0 3px 14px #000c;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .8s ease}
-.nmB .bn{display:block}
-#nmL{left:3%;bottom:24%;z-index:4}
-#nmR{right:3%;bottom:6%;z-index:6;text-align:right}
-.app.pas2:not(.laman) .nmB{opacity:1}
 .btnL{position:absolute;left:50%;transform:translateX(-50%);min-height:46px;padding:0 28px;border-radius:999px;border:1px solid #ffffffb3;background:var(--acc);color:#fff;font:700 11px Cinzel,serif;letter-spacing:.24em;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px #0008;opacity:0;pointer-events:none;transition:opacity .8s ease;z-index:9}
 .btnL:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @keyframes denyut{50%{box-shadow:0 6px 18px #0008,0 0 0 7px #ffffff26}}
 #bukaJ{bottom:calc(env(safe-area-inset-bottom) + 2.5%)}
 .app.muka.m2:not(.laman) #bukaJ{opacity:1;pointer-events:auto;animation:denyut 2.6s ease-in-out 1s infinite}
 
-@media (min-aspect-ratio:1/2){.app.laman.pgdoa .pas{width:min(30%,calc(100dvh*.15))}#nmR{bottom:11%}#nmL{bottom:30%}}
+@media (min-aspect-ratio:1/2){.app.laman.pgdoa .pas{width:min(30%,calc(100dvh*.15))}}
 /* ---------- the closed curtains with the monogram ---------- */
 #langsir{z-index:8;pointer-events:none}
 .lh{position:absolute;top:0;bottom:0;width:50.5%;overflow:hidden;transition:transform 2.2s cubic-bezier(.6,.02,.25,1);will-change:transform}
@@ -247,9 +241,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
   </div>
  </section>
  <div id="sorot" aria-hidden="true"></div>
- <div class="nmB l" id="nmL" aria-hidden="true"></div>
  <div class="pas" id="pas" aria-hidden="true"><img src="img/pasangan.webp" alt=""></div>
- <div class="nmB r" id="nmR" aria-hidden="true"></div>
  <div id="kelopak" aria-hidden="true"></div>
  <section class="scene" id="langsir" aria-label="Pembuka">
   <div class="lh k"><i></i></div><div class="lh n"><i></i></div>
@@ -383,12 +375,10 @@ const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'maroon';if(w===setKini)return;
  r.setProperty('--p1',S.p[0]);r.setProperty('--p2',S.p[1]);r.setProperty('--tirai',`url(img/tirai/${w}.webp)`);r.setProperty('--bingkai',`url(img/bingkai/${S.f}.webp)`);
  $$('.bgImg').forEach(e=>e.src=`img/bunga/${w}.webp`);document.querySelector('meta[name=theme-color]')?.setAttribute('content',S.tc)};
 const app=$('#app');
-const coverText=()=>{$$('#mk [data-split],#nmL [data-split],#nmR [data-split]').forEach(e=>{delete e.dataset.split});
+const coverText=()=>{$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
  const a=esc((V.p1||'')[0]||''),b=esc((V.p2||'')[0]||'');
  $('#med').innerHTML=(K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<b>${a}${b}</b>`)+`<small>${esc(V.tajuk.toUpperCase())}</small>`;
  $('#mk').innerHTML=`<div class="m-taj" data-t>RAIKAN CINTA</div><div class="m-nm" data-t>${esc(V.p1)}</div><div class="m-dan" data-t>&amp;</div><div class="m-nm" data-t>${esc(V.p2)}</div><div class="m-dt" data-t>${esc(V.tarikhTitik)}</div>`;
- const pecah=n=>{const w=(n||'').trim().split(/\s+/);return w.length>1?`<div class="bn" data-t>${esc(w.slice(0,-1).join(' '))}</div><div class="bn" data-t>${esc(w[w.length-1])}</div>`:`<div class="bn" data-t>${esc(n||'')}</div>`};
- const nm=K.pengantin||[];$('#nmL').innerHTML=pecah(nm[0]?.n||V.p1);$('#nmR').innerHTML=pecah(nm[1]?.n||V.p2);
  requestAnimationFrame(fitNm)};
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  pakaiSet();coverText();
@@ -461,7 +451,7 @@ new MutationObserver(kamera).observe(app,{attributes:true,attributeFilter:['clas
 const bukaKad=()=>{if(app.classList.contains('buka'))return;stopT();startM();app.classList.add('buka');
  at(1600,()=>{app.classList.add('muka');fitNm();play($('#mk'),.1)});
  at(3800,()=>app.classList.add('pas1'));
- at(4600,()=>{app.classList.add('pas2');play($('#nmL'),.05);setTimeout(()=>play($('#nmR'),.05),still?0:900)});
+ at(4600,()=>app.classList.add('pas2'));
  at(7000,()=>app.classList.add('m2'))};
 $('#bukaP').onclick=bukaKad;
 /* the couple walks on towards the frame as the camera enters it */
