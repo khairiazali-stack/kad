@@ -485,6 +485,10 @@ const tutup=lagi=>{stopT();clearTimeout(tukarT);
 $('#tutup').onclick=()=>tutup(false);const closeCover=()=>tutup(false);
 $('#ulang').onclick=()=>tutup(true);
 
+/* an engagement gets its own doa */
+const doaTunang=()=>{if(!/tunang|merisik/i.test(V.tajuk||''))return;const p=$('#p-doa [data-t="taip"]');if(!p)return;delete p.dataset.split;
+ p.textContent='Ya Allah, Ya Tuhan kami, berkatilah majlis pertunangan ini. Limpahkanlah rahmat dan barakah-Mu kepada pasangan ini, teguhkanlah hati mereka dan jauhkanlah mereka daripada segala gangguan, hingga ke hari perkahwinan. Amin, Ya Rabbal Alamin.';
+ const v=p.nextElementSibling;if(v&&v.classList.contains('verse')){delete v.dataset.split;v.innerHTML='&ldquo;Dan Allah sebaik-baik perancang.&rdquo;<br>(Surah Ali &lsquo;Imran, ayat 54)'}};
 /* ---------- interactive bits inside pages ---------- */
 let att='Hadir',sending=false;
 const sendForm=d=>{if(!FORM||PREVIEW)return Promise.resolve(false);const vals=[d.n,d.a==='Hadir'?(K.rsvp?.hadir||'Hadir'):(K.rsvp?.tidakHadir||'Tidak Hadir'),d.b,d.t,d.u];
@@ -516,8 +520,8 @@ const putCredit=()=>{const C=window.KREDIT;const host=$('#p-doa .c');if(!C||!C.t
 
 
 /* ---------- start ---------- */
-addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();lompat(()=>{app.classList.remove('tukar','m2');app.classList.add('sedia','pecah','buka','muka','laman','masuk')});show(cur,true);fitAll()}}});
-paint(window.KAD||{});
+addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);doaTunang();if(e.data.lompat==='kad'){stopT();lompat(()=>{app.classList.remove('tukar','m2');app.classList.add('sedia','pecah','buka','muka','laman','masuk')});show(cur,true);fitAll()}}});
+paint(window.KAD||{});doaTunang();
 const muat=a=>Promise.all(a.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;if(i.decode)i.decode().then(r,r)})));
 Promise.race([muat([`img/vtb/${setKini}.webp`,`img/vs/${setKini}.webp`,'img/cop.webp','img/latar.webp','img/tompok.png',`img/c/${setKini}.webp`]),new Promise(r=>setTimeout(r,5000))]).then(()=>app.classList.add('sedia'));
 addEventListener('resize',()=>{fitAll();fitMk()});
