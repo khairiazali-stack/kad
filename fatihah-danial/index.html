@@ -155,6 +155,9 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 #sampul{position:absolute;inset:0;z-index:5;pointer-events:none}
 .app.buka #sampul{visibility:hidden}
 .kp{position:absolute;inset:0}
+/* a single picture can replace the velvet flaps (K.sampul) */
+#sampul.gbr{background:#2a0a10 var(--sampulP) center/cover no-repeat}
+#sampul.gbr .kp{display:none}
 .kp i{position:absolute;inset:0;background-size:cover;background-position:center}
 .kp.sisi i{background-image:var(--vs)}
 .kp.kiri i{clip-path:polygon(0 0,50.5% 50%,0 100%)}
@@ -482,7 +485,7 @@ const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'olive';if(w===setKini)return;s
  r.setProperty('--vtb',`url(img/vtb/${w}.webp)`);r.setProperty('--vs',`url(img/vs/${w}.webp)`);
  $('.bgC').src=`img/c/${w}.webp`;$('.bgDA').src=`img/da/${w}.webp`;$('.bgDB').src=`img/db/${w}.webp`};
 const app=$('#app');
-const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';$('#sampul').classList.toggle('renda',!!K.renda);if(K.renda)$$('.rdI').forEach(e=>e.src=K.renda);$('#lembar').classList.toggle('hias',!!K.hiasan);$('#lembar').classList.toggle('bB',!!K.bingkaiB);$('#lembar').classList.toggle('jalur',!!K.jalur);$('#lembar').classList.toggle('adaBL',!!K.bungaL);if(K.bungaL)$$('.bLI').forEach(e=>e.src=K.bungaL);$('#lembar').classList.toggle('adaMT',!!K.mutiara);if(K.mutiara)$$('.mtI').forEach(e=>e.src=K.mutiara);if(K.jalur)$('#lembar').style.setProperty('--jalur',`url(${K.jalur})`);if(K.bingkaiB)$('.bfImg').src=K.bingkaiB;requestAnimationFrame(susunB);if(K.hiasan)$$('.hsI').forEach(e=>e.src=K.hiasan);const gG=$('#gerbang');gG.classList.toggle('penuh',!!K.mukaPenuh);$('#muka').classList.toggle('penuh',!!K.mukaPenuh);app.classList.toggle('mukaP',!!K.mukaPenuh);if(K.mukaPenuh)gG.style.setProperty('--mukaP',`url(${K.mukaPenuh})`);gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
+const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';$('#sampul').classList.toggle('renda',!!K.renda);if(K.renda)$$('.rdI').forEach(e=>e.src=K.renda);$('#lembar').classList.toggle('hias',!!K.hiasan);$('#lembar').classList.toggle('bB',!!K.bingkaiB);$('#lembar').classList.toggle('jalur',!!K.jalur);$('#lembar').classList.toggle('adaBL',!!K.bungaL);if(K.bungaL)$$('.bLI').forEach(e=>e.src=K.bungaL);$('#lembar').classList.toggle('adaMT',!!K.mutiara);if(K.mutiara)$$('.mtI').forEach(e=>e.src=K.mutiara);if(K.jalur)$('#lembar').style.setProperty('--jalur',`url(${K.jalur})`);if(K.bingkaiB)$('.bfImg').src=K.bingkaiB;requestAnimationFrame(susunB);if(K.hiasan)$$('.hsI').forEach(e=>e.src=K.hiasan);$('#sampul').classList.toggle('gbr',!!K.sampul);if(K.sampul)$('#sampul').style.setProperty('--sampulP',`url(${K.sampul})`);const gG=$('#gerbang');gG.classList.toggle('penuh',!!K.mukaPenuh);$('#muka').classList.toggle('penuh',!!K.mukaPenuh);app.classList.toggle('mukaP',!!K.mukaPenuh);if(K.mukaPenuh)gG.style.setProperty('--mukaP',`url(${K.mukaPenuh})`);gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
  const a=esc((V.p1||'')[0]||''),b=esc((V.p2||'')[0]||'');
  const tunang=/tunang|merisik/i.test(V.tajuk||'');
  const ayat=tunang?['وَٱللَّهُ خَيْرُ ٱلْمَٰكِرِينَ','&ldquo;Dan Allah sebaik-baik perancang&rdquo;','Ali &lsquo;Imran (3:54)']:['وَخَلَقْنَاكُمْ أَزْوَاجًا','&ldquo;Dan Kami ciptakan kamu berpasang-pasangan&rdquo;','An-Naba&rsquo; (78:8)'];

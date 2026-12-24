@@ -64,5 +64,6 @@ window.KAD = {
  "jalur": "img/jalur.webp",
  "bungaL": "img/bunga_lembar.webp",
  "mutiara": "img/mutiara.webp",
- "mukaPenuh": "img/muka.webp"
+ "bingkai": "img/bingkai.webp",
+ "sampul": "img/sampul.webp"
 };
