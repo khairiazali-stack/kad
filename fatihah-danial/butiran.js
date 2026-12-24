@@ -58,11 +58,11 @@ window.KAD = {
   "ucapan",
   "hubungi"
  ],
- "bingkai": "img/bingkai.webp",
  "cop": "img/cop_hati.webp",
  "renda": "img/renda.webp",
  "bingkaiB": "img/bingkai_lembar.webp",
  "jalur": "img/jalur.webp",
  "bungaL": "img/bunga_lembar.webp",
- "mutiara": "img/mutiara.webp"
+ "mutiara": "img/mutiara.webp",
+ "mukaPenuh": "img/muka.webp"
 };
