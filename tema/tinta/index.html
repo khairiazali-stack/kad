@@ -267,6 +267,22 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 #lembar.bB :is(.bujur,.bujurT,.bujurG,.hs){display:none}
 #lembar.bB .qrBox{width:6.4em;max-width:6.4em;padding:.35em;box-sizing:border-box}#lembar.bB .qrBox svg{width:100%;height:auto}#lembar.bB .qrBox b{font-size:.6em}
 #lembar.bB .btns .btn{min-height:36px;padding:0 1em}#lembar.bB .btns .ico{width:36px;min-width:36px}
+/* compact content inside the supplied frame */
+#lembar.bB .c{gap:calc(var(--k,1)*1.1cqw);padding:0}
+#lembar.bB :is(.p,.kecil,.verse,.nmB){line-height:1.28}
+#lembar.bB .h{font-size:1.65em;line-height:1.05}
+#lembar.bB .ar{font-size:1.15em!important;line-height:1.5}
+#lembar.bB .nmS{line-height:1.05;font-size:1.85em;max-width:100%}
+#lembar.bB .blk{margin:0}
+#lembar.bB .qrBox{width:4.8em;max-width:4.8em;padding:.25em;gap:.1em}
+#lembar.bB .btns{gap:.35em}
+#lembar.bB .btn,#lembar.bB .seg button{min-height:28px;font-size:9px;padding:0 .9em}
+#lembar.bB .btns .ico{width:28px;min-width:28px}
+#lembar.bB .cd{gap:.25em;width:78%;margin:0 auto}#lembar.bB .cd div{padding:.15em 0 .05em}#lembar.bB .cd b{font-size:1em}#lembar.bB .cd span{font-size:.55em}
+#lembar.bB .fi{min-height:28px;font-size:16px;line-height:1.1}
+#lembar.bB textarea.fi{min-height:38px;height:38px}
+#lembar.bB form{gap:5px}
+#lembar.bB .tl li{margin:0}
 #lembar.bB .in{left:var(--tx);top:var(--ty);width:var(--tw);height:var(--th);right:auto;bottom:auto;font-size:calc(var(--k,1)*min(3.7cqw,15px))}
 .panel{position:absolute;inset:0}
 .app.laman .pg.on{pointer-events:auto}
@@ -543,12 +559,14 @@ const tinta=(cb,laju)=>{tnT.forEach(clearTimeout);tnT=[];if(still){cb&&cb();retu
 
 /* ---------- lay out a supplied sheet frame between the hanging flowers and the arrows ---------- */
 const susunB=()=>{if(!K.bingkaiB)return;const L=$('#lembar'),W=app.clientWidth,H=app.clientHeight,r=1448/1086;
- const jb=K.jalur?W*498/2172:H*.07,Bm=H-112,half=Math.min(H/2-jb,Bm-H/2)-4;let fw=W*1.12,nat=fw*r,fh=Math.min(2*half/.667*.84,nat*1.15);if(fh<nat*.92)fw=fh/.92/r;
+ const jb=K.jalur?W*498/2172:0,T=K.jalur?jb*.78:H*.07,Bm=H-118,av=2*Math.min(H/2-T,Bm-H/2);let fw=W*1.12,nat=fw*r,fh=Math.min(av,nat*1.22);if(fh<nat*.92)fw=fh/.92/r;
  const fx=(W-fw)/2,fy=H/2-fh/2,px=v=>v.toFixed(1)+'px',set=(k,v)=>L.style.setProperty(k,px(v));
  set('--bx',fx);set('--by',fy);set('--bw',fw);set('--bh',fh);
  set('--ix',fx+fw*.150);set('--iy',fy+fh*.150);set('--iw',fw*.69);set('--ih',fh*.693);
- const cx=fx+fw*.4935,cy=fy+fh*.4958,a=fw*.663/2,b=fh*.667/2,tw=2*a*.72,th=2*b*.8;
- set('--tx',cx-tw/2);set('--ty',cy-th/2);set('--tw',tw);set('--th',th);fitAll()};
+ const cx=fx+fw*.4935,cy=fy+fh*.4958,a=fw*.663/2,b=fh*.667/2,tw=2*a*.74,th=2*b*.82;
+ set('--tx',cx-tw/2);set('--ty',cy-th/2);set('--tw',tw);set('--th',th);fitAll();fitNmB()};
+/* long names must stay inside the narrower lower part of the oval */
+const fitNmB=()=>{if(!K.bingkaiB)return;$$('#lembar .nmS').forEach(e=>{e.style.fontSize='';e.style.whiteSpace='nowrap';const w=e.parentElement.clientWidth*.86;if(w&&e.scrollWidth>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth)+'px'})};
 addEventListener('resize',susunB);
 /* ---------- the story ---------- */
 const bukaKad=()=>{if(app.classList.contains('pecah'))return;stopT();startM();app.classList.add('pecah');
@@ -560,6 +578,7 @@ const bukaJ=()=>{if(!app.classList.contains('m2')||app.classList.contains('laman
  tinta(()=>{cur=0;show(0,true);$$('.pg')[0].classList.remove('on');app.classList.add('laman','masuk');fitAll();
   requestAnimationFrame(()=>{fitAll();$$('.pg')[0].classList.add('on');play($$('.pg')[0],.7)})})};
 $('#bukaJ').onclick=bukaJ;
+addEventListener('click',e=>{if(e.target.closest('#next,#prev,.nav [data-go]'))setTimeout(fitNmB,60)});document.fonts&&document.fonts.ready.then(()=>setTimeout(susunB,50));
 const tutup=lagi=>{stopT();clearTimeout(tukarT);
  tinta(()=>{app.classList.remove('laman','masuk','m2','tukar','pgdoa','muka','buka')});
  at(1700,()=>app.classList.remove('pecah'));
