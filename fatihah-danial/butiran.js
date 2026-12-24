@@ -61,5 +61,5 @@ window.KAD = {
  "bingkai": "img/bingkai.webp",
  "cop": "img/cop_hati.webp",
  "renda": "img/renda.webp",
- "hiasan": "img/hiasan.webp"
+ "bingkaiB": "img/bingkai_lembar.webp"
 };

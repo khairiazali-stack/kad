@@ -229,6 +229,16 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .hs.a{top:calc(env(safe-area-inset-top) + 8.5% - 2.6cqw)}.hs.a img{transform:scaleY(-1)}
 .hs.b{bottom:calc(env(safe-area-inset-bottom) + 18.5% - 3cqw)}
 #lembar.hias .hs{display:block}
+/* a supplied frame for the sheets (K.bingkaiB): the panel colour fills its opening, the text sits in the largest box inside the oval */
+.bfIsi,.bfImg{position:absolute;display:none;pointer-events:none;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh)}
+.bfIsi{left:var(--ix);top:var(--iy);width:var(--iw);height:var(--ih);border-radius:50%;background:radial-gradient(ellipse 62% 55% at 50% 42%,color-mix(in srgb,var(--isi) 86%,#fff),var(--isi) 58%,color-mix(in srgb,var(--isi) 74%,#000));box-shadow:inset 0 0 30px #0007;overflow:hidden}
+.bfIsi::before{content:"";position:absolute;inset:0;background:var(--vtb) center/cover;opacity:.13;mix-blend-mode:screen}
+.bfImg{filter:drop-shadow(0 6px 10px #0005)}
+#lembar.bB .bfIsi,#lembar.bB .bfImg{display:block}
+#lembar.bB :is(.bujur,.bujurT,.bujurG,.hs){display:none}
+#lembar.bB .qrBox{width:6.4em;max-width:6.4em;padding:.35em;box-sizing:border-box}#lembar.bB .qrBox svg{width:100%;height:auto}#lembar.bB .qrBox b{font-size:.6em}
+#lembar.bB .btns .btn{min-height:36px;padding:0 1em}#lembar.bB .btns .ico{width:36px;min-width:36px}
+#lembar.bB .in{left:var(--tx);top:var(--ty);width:var(--tw);height:var(--th);right:auto;bottom:auto;font-size:calc(var(--k,1)*min(3.7cqw,15px))}
 .panel{position:absolute;inset:0}
 .app.laman .pg.on{pointer-events:auto}
 .in{position:absolute;left:16%;right:16%;width:auto;top:calc(env(safe-area-inset-top) + 15%);bottom:calc(env(safe-area-inset-bottom) + 25%);height:auto;display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--k,1)*min(3.9cqw,1.95cqh));text-align:center}
@@ -291,7 +301,7 @@ select.fi option{color:#222;background:#fff}
  <section class="scene" id="lembar">
   <div class="gtB" aria-hidden="true"><img class="bgDB" alt=""></div>
   <div class="gtA" aria-hidden="true"><i><img class="bgDA" alt=""></i></div>
-  <div class="bujur" aria-hidden="true"></div><div class="bujurT" aria-hidden="true"></div>
+  <div class="bfIsi" aria-hidden="true"></div><img class="bfImg" alt="" aria-hidden="true"><div class="bujur" aria-hidden="true"></div><div class="bujurT" aria-hidden="true"></div>
   <div class="bujurG" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="45.6" ry="46.6" stroke-width="1.1"/><ellipse cx="50" cy="50" rx="44.4" ry="45.7" stroke-width=".5"/></svg></div>
   <div class="hs a" aria-hidden="true"><img class="hsI" alt=""></div><div class="hs b" aria-hidden="true"><img class="hsI" alt=""></div>
   <div class="panel" id="panel"></div>
@@ -432,7 +442,7 @@ const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'olive';if(w===setKini)return;s
  r.setProperty('--vtb',`url(img/vtb/${w}.webp)`);r.setProperty('--vs',`url(img/vs/${w}.webp)`);
  $('.bgC').src=`img/c/${w}.webp`;$('.bgDA').src=`img/da/${w}.webp`;$('.bgDB').src=`img/db/${w}.webp`};
 const app=$('#app');
-const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';$('#sampul').classList.toggle('renda',!!K.renda);if(K.renda)$$('.rdI').forEach(e=>e.src=K.renda);$('#lembar').classList.toggle('hias',!!K.hiasan);if(K.hiasan)$$('.hsI').forEach(e=>e.src=K.hiasan);const gG=$('#gerbang');gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
+const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';$('#sampul').classList.toggle('renda',!!K.renda);if(K.renda)$$('.rdI').forEach(e=>e.src=K.renda);$('#lembar').classList.toggle('hias',!!K.hiasan);$('#lembar').classList.toggle('bB',!!K.bingkaiB);if(K.bingkaiB)$('.bfImg').src=K.bingkaiB;requestAnimationFrame(susunB);if(K.hiasan)$$('.hsI').forEach(e=>e.src=K.hiasan);const gG=$('#gerbang');gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
  const a=esc((V.p1||'')[0]||''),b=esc((V.p2||'')[0]||'');
  const tunang=/tunang|merisik/i.test(V.tajuk||'');
  const ayat=tunang?['وَٱللَّهُ خَيْرُ ٱلْمَٰكِرِينَ','&ldquo;Dan Allah sebaik-baik perancang&rdquo;','Ali &lsquo;Imran (3:54)']:['وَخَلَقْنَاكُمْ أَزْوَاجًا','&ldquo;Dan Kami ciptakan kamu berpasang-pasangan&rdquo;','An-Naba&rsquo; (78:8)'];
@@ -501,6 +511,15 @@ const tinta=(cb,laju)=>{tnT.forEach(clearTimeout);tnT=[];if(still){cb&&cb();retu
  tnT.push(setTimeout(()=>{cb&&cb();tn.classList.remove('basah');tn.classList.add('kering')},t1));
  tnT.push(setTimeout(()=>{tn.style.transition='none';tn.className='';void tn.offsetWidth;tn.style.transition=''},t1+1300))};
 
+/* ---------- lay out a supplied sheet frame between the hanging flowers and the arrows ---------- */
+const susunB=()=>{if(!K.bingkaiB)return;const L=$('#lembar'),W=app.clientWidth,H=app.clientHeight,r=1448/1086;
+ const T=H*.07,Bm=H-118,av=Bm-T;let fw=W*1.12,nat=fw*r,fh=Math.min(av,nat*1.22);if(fh<nat*.92)fw=fh/.92/r;
+ const fx=(W-fw)/2,fy=T+(av-fh)/2,px=v=>v.toFixed(1)+'px',set=(k,v)=>L.style.setProperty(k,px(v));
+ set('--bx',fx);set('--by',fy);set('--bw',fw);set('--bh',fh);
+ set('--ix',fx+fw*.150);set('--iy',fy+fh*.150);set('--iw',fw*.69);set('--ih',fh*.693);
+ const cx=fx+fw*.4935,cy=fy+fh*.4958,a=fw*.663/2,b=fh*.667/2,tw=2*a*.74,th=2*b*.76;
+ set('--tx',cx-tw/2);set('--ty',cy-th/2);set('--tw',tw);set('--th',th);fitAll()};
+addEventListener('resize',susunB);
 /* ---------- the story ---------- */
 const bukaKad=()=>{if(app.classList.contains('pecah'))return;stopT();startM();app.classList.add('pecah');
  at(380,()=>tinta(()=>app.classList.add('buka')));
