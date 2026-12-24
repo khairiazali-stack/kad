@@ -450,7 +450,7 @@ const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[],VQ=encodeUR
 
 let order=[],cur=0;
 const fitPage=pg=>{const box=pg.querySelector('.in');if(!box||!box.clientHeight)return;let k=1;box.style.overflowY='hidden';box.style.setProperty('--k',k);
- for(let n=0;n<24&&box.scrollHeight>box.clientHeight+1&&k>.55;n++){k-=.025;box.style.setProperty('--k',k.toFixed(3))}
+ for(let n=0;n<24&&box.scrollHeight>box.clientHeight+1&&k>(K.bingkaiB?.4:.55);n++){k-=.025;box.style.setProperty('--k',k.toFixed(3))}
  box.style.overflowY=box.scrollHeight>box.clientHeight+1?'auto':'hidden'};
 const fitAll=()=>$$('.pg').forEach(fitPage);
 const fitLn=(sel,frac)=>$$(sel).forEach(e=>{e.style.fontSize='';const w=e.parentElement.clientWidth*frac;if(e.scrollWidth>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth)+'px'});
@@ -514,7 +514,7 @@ const show=(i,instant)=>{i=Math.max(0,Math.min(order.length-1,i));const pgs=$$('
  if(instant){pgs.forEach((p,j)=>{p.style.transition='none';p.classList.toggle('on',j===i);void p.offsetWidth;p.style.transition=''})}
  else if(i!==cur){pgs[cur]?.classList.remove('on');pgs[i].classList.add('on');if(app.classList.contains('laman'))tukarBunga()}
  cur=i;app.classList.toggle('pgdoa',order[i]==='doa');
- if(app.classList.contains('laman')&&pgs[i])play(pgs[i],instant?.3:1.1);
+ if(app.classList.contains('laman')&&pgs[i])play(pgs[i],instant?.3:1.1);requestAnimationFrame(()=>pgs[i]&&fitPage(pgs[i]));
  $$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));$('#prev').disabled=cur===0;$('#next').disabled=cur===order.length-1;
  $$('#nav [data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===order[cur]))};
 const go=i=>{if(i!==cur)show(i)};
@@ -543,11 +543,11 @@ const tinta=(cb,laju)=>{tnT.forEach(clearTimeout);tnT=[];if(still){cb&&cb();retu
 
 /* ---------- lay out a supplied sheet frame between the hanging flowers and the arrows ---------- */
 const susunB=()=>{if(!K.bingkaiB)return;const L=$('#lembar'),W=app.clientWidth,H=app.clientHeight,r=1448/1086;
- const jb=K.jalur?W*498/2172:0,T=K.jalur?jb*.78:H*.07,Bm=H-118,av=2*Math.min(H/2-T,Bm-H/2);let fw=W*1.12,nat=fw*r,fh=Math.min(av,nat*1.22);if(fh<nat*.92)fw=fh/.92/r;
+ const jb=K.jalur?W*498/2172:H*.07,Bm=H-112,half=Math.min(H/2-jb,Bm-H/2)-4;let fw=W*1.12,nat=fw*r,fh=Math.min(2*half/.667*.84,nat*1.15);if(fh<nat*.92)fw=fh/.92/r;
  const fx=(W-fw)/2,fy=H/2-fh/2,px=v=>v.toFixed(1)+'px',set=(k,v)=>L.style.setProperty(k,px(v));
  set('--bx',fx);set('--by',fy);set('--bw',fw);set('--bh',fh);
  set('--ix',fx+fw*.150);set('--iy',fy+fh*.150);set('--iw',fw*.69);set('--ih',fh*.693);
- const cx=fx+fw*.4935,cy=fy+fh*.4958,a=fw*.663/2,b=fh*.667/2,tw=2*a*.74,th=2*b*.76;
+ const cx=fx+fw*.4935,cy=fy+fh*.4958,a=fw*.663/2,b=fh*.667/2,tw=2*a*.72,th=2*b*.8;
  set('--tx',cx-tw/2);set('--ty',cy-th/2);set('--tw',tw);set('--th',th);fitAll()};
 addEventListener('resize',susunB);
 /* ---------- the story ---------- */
