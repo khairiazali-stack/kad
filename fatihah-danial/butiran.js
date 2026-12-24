@@ -62,5 +62,7 @@ window.KAD = {
  "cop": "img/cop_hati.webp",
  "renda": "img/renda.webp",
  "bingkaiB": "img/bingkai_lembar.webp",
- "jalur": "img/jalur.webp"
+ "jalur": "img/jalur.webp",
+ "bungaL": "img/bunga_lembar.webp",
+ "mutiara": "img/mutiara.webp"
 };

@@ -253,6 +253,20 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .jl.a{top:0;transform:scaleY(-1)}.jl.b{bottom:0}
 #lembar.jalur .jl{display:block}
 #lembar.jalur :is(.gtA,.gtB,.kupu){display:none}
+/* corner bouquets and pearl strands for the sheets (K.bungaL, K.mutiara) */
+.bL,.mt{position:absolute;display:none;pointer-events:none}
+.bL img,.mt img{display:block;width:100%}
+.bL{width:44%;z-index:1;filter:drop-shadow(0 4px 8px #0005)}
+.bL i{display:block;animation:ayun 8s ease-in-out infinite alternate}
+.bL.a{left:-5%;top:calc(100cqw*498/2172*.5)}.bL.a i{transform-origin:0 0}
+.bL.b{right:-5%;bottom:calc(100cqw*498/2172*.55)}.bL.b img{transform:rotate(180deg)}.bL.b i{transform-origin:100% 100%;animation-delay:-4s}
+.mt{width:27%;filter:drop-shadow(0 3px 4px #0006)}
+.mt i{display:block;animation:ayunM 6s ease-in-out infinite alternate}
+@keyframes ayunM{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.mt.a{left:-3%;top:calc(100cqw*498/2172*.5 + 15cqw)}.mt.a i{transform-origin:20% 0}
+.mt.b{right:-3%;bottom:calc(100cqw*498/2172*.55 + 15cqw)}.mt.b img{transform:rotate(180deg)}.mt.b i{transform-origin:80% 100%;animation-delay:-3s}
+#lembar.adaBL .bL,#lembar.adaMT .mt{display:block}
+#lembar .panel{z-index:2}
 #lembar.bB :is(.bujur,.bujurT,.bujurG,.hs){display:none}
 #lembar.bB .qrBox{width:6.4em;max-width:6.4em;padding:.35em;box-sizing:border-box}#lembar.bB .qrBox svg{width:100%;height:auto}#lembar.bB .qrBox b{font-size:.6em}
 #lembar.bB .btns .btn{min-height:36px;padding:0 1em}#lembar.bB .btns .ico{width:36px;min-width:36px}
@@ -322,6 +336,7 @@ select.fi option{color:#222;background:#fff}
   <div class="bfIsi" aria-hidden="true"></div><img class="bfImg" alt="" aria-hidden="true"><div class="bujur" aria-hidden="true"></div><div class="bujurT" aria-hidden="true"></div>
   <div class="bujurG" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="45.6" ry="46.6" stroke-width="1.1"/><ellipse cx="50" cy="50" rx="44.4" ry="45.7" stroke-width=".5"/></svg></div>
   <div class="hs a" aria-hidden="true"><img class="hsI" alt=""></div><div class="hs b" aria-hidden="true"><img class="hsI" alt=""></div>
+  <div class="mt a" aria-hidden="true"><i><img class="mtI" alt=""></i></div><div class="mt b" aria-hidden="true"><i><img class="mtI" alt=""></i></div><div class="bL a" aria-hidden="true"><i><img class="bLI" alt=""></i></div><div class="bL b" aria-hidden="true"><i><img class="bLI" alt=""></i></div>
   <div class="panel" id="panel"></div>
   <i class="kupu e" style="--x:16%;--y:10%;--du:12.7s;--dl:-11.1s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu k" style="--x:54%;--y:5%;--du:14.0s;--dl:-11.6s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu e" style="--x:84%;--y:13%;--du:12.9s;--dl:-13.5s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu k" style="--x:12%;--y:82%;--du:11.2s;--dl:-13.0s;--sw:-1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu e" style="--x:34%;--y:79%;--du:12.3s;--dl:-8.6s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu k" style="--x:86%;--y:84%;--du:13.4s;--dl:-6.1s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i>
  </section>
@@ -460,7 +475,7 @@ const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'olive';if(w===setKini)return;s
  r.setProperty('--vtb',`url(img/vtb/${w}.webp)`);r.setProperty('--vs',`url(img/vs/${w}.webp)`);
  $('.bgC').src=`img/c/${w}.webp`;$('.bgDA').src=`img/da/${w}.webp`;$('.bgDB').src=`img/db/${w}.webp`};
 const app=$('#app');
-const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';$('#sampul').classList.toggle('renda',!!K.renda);if(K.renda)$$('.rdI').forEach(e=>e.src=K.renda);$('#lembar').classList.toggle('hias',!!K.hiasan);$('#lembar').classList.toggle('bB',!!K.bingkaiB);$('#lembar').classList.toggle('jalur',!!K.jalur);if(K.jalur)$('#lembar').style.setProperty('--jalur',`url(${K.jalur})`);if(K.bingkaiB)$('.bfImg').src=K.bingkaiB;requestAnimationFrame(susunB);if(K.hiasan)$$('.hsI').forEach(e=>e.src=K.hiasan);const gG=$('#gerbang');gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
+const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';$('#sampul').classList.toggle('renda',!!K.renda);if(K.renda)$$('.rdI').forEach(e=>e.src=K.renda);$('#lembar').classList.toggle('hias',!!K.hiasan);$('#lembar').classList.toggle('bB',!!K.bingkaiB);$('#lembar').classList.toggle('jalur',!!K.jalur);$('#lembar').classList.toggle('adaBL',!!K.bungaL);if(K.bungaL)$$('.bLI').forEach(e=>e.src=K.bungaL);$('#lembar').classList.toggle('adaMT',!!K.mutiara);if(K.mutiara)$$('.mtI').forEach(e=>e.src=K.mutiara);if(K.jalur)$('#lembar').style.setProperty('--jalur',`url(${K.jalur})`);if(K.bingkaiB)$('.bfImg').src=K.bingkaiB;requestAnimationFrame(susunB);if(K.hiasan)$$('.hsI').forEach(e=>e.src=K.hiasan);const gG=$('#gerbang');gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
  const a=esc((V.p1||'')[0]||''),b=esc((V.p2||'')[0]||'');
  const tunang=/tunang|merisik/i.test(V.tajuk||'');
  const ayat=tunang?['وَٱللَّهُ خَيْرُ ٱلْمَٰكِرِينَ','&ldquo;Dan Allah sebaik-baik perancang&rdquo;','Ali &lsquo;Imran (3:54)']:['وَخَلَقْنَاكُمْ أَزْوَاجًا','&ldquo;Dan Kami ciptakan kamu berpasang-pasangan&rdquo;','An-Naba&rsquo; (78:8)'];
@@ -531,8 +546,8 @@ const tinta=(cb,laju)=>{tnT.forEach(clearTimeout);tnT=[];if(still){cb&&cb();retu
 
 /* ---------- lay out a supplied sheet frame between the hanging flowers and the arrows ---------- */
 const susunB=()=>{if(!K.bingkaiB)return;const L=$('#lembar'),W=app.clientWidth,H=app.clientHeight,r=1448/1086;
- const jb=K.jalur?W*498/2172:0,T=K.jalur?jb*.78:H*.07,Bm=H-118,av=Bm-T;let fw=W*1.12,nat=fw*r,fh=Math.min(av,nat*1.22);if(fh<nat*.92)fw=fh/.92/r;
- const fx=(W-fw)/2,fy=T+(av-fh)/2,px=v=>v.toFixed(1)+'px',set=(k,v)=>L.style.setProperty(k,px(v));
+ const jb=K.jalur?W*498/2172:0,T=K.jalur?jb*.78:H*.07,Bm=H-118,av=2*Math.min(H/2-T,Bm-H/2);let fw=W*1.12,nat=fw*r,fh=Math.min(av,nat*1.22);if(fh<nat*.92)fw=fh/.92/r;
+ const fx=(W-fw)/2,fy=H/2-fh/2,px=v=>v.toFixed(1)+'px',set=(k,v)=>L.style.setProperty(k,px(v));
  set('--bx',fx);set('--by',fy);set('--bw',fw);set('--bh',fh);
  set('--ix',fx+fw*.150);set('--iy',fy+fh*.150);set('--iw',fw*.69);set('--ih',fh*.693);
  const cx=fx+fw*.4935,cy=fy+fh*.4958,a=fw*.663/2,b=fh*.667/2,tw=2*a*.74,th=2*b*.76;
