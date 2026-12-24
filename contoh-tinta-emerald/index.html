@@ -164,13 +164,18 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .kp.atas i{clip-path:polygon(0 0,100% 0,50% 50.6%)}
 .kp.bawah i{clip-path:polygon(0 100%,100% 100%,50% 49.4%)}
 .kp.tb i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff14,#0000 40%,#00000026)}
+.rd{position:absolute;left:50%;height:50.5%;translate:-50% 0;display:none;filter:drop-shadow(0 3px 5px #0007);transition:transform 1s cubic-bezier(.5,0,.3,1)}
+.rd img{display:block;height:100%;width:auto}
+.rd.a{top:0}.rd.b{bottom:0}.rd.b img{transform:scaleY(-1)}
+#sampul.renda .rd{display:block}
+.app.pecah .rd.a{transform:translateY(-8%)}.app.pecah .rd.b{transform:translateY(8%)}
 #cop{position:absolute;z-index:6;left:50%;top:50%;width:min(30cqw,150px);aspect-ratio:1;translate:-50% -50%;border:0;padding:0;background:url(img/cop.webp) center/contain no-repeat;cursor:pointer;filter:drop-shadow(0 6px 10px #0006);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .6s ease .15s;-webkit-tap-highlight-color:transparent;opacity:0}
 .app.sedia #cop{opacity:1;animation:denyutC 2.6s ease-in-out 1.2s infinite}
 @keyframes denyutC{50%{transform:scale(1.05)}}
 #cop:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:50%}
 .app.pecah #cop{transform:scale(.9);opacity:0;animation:none;pointer-events:none}
 .app.buka #cop{visibility:hidden}
-#bisik{position:absolute;z-index:6;left:0;right:0;top:calc(50% + min(19cqw,95px));text-align:center;font:600 10px Cinzel,serif;letter-spacing:.3em;padding-left:.3em;color:#fff;text-shadow:0 1px 4px #000a;opacity:0;transition:opacity .8s ease;pointer-events:none}
+#bisik{position:absolute;z-index:6;left:0;right:0;top:calc(50% + min(19cqw,95px));text-align:center;font:600 10px Cinzel,serif;letter-spacing:.3em;padding-left:.3em;color:#fff;text-shadow:0 1px 4px #000a;opacity:0;width:max-content;margin:0 auto;padding:6px 14px;border-radius:999px;background:#0000004d;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:opacity .8s ease;pointer-events:none}
 .app.sedia:not(.pecah) #bisik{opacity:.9;transition-delay:1.4s}
 
 /* ---------- the ink that floods and dries ---------- */
@@ -196,6 +201,16 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 @keyframes ayun{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 .mk{position:absolute;left:12%;right:12%;top:15%;bottom:13%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);opacity:0;transition:opacity .9s ease;font-size:calc(var(--k,1)*1cqw)}
 .app.muka .mk{opacity:1}
+.mk>*{opacity:0}
+.mk.nyata>*{animation:muncul 2.2s cubic-bezier(.2,.65,.2,1) forwards;animation-delay:calc(var(--i)*.85s + .4s)}
+@keyframes muncul{0%{opacity:0;filter:blur(12px);transform:translateY(.9em) scale(.96)}60%{opacity:1}100%{opacity:1;filter:none;transform:none}}
+.mk.nyata>.m-taj{animation-name:munculT}
+@keyframes munculT{0%{opacity:0;filter:blur(10px);letter-spacing:.6em}60%{opacity:1}100%{opacity:1;filter:none;letter-spacing:.14em}}
+.mk.nyata>.m-mono{animation-name:munculM;animation-duration:2.8s}
+@keyframes munculM{0%{opacity:0;filter:blur(14px) brightness(1.8);transform:scale(1.3)}55%{opacity:1;filter:blur(0) brightness(1.4) drop-shadow(0 0 14px #f6d99a)}100%{opacity:1;filter:none;transform:none}}
+.mk.nyata>.m-nm{animation-name:munculN;animation-duration:2.6s}
+@keyframes munculN{0%{opacity:0;filter:blur(14px);transform:translateY(.25em) scale(.92);text-shadow:0 0 0 #0000}55%{opacity:1;text-shadow:0 0 18px #f3d79caa}100%{opacity:1;filter:none;transform:none;text-shadow:0 2px 6px #0004}}
+@media(prefers-reduced-motion:reduce){.mk>*{opacity:1}}
 .m-taj{font:500 5em/1.3 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase}
 .m-mono{margin:1.6em 0 .6em;height:24em;display:flex;align-items:center;justify-content:center}
 .m-mono img{height:100%;width:auto;max-width:60cqw;filter:drop-shadow(0 2px 3px #0005)}
@@ -216,14 +231,26 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .gtA img,.gtB img{display:block;width:100%}
 .gtA i{display:block;transform-origin:50% 0;animation:ayunG 8s ease-in-out infinite alternate}
 @keyframes ayunG{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
-.bujur{position:absolute;left:4%;right:4%;top:calc(env(safe-area-inset-top) + 8.5%);bottom:calc(env(safe-area-inset-bottom) + 18.5%);background:radial-gradient(ellipse 60% 50% at 50% 42%,color-mix(in srgb,var(--isi) 86%,#fff),var(--isi) 60%,color-mix(in srgb,var(--isi) 80%,#000));-webkit-mask:url(img/bujur.png) center/100% 100% no-repeat;mask:url(img/bujur.png) center/100% 100% no-repeat;filter:drop-shadow(0 6px 12px #0004)}
+.bujur,.bujurT,.bujurG{position:absolute;left:4%;right:4%;top:calc(env(safe-area-inset-top) + 8.5%);bottom:calc(env(safe-area-inset-bottom) + 18.5%)}
+.bujur{position:absolute;left:4%;right:4%;top:calc(env(safe-area-inset-top) + 8.5%);bottom:calc(env(safe-area-inset-bottom) + 18.5%);background:radial-gradient(ellipse 60% 50% at 50% 42%,color-mix(in srgb,var(--isi) 86%,#fff),var(--isi) 60%,color-mix(in srgb,var(--isi) 80%,#000));-webkit-mask:url(img/bujur.png) center/100% 100% no-repeat;mask:url(img/bujur.png) center/100% 100% no-repeat; filter:drop-shadow(0 6px 12px #0004)}
+.bujur::before{content:"";position:absolute;inset:0;background:var(--vtb) center/cover;opacity:.13;mix-blend-mode:screen}
+.bujurT{background:color-mix(in srgb,var(--isi) 60%,#000);-webkit-mask:url(img/bujur_tepi.png) center/100% 100% no-repeat;mask:url(img/bujur_tepi.png) center/100% 100% no-repeat;opacity:.55;pointer-events:none}
+.bujurG{pointer-events:none}.bujurG svg{width:100%;height:100%;overflow:visible}
+.bujurG ellipse{fill:none;stroke:color-mix(in srgb,var(--acc) 75%,transparent);vector-effect:non-scaling-stroke}
+.hs{position:absolute;left:50%;translate:-50% 0;width:34%;pointer-events:none;display:none;filter:drop-shadow(0 2px 3px #0006)}
+.hs img{display:block;width:100%}
+.hs.a{top:calc(env(safe-area-inset-top) + 8.5% - 2.6cqw)}.hs.a img{transform:scaleY(-1)}
+.hs.b{bottom:calc(env(safe-area-inset-bottom) + 18.5% - 3cqw)}
+#lembar.hias .hs{display:block}
 .panel{position:absolute;inset:0}
 .app.laman .pg.on{pointer-events:auto}
 .in{position:absolute;left:16%;right:16%;width:auto;top:calc(env(safe-area-inset-top) + 15%);bottom:calc(env(safe-area-inset-bottom) + 25%);height:auto;display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--k,1)*min(3.9cqw,1.95cqh));text-align:center}
-.kupu{position:absolute;z-index:4;width:22px;height:18px;pointer-events:none;color:#c9a76a;animation:terbang var(--du) linear var(--dl) infinite;opacity:.9}
-.kupu svg{width:100%;height:100%;animation:kepak .35s ease-in-out infinite alternate;transform-origin:50% 50%}
-@keyframes kepak{to{transform:scaleX(.25)}}
-@keyframes terbang{0%{transform:translate(-30px,var(--y0)) rotate(10deg)}25%{transform:translate(28vw,calc(var(--y0) - 40px)) rotate(-8deg)}50%{transform:translate(55vw,calc(var(--y0) + 20px)) rotate(12deg)}75%{transform:translate(78vw,calc(var(--y0) - 30px)) rotate(-6deg)}100%{transform:translate(110vw,var(--y0)) rotate(8deg)}}
+.kupu{position:absolute;z-index:4;left:var(--x);top:var(--y);width:28px;height:24px;margin:-12px 0 0 -14px;pointer-events:none;color:#d8b46a;animation:hinggap var(--du) ease-in-out var(--dl) infinite;filter:drop-shadow(0 1px 1px #3a1a0a) drop-shadow(0 2px 4px #0006)}
+.kupu.k{color:#fbf3e6;width:23px;height:20px;margin:-10px 0 0 -11px}
+.kupu svg{width:100%;height:100%;animation:kepak .3s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes kepak{to{transform:scaleX(.22)}}
+@keyframes hinggap{0%{transform:translate(0,0) rotate(0)}14%{transform:translate(calc(var(--sw)*26px),-16px) rotate(calc(var(--sw)*14deg))}30%{transform:translate(calc(var(--sw)*44px),6px) rotate(calc(var(--sw)*-6deg))}38%{transform:translate(calc(var(--sw)*44px),6px) rotate(0)}55%{transform:translate(calc(var(--sw)*12px),18px) rotate(calc(var(--sw)*-12deg))}72%{transform:translate(calc(var(--sw)*-30px),-8px) rotate(calc(var(--sw)*10deg))}82%{transform:translate(calc(var(--sw)*-30px),-8px) rotate(0)}100%{transform:translate(0,0) rotate(0)}}
+#muka .kupu{z-index:3;opacity:0;transition:opacity 1.2s ease 1.5s}.app.muka #muka .kupu{opacity:.95}
 
 /* ---------- light ink on the dark panel ---------- */
 .pg{color:var(--ink)}
@@ -272,18 +299,21 @@ select.fi option{color:#222;background:#fff}
    <div class="mk" id="mk"></div>
    <div class="bunga" aria-hidden="true"><i><img class="bgC" alt=""></i></div>
   </div>
+  <i class="kupu e" style="--x:92%;--y:60%;--du:14.5s;--dl:-11.5s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu k" style="--x:84%;--y:79%;--du:13.6s;--dl:-1.1s;--sw:-1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu e" style="--x:96%;--y:71%;--du:9.8s;--dl:-0.0s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i>
  </section>
  <section class="scene" id="lembar">
   <div class="gtB" aria-hidden="true"><img class="bgDB" alt=""></div>
   <div class="gtA" aria-hidden="true"><i><img class="bgDA" alt=""></i></div>
-  <div class="bujur" aria-hidden="true"></div>
+  <div class="bujur" aria-hidden="true"></div><div class="bujurT" aria-hidden="true"></div>
+  <div class="bujurG" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="45.6" ry="46.6" stroke-width="1.1"/><ellipse cx="50" cy="50" rx="44.4" ry="45.7" stroke-width=".5"/></svg></div>
+  <div class="hs a" aria-hidden="true"><img class="hsI" alt=""></div><div class="hs b" aria-hidden="true"><img class="hsI" alt=""></div>
   <div class="panel" id="panel"></div>
-  <i class="kupu" style="--y0:22vh;--du:19s;--dl:-4s" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i>
-  <i class="kupu" style="--y0:68vh;--du:24s;--dl:-15s" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i>
+  <i class="kupu e" style="--x:16%;--y:10%;--du:12.7s;--dl:-11.1s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu k" style="--x:54%;--y:5%;--du:14.0s;--dl:-11.6s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu e" style="--x:84%;--y:13%;--du:12.9s;--dl:-13.5s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu k" style="--x:12%;--y:82%;--du:11.2s;--dl:-13.0s;--sw:-1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu e" style="--x:34%;--y:79%;--du:12.3s;--dl:-8.6s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i><i class="kupu k" style="--x:86%;--y:84%;--du:13.4s;--dl:-6.1s;--sw:1" aria-hidden="true"><svg viewBox="0 0 24 20" fill="currentColor"><path d="M12 10C9 3 3 0 1 3s2 7 9 7.5C4 12 3 17 6 18s5-4 6-8c1 4 3 9 6 8s2-6-4-7.5c7-.5 11-4.5 9-7.5s-8 0-11 7z"/></svg></i>
  </section>
  <div id="sampul" aria-hidden="true">
   <div class="kp sisi kiri"><i></i></div><div class="kp sisi kanan"><i></i></div>
   <div class="kp tb atas"><i></i></div><div class="kp tb bawah"><i></i></div>
+  <div class="rd a"><img class="rdI" alt=""></div><div class="rd b"><img class="rdI" alt=""></div>
  </div>
  <button id="cop" type="button" aria-label="Buka sampul"></button>
  <div id="bisik" aria-hidden="true">Sentuh cop untuk buka</div>
@@ -415,13 +445,13 @@ const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'olive';if(w===setKini)return;s
  r.setProperty('--vtb',`url(img/vtb/${w}.webp)`);r.setProperty('--vs',`url(img/vs/${w}.webp)`);
  $('.bgC').src=`img/c/${w}.webp`;$('.bgDA').src=`img/da/${w}.webp`;$('.bgDB').src=`img/db/${w}.webp`};
 const app=$('#app');
-const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';const gG=$('#gerbang');gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
+const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';$('#sampul').classList.toggle('renda',!!K.renda);if(K.renda)$$('.rdI').forEach(e=>e.src=K.renda);$('#lembar').classList.toggle('hias',!!K.hiasan);if(K.hiasan)$$('.hsI').forEach(e=>e.src=K.hiasan);const gG=$('#gerbang');gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
  const a=esc((V.p1||'')[0]||''),b=esc((V.p2||'')[0]||'');
  const tunang=/tunang|merisik/i.test(V.tajuk||'');
  const ayat=tunang?['وَٱللَّهُ خَيْرُ ٱلْمَٰكِرِينَ','&ldquo;Dan Allah sebaik-baik perancang&rdquo;','Ali &lsquo;Imran (3:54)']:['وَخَلَقْنَاكُمْ أَزْوَاجًا','&ldquo;Dan Kami ciptakan kamu berpasang-pasangan&rdquo;','An-Naba&rsquo; (78:8)'];
  const tp=(V.tarikhPenuh||'').split(', ')[0]||'';
- $('#mk').innerHTML=`<div class="m-taj" data-t>${esc(V.tajuk)}</div><div class="m-mono">${K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<b aria-hidden="true"><span>${a}</span><span>${b}</span></b>`}</div><div class="m-nm" data-t>${esc(V.p1)}</div><div class="m-dan" data-t>&amp;</div><div class="m-nm" data-t>${esc(V.p2)}</div><div class="m-dt" data-t>${esc(tp.toUpperCase())}, ${esc(V.tarikhTitik)}</div><div class="m-ar" data-t>${ayat[0]}</div><div class="m-tr" data-t>${ayat[1]}<small>${ayat[2]}</small></div>`;
- requestAnimationFrame(fitMk)};
+ $('#mk').innerHTML=`<div class="m-taj">${esc(V.tajuk)}</div><div class="m-mono">${K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<b aria-hidden="true"><span>${a}</span><span>${b}</span></b>`}</div><div class="m-nm">${esc(V.p1)}</div><div class="m-dan">&amp;</div><div class="m-nm">${esc(V.p2)}</div><div class="m-dt">${esc(tp.toUpperCase())}, ${esc(V.tarikhTitik)}</div><div class="m-ar">${ayat[0]}</div><div class="m-tr">${ayat[1]}<small>${ayat[2]}</small></div>`;
+ $$('#mk>*').forEach((e,i)=>e.style.setProperty('--i',i));requestAnimationFrame(fitMk)};
 const fitMk=()=>{const m=$('#mk');if(!m)return;m.style.setProperty('--k',1);fitNm();let k=1;
  for(let n=0;n<16&&m.scrollHeight>m.clientHeight+1;n++){k*=.93;m.style.setProperty('--k',k.toFixed(3));fitNm()}};
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
@@ -487,8 +517,8 @@ const tinta=(cb,laju)=>{tnT.forEach(clearTimeout);tnT=[];if(still){cb&&cb();retu
 /* ---------- the story ---------- */
 const bukaKad=()=>{if(app.classList.contains('pecah'))return;stopT();startM();app.classList.add('pecah');
  at(380,()=>tinta(()=>app.classList.add('buka')));
- at(1900,()=>{app.classList.add('muka');fitMk();play($('#mk'),.3)});
- at(7400,()=>app.classList.add('m2'))};
+ at(1900,()=>{app.classList.add('muka');fitMk();const m=$('#mk');m.classList.remove('nyata');void m.offsetWidth;m.classList.add('nyata')});
+ at(9600,()=>app.classList.add('m2'))};
 $('#cop').onclick=bukaKad;
 const bukaJ=()=>{if(!app.classList.contains('m2')||app.classList.contains('laman'))return;stopT();startM();
  tinta(()=>{cur=0;show(0,true);$$('.pg')[0].classList.remove('on');app.classList.add('laman','masuk');fitAll();
@@ -536,7 +566,7 @@ const putCredit=()=>{const C=window.KREDIT;const host=$('#p-doa .c');if(!C||!C.t
 
 
 /* ---------- start ---------- */
-addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);doaTunang();if(e.data.lompat==='kad'){stopT();lompat(()=>{app.classList.remove('tukar','m2');app.classList.add('sedia','pecah','buka','muka','laman','masuk')});show(cur,true);fitAll()}}});
+addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);doaTunang();if(e.data.lompat==='kad'){stopT();lompat(()=>{app.classList.remove('tukar','m2');app.classList.add('sedia','pecah','buka','muka','laman','masuk');$('#mk').classList.add('nyata')});show(cur,true);fitAll()}}});
 paint(window.KAD||{});doaTunang();
 const muat=a=>Promise.all(a.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;if(i.decode)i.decode().then(r,r)})));
 Promise.race([muat([`img/vtb/${setKini}.webp`,`img/vs/${setKini}.webp`,'img/cop.webp','img/latar.webp','img/tompok.png',`img/c/${setKini}.webp`]),new Promise(r=>setTimeout(r,5000))]).then(()=>app.classList.add('sedia'));

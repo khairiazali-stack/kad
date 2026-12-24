@@ -55,10 +55,11 @@ window.KAD = {
  "warna": "olive",
  "hijri": "4 Syawal 1448H",
  "buang": [
-  "doa",
   "ucapan",
   "hubungi"
  ],
  "bingkai": "img/bingkai.webp",
- "cop": "img/cop_hati.webp"
+ "cop": "img/cop_hati.webp",
+ "renda": "img/renda.webp",
+ "hiasan": "img/hiasan.webp"
 };
