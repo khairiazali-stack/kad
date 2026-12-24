@@ -175,8 +175,10 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .gb::before{content:"";position:absolute;inset:0;background:var(--vtb) center/cover;opacity:.16;mix-blend-mode:screen}
 .gs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .gs path{fill:none;stroke:color-mix(in srgb,var(--acc) 70%,transparent);stroke-width:.45;vector-effect:non-scaling-stroke}
+.gbi{position:absolute;inset:0;width:100%;height:100%;display:none;filter:drop-shadow(0 8px 14px #0005)}
+#gerbang.img .gb,#gerbang.img .gs{display:none}#gerbang.img .gbi{display:block}#gerbang.img .mk{top:21%;bottom:18%;left:15%;right:15%}
 .bunga{position:absolute;right:-17%;bottom:-11%;width:72%;pointer-events:none;filter:drop-shadow(0 4px 8px #0004)}
-.bunga img{display:block;width:100%}
+.bunga img{display:block;width:100%;-webkit-mask:linear-gradient(180deg,#000 78%,#0000 99%);mask:linear-gradient(180deg,#000 78%,#0000 99%)}
 .bunga i{display:block;transform-origin:85% 90%;animation:ayun 7s ease-in-out infinite alternate}
 @keyframes ayun{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
 .mk{position:absolute;left:12%;right:12%;top:15%;bottom:13%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);opacity:0;transition:opacity .9s ease;font-size:calc(var(--k,1)*1cqw)}
@@ -253,6 +255,7 @@ select.fi option{color:#222;background:#fff}
  <section class="scene" id="muka" aria-label="Muka depan">
   <div id="gerbang"><div class="gb" aria-hidden="true"></div>
    <svg class="gs" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path transform="translate(50 75) scale(.94 .955) translate(-50 -75)" d="M5,30 Q5,21 13,21 Q19,21 21,15 Q28,3 50,3 Q72,3 79,15 Q81,21 87,21 Q95,21 95,30 L95,120 Q95,129 87,129 Q81,129 79,135 Q72,147 50,147 Q28,147 21,135 Q19,129 13,129 Q5,129 5,120 Z"/></svg>
+   <img class="gbi" alt="" aria-hidden="true">
    <div class="mk" id="mk"></div>
    <div class="bunga" aria-hidden="true"><i><img class="bgC" alt=""></i></div>
   </div>
@@ -372,7 +375,7 @@ const build=()=>{const s=K.sumbangan||{},hasS=!!(s.akaun||s.qr),P=[],VQ=encodeUR
   <p class="p verse" style="font-size:.8em" data-t>“Dan Dia menjadikan di antara kamu rasa kasih dan sayang.”<br>(Surah Ar-Rum, ayat 21)</p>
   <div class="nmS" style="font-size:1.25em" data-t>${esc(V.p1)} &amp; ${esc(V.p2)}</div>
   <button class="btn o lb" style="--d:1.5s" type="button" id="again">Tutup kad</button>`));
- return P.join('')};
+ return P.filter(h=>!(K.buang||[]).some(x=>h.includes('id="p-'+x+'"'))).join('')};
 
 
 let order=[],cur=0;
@@ -399,7 +402,7 @@ const pakaiSet=()=>{const w=SET[K.warna]?K.warna:'olive';if(w===setKini)return;s
  r.setProperty('--vtb',`url(img/vtb/${w}.webp)`);r.setProperty('--vs',`url(img/vs/${w}.webp)`);
  $('.bgC').src=`img/c/${w}.webp`;$('.bgDA').src=`img/da/${w}.webp`;$('.bgDB').src=`img/db/${w}.webp`};
 const app=$('#app');
-const coverText=()=>{$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
+const coverText=()=>{$('#cop').style.backgroundImage=K.cop?`url(${K.cop})`:'';const gG=$('#gerbang');gG.classList.toggle('img',!!K.bingkai);if(K.bingkai)$('.gbi').src=K.bingkai;$$('#mk [data-split]').forEach(e=>{delete e.dataset.split});
  const a=esc((V.p1||'')[0]||''),b=esc((V.p2||'')[0]||'');
  const tunang=/tunang|merisik/i.test(V.tajuk||'');
  const ayat=tunang?['وَٱللَّهُ خَيْرُ ٱلْمَٰكِرِينَ','&ldquo;Dan Allah sebaik-baik perancang&rdquo;','Ali &lsquo;Imran (3:54)']:['وَخَلَقْنَاكُمْ أَزْوَاجًا','&ldquo;Dan Kami ciptakan kamu berpasang-pasangan&rdquo;','An-Naba&rsquo; (78:8)'];
@@ -411,7 +414,7 @@ const fitMk=()=>{const m=$('#mk');if(!m)return;m.style.setProperty('--k',1);fitN
 const paint=k=>{K=k||{};V=derive(K);document.title=`${V.tajuk} ${V.p1} & ${V.p2}`;
  pakaiSet();coverText();
  const keep=order[cur];$$('.pg').forEach(p=>p.remove());$('#panel').insertAdjacentHTML('beforeend',build());order=$$('.pg').map(p=>p.dataset.id);cur=Math.max(0,order.indexOf(keep));
- $('#navSum').hidden=!order.includes('sumbangan');
+ $('#navSum').hidden=!order.includes('sumbangan');$$('.nav [data-go]').forEach(e=>{if(e.id!=='navSum')e.hidden=!order.includes(e.dataset.go)});
  $('#dots').innerHTML=order.map(()=>'<i></i>').join('');
  const VQ=encodeURIComponent(V.tempatPenuh);
  $('#gm').href='https://www.google.com/maps/search/?api=1&query='+VQ;$('#wz').href='https://waze.com/ul?q='+VQ+'&navigate=yes';

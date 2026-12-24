@@ -36,7 +36,7 @@ window.KAD = {
   ]
  ],
  "rsvp": {
-  "wa": "",
+  "wa": "011-1181 0910",
   "borang": ""
  },
  "sumbangan": {
@@ -53,5 +53,12 @@ window.KAD = {
  "hashtag": "",
  "monogram": "img/monogram.png",
  "warna": "olive",
- "hijri": "4 Syawal 1448H"
+ "hijri": "4 Syawal 1448H",
+ "buang": [
+  "doa",
+  "ucapan",
+  "hubungi"
+ ],
+ "bingkai": "img/bingkai.webp",
+ "cop": "img/cop_hati.webp"
 };
