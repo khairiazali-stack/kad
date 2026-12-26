@@ -167,7 +167,8 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 .m-sp{height:calc(var(--mhv,60)*var(--k,1)*1px);flex:none}
 .m-taj{font:500 5.2em/1.35 Cinzel,serif;letter-spacing:.16em;color:var(--emas)}
 .m-nm{font:400 21em/1 Italianno,cursive;white-space:nowrap;color:var(--acc);padding:0 .08em}
-.m-dan{font:400 11em/.8 Italianno,cursive;color:var(--emas)}
+.m-dan{font:400 .55em/1 Italianno,cursive;font-style:normal;color:var(--emas);margin:0 .18em;vertical-align:.12em}
+.m-nm{margin:.15em 0}
 .m-dt{font:600 5.4em Cinzel,serif;letter-spacing:.12em;color:var(--ink);margin-top:1.2em}
 .m-tp{font:500 5.2em/1.35 "Cormorant Garamond",serif;color:var(--m2);margin-top:.3em}
 .m-ay{font:italic 600 4.6em/1.35 "Cormorant Garamond",serif;color:var(--m2);margin-top:1.4em;max-width:72%}
@@ -327,14 +328,14 @@ const fitPage=pg=>{const box=pg.querySelector('.in');if(!box||!box.clientHeight)
  box.style.overflowY=box.scrollHeight>box.clientHeight+1?'auto':'hidden'};
 const fitAll=()=>$$('.pg').forEach(fitPage);
 const fitLn=(sel,frac)=>$$(sel).forEach(e=>{e.style.fontSize='';const w=e.parentElement.clientWidth*frac;if(e.scrollWidth>w)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*w/e.scrollWidth)+'px'});
-const fitNm=()=>{fitLn('.m-nm',1)};
+const fitNm=()=>{fitLn('.m-nm',.92)};
 
 let setKini='satu';const pakaiSet=()=>{};
 const app=$('#app');
 const coverText=()=>{const a=esc((V.p1||'')[0]||''),b=esc((V.p2||'')[0]||'');
  $('#lambang').innerHTML=K.monogram?`<img src="${esc(K.monogram)}" alt="">`:`<b>${a}&amp;${b}</b>`;
  const tp=(V.tarikhPenuh||'').split(', ')[0]||'';
- $('#mk').innerHTML=`<div class="m-sp"></div><div class="m-taj">${esc(V.tajuk.toUpperCase())}</div><div class="m-nm">${esc(V.p1)}</div><div class="m-dan">&amp;</div><div class="m-nm">${esc(V.p2)}</div><div class="m-dt">${esc(tp.toUpperCase())}, ${esc(V.tarikhTitik)}</div><div class="m-tp">${esc(((K.tempat||{}).nama||''))}</div><div class="m-ay">&ldquo;Dan Kami ciptakan kamu <span style="white-space:nowrap">berpasang-pasangan&rdquo;</span></div>`;
+ $('#mk').innerHTML=`<div class="m-sp"></div><div class="m-taj">${esc(V.tajuk.toUpperCase())}</div><div class="m-nm">${esc(V.p1)}<i class="m-dan">&amp;</i>${esc(V.p2)}</div><div class="m-dt">${esc(tp.toUpperCase())}, ${esc(V.tarikhTitik)}</div><div class="m-tp">${esc(((K.tempat||{}).nama||''))}</div><div class="m-ay">&ldquo;Dan Kami ciptakan kamu <span style="white-space:nowrap">berpasang-pasangan&rdquo;</span></div>`;
  $$('#mk>*').forEach((e,i)=>e.style.setProperty('--i',i));requestAnimationFrame(fitMk)};
 const fitMk=()=>{const m=$('#mk');if(!m)return;m.style.setProperty('--k',1);fitNm();let k=1;
  for(let n=0;n<16&&m.scrollHeight>m.clientHeight+1;n++){k*=.93;m.style.setProperty('--k',k.toFixed(3));fitNm()}};
