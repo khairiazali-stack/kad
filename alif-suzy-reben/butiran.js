@@ -97,5 +97,6 @@ window.KAD = {
   "kami mempersilakan anda melangkah masuk ke majlis penyatuan dua hati"
  ],
  "hashtag": "",
- "monogram": "img/monogram.png"
+ "monogram": "img/monogram.png",
+ "ayatKongsi": "Dua hati telah dipertemukan dengan izin-Nya. Sudilah hadir menjadi saksi cinta kami bersatu."
 };
