@@ -12,7 +12,7 @@
 <style>
 /* VOICE: quiet, graceful Malay; cream paper slowly embossed with gold scrollwork
    IDEA: a cream sheet holds only the couple's crest; touching it lets gold scrollwork bloom in from the edges of the paper towards an empty oval, where the crest settles and the names are revealed line by line; every sheet is read inside that oval
-   PICTURE: the person's embossed scrollwork paper and maroon crest; the slow outside-in reveal is a mask driven in code
+   PICTURE: the person's embossed scrollwork paper (intro), maroon-and-gold frame, rose bouquet, pearl strand, petals and maroon crest; the slow outside-in reveal is a mask driven in code
    COLOUR and TYPE: maroon ink, deep gold, cream paper; Italianno names, Cinzel caps, Cormorant body, Amiri Arabic
    LAYOUT: the paper covers the screen; JS finds where the oval lands on this screen and sizes every text box inside it */
 :root{color-scheme:light;--ink:#3d2a2c;--acc:#7a1a2a;--gold:#9a7434;--rose:#7a1a2a;--m2:#5b4a4c;--m3:#8a7476;--mut:#6c5a5c;--emas:#8f6a2c}
@@ -137,7 +137,30 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 
 /* ---------- cream paper, and the scrollwork that blooms in from the edges ---------- */
 #kertas{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 70% at 50% 50%,#fffaf1,#f6eddd)}
-#corak{position:absolute;inset:0;z-index:1;background:url(img/corak.webp) center/cover no-repeat;-webkit-mask-image:var(--mk);mask-image:var(--mk);-webkit-mask-size:100% 100%;mask-size:100% 100%;--mk:radial-gradient(ellipse 72% 72% at 50% 50%,#0000 150%,#000 170%)}
+#bgB{position:absolute;inset:0;z-index:1;background:url(img/bingkai.webp) center/cover no-repeat;opacity:0;transition:opacity 1.8s ease .4s}
+.app.buka #bgB{opacity:1}
+.hias{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.4s ease 1s}
+.app.buka .hias{opacity:1}
+.bg{position:absolute;width:min(56cqw,270px);filter:drop-shadow(0 4px 6px #3a1a1a33);transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .9s}
+.bg img{display:block;width:100%}
+.bg i{display:block;animation:ayun 7s ease-in-out infinite alternate}
+.bg.a{right:-9%;top:-5%;transform:translate(14%,-14%) scale(.8)}.bg.a i{transform-origin:85% 10%}
+.bg.b{left:-9%;bottom:-5%;transform:translate(-14%,14%) scale(.8)}.bg.b img{transform:rotate(180deg)}.bg.b i{transform-origin:15% 90%;animation-delay:-3.5s}
+.app.buka .bg{transform:none}
+@keyframes ayun{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.mt{position:absolute;width:min(17cqw,82px);filter:drop-shadow(0 3px 3px #0003)}
+.mt img{display:block;width:100%}
+.mt i{display:block;animation:ayunM 6s ease-in-out infinite alternate}
+@keyframes ayunM{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.mt.a{right:2%;top:min(30cqw,145px)}.mt.a i{transform-origin:80% 0}
+.mt.b{left:2%;bottom:min(30cqw,145px)}.mt.b img{transform:rotate(180deg)}.mt.b i{transform-origin:20% 100%;animation-delay:-3s}
+.gg{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);animation:jatuh var(--du) linear var(--dl) infinite}
+.gg b{display:block;width:100%;height:100%;background:url(img/kelopak.webp) 0 0/1200% 100% no-repeat;background-position:var(--px) 0;animation:goyang calc(var(--du)/3) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 2px 2px #5a3a2a33)}
+@keyframes jatuh{from{transform:translateY(-12vh)}to{transform:translateY(112vh)}}
+@keyframes goyang{0%{transform:translateX(calc(var(--sw)*-26px)) rotate(var(--r0)) rotateY(0)}50%{transform:translateX(0) rotate(calc(var(--r0) + 40deg)) rotateY(55deg)}100%{transform:translateX(calc(var(--sw)*26px)) rotate(calc(var(--r0) + 80deg)) rotateY(0)}}
+@media(prefers-reduced-motion:reduce){.gg{display:none}}
+#corak{position:absolute;inset:0;z-index:1;background:url(img/corak.webp) center/cover no-repeat;-webkit-mask-image:var(--mk);mask-image:var(--mk);-webkit-mask-size:100% 100%;mask-size:100% 100%;--mk:radial-gradient(ellipse 72% 72% at 50% 50%,#0000 150%,#000 170%);transition:opacity 1.6s ease}
+.app.buka #corak{opacity:0}
 
 /* ---------- the crest: alone on the paper, then it settles at the top of the oval ---------- */
 #lambang{position:absolute;z-index:5;left:50%;top:var(--ly,46%);width:var(--lw,min(64cqw,300px));translate:-50% -50%;border:0;padding:0;background:none;cursor:pointer;transition:top 2.4s cubic-bezier(.5,0,.2,1),width 2.4s cubic-bezier(.5,0,.2,1),opacity 1s ease;-webkit-tap-highlight-color:transparent;opacity:0}
@@ -151,7 +174,7 @@ textarea.fi{min-height:calc(34px + var(--k,1)*16px);padding:6px 10px;resize:none
 #lambang:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
 #bisik{position:absolute;z-index:5;left:0;right:0;top:calc(46% + min(38cqw,180px));text-align:center;pointer-events:none;opacity:0;transition:opacity .8s ease}
 #bisik span{display:inline-block;padding:6px 14px;color:var(--acc);font:600 10px Cinzel,serif;letter-spacing:.3em}
-.app.sedia:not(.buka) #bisik{opacity:.9;transition-delay:1.2s}
+.app.tulis:not(.buka) #bisik{opacity:.9}
 
 /* ---------- the cover, revealed line by line inside the oval ---------- */
 #muka{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -215,6 +238,8 @@ textarea.fi{min-height:40px;height:40px}
 <div class="app" id="app">
  <div id="kertas" aria-hidden="true"></div>
  <div id="corak" aria-hidden="true"></div>
+ <div id="bgB" aria-hidden="true"></div>
+ <div class="hias" aria-hidden="true"><div class="mt a"><i><img src="img/mutiara.webp" alt=""></i></div><div class="mt b"><i><img src="img/mutiara.webp" alt=""></i></div><div class="bg a"><i><img src="img/bunga.webp" alt=""></i></div><div class="bg b"><i><img src="img/bunga.webp" alt=""></i></div><i class="gg" style="--x:12.5%;--s:28px;--du:16.1s;--dl:-9.1s;--px:27.27%;--r0:243deg;--sw:1"><b></b></i><i class="gg" style="--x:46.5%;--s:21px;--du:11.0s;--dl:-7.0s;--px:81.82%;--r0:219deg;--sw:1"><b></b></i><i class="gg" style="--x:10.5%;--s:29px;--du:18.4s;--dl:-13.2s;--px:54.55%;--r0:208deg;--sw:-1"><b></b></i><i class="gg" style="--x:-0.6%;--s:23px;--du:15.0s;--dl:-2.2s;--px:45.45%;--r0:11deg;--sw:1"><b></b></i><i class="gg" style="--x:70.1%;--s:19px;--du:17.5s;--dl:-0.4s;--px:18.18%;--r0:282deg;--sw:-1"><b></b></i><i class="gg" style="--x:36.1%;--s:20px;--du:16.3s;--dl:-8.9s;--px:27.27%;--r0:38deg;--sw:1"><b></b></i><i class="gg" style="--x:16.9%;--s:32px;--du:18.2s;--dl:-14.3s;--px:81.82%;--r0:36deg;--sw:1"><b></b></i><i class="gg" style="--x:52.0%;--s:26px;--du:14.1s;--dl:-6.5s;--px:18.18%;--r0:274deg;--sw:-1"><b></b></i><i class="gg" style="--x:25.2%;--s:31px;--du:15.0s;--dl:-6.0s;--px:63.64%;--r0:197deg;--sw:-1"><b></b></i><i class="gg" style="--x:-1.3%;--s:19px;--du:16.7s;--dl:-18.9s;--px:63.64%;--r0:1deg;--sw:-1"><b></b></i></div>
  <section class="scene" id="muka" aria-label="Muka depan"><div class="mk" id="mk"></div></section>
  <section class="scene" id="lembar"><div class="panel" id="panel"></div></section>
  <button id="lambang" type="button" aria-label="Buka jemputan"></button>
@@ -392,16 +417,16 @@ let wT=0;pgEl.addEventListener('wheel',e=>{const box=$$('.pg')[cur]?.querySelect
 let T=[];const at=(ms,fn)=>T.push(setTimeout(fn,still?0:ms));const stopT=()=>{T.forEach(clearTimeout);T=[]};
 const lompat=fn=>{app.classList.add('lompat');fn();void app.offsetWidth;requestAnimationFrame(()=>app.classList.remove('lompat'))};
 /* ---------- where the empty oval of the paper lands on this screen ---------- */
-const IW=941,IH=1672,OV={cx:.5,cy:.515,a:.365,b:.258};
+const IW=941,IH=1672,OV={cx:.5,cy:.5,a:.36,b:.33};
 const susun=()=>{const W=app.clientWidth,H=app.clientHeight;if(!W)return;const s=Math.max(W/IW,H/IH),ox=(W-IW*s)/2,oy=(H-IH*s)/2;
  const cx=ox+OV.cx*IW*s,cy=oy+OV.cy*IH*s,a=OV.a*IW*s,b=OV.b*IH*s,px=v=>v.toFixed(1)+'px',st=app.style;
  st.setProperty('--ow',px(2*a));
  /* the cover: the crest sits in the top of the oval, the text fills the rest */
  const lw=Math.min(2*a*.48,2*b*.38);st.setProperty('--mhv',(lw*.92).toFixed(1));
- const tw=2*a*.76,th=2*b*.94;st.setProperty('--tx',px(cx-tw/2));st.setProperty('--ty',px(cy-th/2));st.setProperty('--tw',px(tw));st.setProperty('--th',px(th));
+ const tw=2*a*.94,th=Math.min(2*b,H-86-(cy-b));st.setProperty('--tx',px(cx-tw/2));st.setProperty('--ty',px(cy-th/2));st.setProperty('--tw',px(tw));st.setProperty('--th',px(th));
  taruh()
  /* the sheets: the largest box that stays inside the oval */
- const pw=2*a*.78,ph=2*b*.8;st.setProperty('--px',px(cx-pw/2));st.setProperty('--py',px(cy-ph/2));st.setProperty('--pw',px(pw));st.setProperty('--ph',px(ph))};
+ const top=Math.max(cy-b,64),bot=Math.min(cy+b,H-128),pw=2*a*.98;st.setProperty('--px',px(cx-pw/2));st.setProperty('--py',px(top));st.setProperty('--pw',px(pw));st.setProperty('--ph',px(bot-top))};
 /* the crest flies to the empty slot left for it at the top of the cover text */
 const taruh=()=>{const st=app.style;if(!app.classList.contains('buka')){st.removeProperty('--ly');st.removeProperty('--lw');return}
  requestAnimationFrame(()=>{const r=$('#mk .m-sp');if(!r)return;const q=r.getBoundingClientRect(),A=app.getBoundingClientRect();
@@ -416,18 +441,17 @@ const mekar=(dari,ke,ms)=>{cancelAnimationFrame(rq);if(still){setR(ke);return}co
 setR(1.6);
 
 /* ---------- the story ---------- */
-const bukaKad=()=>{if(app.classList.contains('buka'))return;stopT();startM();app.classList.add('buka');fitMk();susun();
- mekar(1.6,-.3,6500);
- at(3600,()=>{app.classList.add('muka');fitMk();const m=$('#mk');m.classList.remove('nyata','siap');void m.offsetWidth;m.classList.add('nyata');at(9500,()=>m.classList.add('siap'))});
- at(10400,()=>app.classList.add('m2'))};
+const bukaKad=()=>{if(app.classList.contains('buka')||!app.classList.contains('tulis'))return;stopT();startM();app.classList.add('buka');fitMk();susun();
+ at(1600,()=>{app.classList.add('muka');fitMk();const m=$('#mk');m.classList.remove('nyata','siap');void m.offsetWidth;m.classList.add('nyata');at(9500,()=>m.classList.add('siap'))});
+ at(8600,()=>app.classList.add('m2'))};
 $('#lambang').onclick=bukaKad;
 const bukaJ=()=>{if(!app.classList.contains('m2')||app.classList.contains('laman'))return;stopT();startM();
  cur=0;show(0,true);$$('.pg')[0].classList.remove('on');app.classList.add('laman','masuk');fitAll();
  requestAnimationFrame(()=>{fitAll();$$('.pg')[0].classList.add('on');play($$('.pg')[0],.7)})};
 $('#bukaJ').onclick=bukaJ;
 const tutup=lagi=>{stopT();clearTimeout(tukarT);app.classList.remove('laman','masuk','m2','tukar','pgdoa','muka');
- mekar(-.3,1.6,2600);at(900,()=>$('#mk').classList.remove('nyata','siap'));at(2000,()=>{app.classList.remove('buka');susun()});
- if(lagi)at(4200,bukaKad)};
+ at(900,()=>{$('#mk').classList.remove('nyata','siap');app.classList.remove('buka');susun()});
+ if(lagi)at(3200,bukaKad)};
 $('#tutup').onclick=()=>tutup(false);const closeCover=()=>tutup(false);
 $('#ulang').onclick=()=>tutup(true);
 
@@ -462,10 +486,10 @@ const putCredit=()=>{const C=window.KREDIT;const host=$('#p-doa .c');if(!C||!C.t
 
 
 /* ---------- start ---------- */
-addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();lompat(()=>{app.classList.remove('tukar','m2');app.classList.add('sedia','buka','muka','laman','masuk');$('#mk').classList.add('nyata','siap')});setR(-.3);susun();show(cur,true);fitAll()}}});
+addEventListener('message',e=>{if(e.data&&e.data.type==='kad'){paint(e.data.kad);if(e.data.lompat==='kad'){stopT();lompat(()=>{app.classList.remove('tukar','m2');app.classList.add('sedia','buka','muka','laman','masuk');$('#mk').classList.add('nyata','siap')});setR(-.3);app.classList.add('tulis');susun();show(cur,true);fitAll()}}});
 paint(window.KAD||{});susun();
 const muat=a=>Promise.all(a.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u;if(i.decode)i.decode().then(r,r)})));
-Promise.race([muat(['img/corak.webp',K.monogram||'img/corak.webp']),new Promise(r=>setTimeout(r,5000))]).then(()=>app.classList.add('sedia'));
+Promise.race([muat(['img/corak.webp','img/bingkai.webp',K.monogram||'img/corak.webp']),new Promise(r=>setTimeout(r,5000))]).then(()=>{app.classList.add('sedia');if(!app.classList.contains('buka')){mekar(1.6,-.3,6500);at(5200,()=>app.classList.add('tulis'))}else setR(-.3)});
 document.fonts&&document.fonts.ready.then(()=>{fitMk();susun();fitAll()});
 }
 </script>
